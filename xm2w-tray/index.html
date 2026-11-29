@@ -20,11 +20,11 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "XM2w 4k v2 Windows Tray",
-  "alternateName": "XM2w Battery Tray",
+  "alternateName": "XM2w Tray",
   "description": "Companion app for the Endgame Gear XM2w 4k v2 on Windows: battery monitor, mouse settings, automatic profiles per game, CPI display, battery history and polling rate test.",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Windows 10, Windows 11",
-  "softwareVersion": "1.1.0",
+  "softwareVersion": "1.1.1",
   "license": "https://opensource.org/licenses/MIT",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
   "downloadUrl": "https://github.com/BockwurstWilly/XM2w-4k-v2-Windows-Tray/releases/latest",
@@ -389,7 +389,7 @@ fetch("https://api.github.com/repos/BockwurstWilly/XM2w-4k-v2-Windows-Tray/relea
     clearTimeout(osdTimer);
     osdTimer = setTimeout(() => osd.classList.remove("on"), 1400);
   }
-  add(`<span class="c">// XM2wBattery.exe started</span>`);
+  add(`<span class="c">// XM2w Tray started</span>`);
   add(`<span class="c">// open \\\\?\\hid#vid_3367&pid_1970&mi_01&col02</span>`);
   battery();
   let tick = 0;
