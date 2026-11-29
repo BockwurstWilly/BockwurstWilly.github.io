@@ -118,9 +118,9 @@ const PROJECTS = [
   {
     category: "tools",
     repo: "XM2w-4k-v2-Windows-Tray",
-    kind: "Tray app · mouse settings",
+    kind: "Mouse companion app",
     title: "XM2w 4k v2 Windows Tray",
-    text: "An unofficial tray app for the Endgame Gear XM2w 4k v2 wireless mouse. The battery level sits in the system tray all the time, with a runtime estimate and a warning before it runs empty. A settings window covers CPI, lift-off distance, polling rate, buttons and power saving – plus profiles that switch by game, an on-screen CPI display and a polling rate test.",
+    text: "An unofficial companion app for the Endgame Gear XM2w 4k v2, right in the system tray. Every setting of the official tool – CPI, lift-off distance, 4000 Hz polling, buttons, power saving – plus profiles that switch automatically by game, an on-screen CPI display, battery level with history and runtime estimate, and a polling rate test.",
     facts: [
       ["Mouse",  "Endgame Gear XM2w 4k v2 (dongle or cable)"],
       ["System", "Windows 10/11 x64"],
