@@ -1,7 +1,9 @@
-// Renders the project list from projects.js as tiles per category and fills in
-// the latest GitHub release for each project. "Details" opens the long text,
-// facts and links in a panel under the tile's row. Without JS or without API
-// access, every Download button still leads to the project's releases page.
+// The project list is written into index.html as static HTML by tools/prerender.mjs
+// (so search engines and visitors without JS see it). This script adds the behaviour:
+// "Details" opens the long text, facts and links in a panel under the tile's row, and
+// each Download button gets the latest GitHub release. If the static HTML does not
+// match projects.js (prerender not run), the list is built here from projects.js.
+// Without JS or without API access, every Download button leads to the releases page.
 
 function h(tag, attrs = {}, ...kids) {
   const el = document.createElement(tag);
@@ -42,7 +44,7 @@ function placeDetail(grid, tile, detail) {
   last.after(detail);
 }
 
-function projectTile(p, grid) {
+function buildTile(p, grid) {
   const releases = `https://github.com/${GITHUB_USER}/${p.repo}/releases/latest`;
   const id = p.repo.toLowerCase();
 
@@ -80,6 +82,15 @@ function projectTile(p, grid) {
       p.note ? h("p", { class: "note" }, p.note) : null),
     facts);
 
+  grid.append(detail);
+  return tile;
+}
+
+// adds the behaviour to a tile and its (hidden) detail panel
+function wireTile(p, grid, tile, detail) {
+  const toggle = tile.querySelector(".more");
+  const button = tile.querySelector(".btn");
+  const latest = detail.querySelector("[data-latest]");
   toggle.addEventListener("click", () => {
     const wasOpen = openTile && openTile.tile === tile;
     closeDetail();
@@ -92,8 +103,7 @@ function projectTile(p, grid) {
     openTile = { tile, toggle, detail, grid };
   });
 
-  if (p.asset) loadRelease(p, button, latest);
-  return tile;
+  if (p.asset && button && latest) loadRelease(p, button, latest);
 }
 
 // Always asks GitHub for the latest release. The last answer is kept in
@@ -127,20 +137,33 @@ async function loadRelease(p, button, latest) {
   }
 }
 
-function render() {
-  const nav = document.getElementById("catnav");
-  const root = document.getElementById("projects");
+function build(nav, root) {
+  root.querySelectorAll(".category").forEach(s => s.remove());
+  nav.textContent = "";
   for (const c of CATEGORIES) {
     const list = PROJECTS.filter(p => p.category === c.id);
     if (!list.length) continue;
     nav.append(h("a", { href: "#" + c.id }, c.title, h("span", {}, String(list.length))));
     const grid = h("div", { class: "grid" });
-    for (const p of list) grid.append(projectTile(p, grid));
+    for (const p of list) grid.append(buildTile(p, grid));
     root.append(h("section", { class: "category", id: c.id },
       h("header", { class: "cat-head" },
         h("h2", {}, c.title),
         h("p", {}, c.blurb)),
       grid));
+  }
+}
+
+function render() {
+  const nav = document.getElementById("catnav");
+  const root = document.getElementById("projects");
+  const ids = list => list.slice().sort().join(" ");
+  const inHtml = [...root.querySelectorAll(".tile")].map(t => t.id);
+  if (ids(inHtml) !== ids(PROJECTS.map(p => p.repo.toLowerCase()))) build(nav, root);
+  for (const p of PROJECTS) {
+    const tile = document.getElementById(p.repo.toLowerCase());
+    const detail = document.getElementById(p.repo.toLowerCase() + "-detail");
+    if (tile && detail) wireTile(p, tile.closest(".grid"), tile, detail);
   }
   document.getElementById("count").textContent = PROJECTS.length;
   document.getElementById("year").textContent = new Date().getFullYear();

@@ -39,12 +39,153 @@
 
 <main class="wrap" id="projects">
   <div class="sticky">
-    <div class="label"><span>Projects</span><span id="count"></span></div>
-    <nav class="catnav" id="catnav" aria-label="Project categories"></nav>
+    <div class="label"><span>Projects</span><span id="count"><!-- count:start -->7<!-- count:end --></span></div>
+    <nav class="catnav" id="catnav" aria-label="Project categories"><!-- nav:start --><a href="#patches">Patches &amp; launchers<span>4</span></a><a href="#mods">Mods<span>1</span></a><a href="#ports">Ports<span>1</span></a><a href="#tools">Tools<span>1</span></a><!-- nav:end --></nav>
   </div>
-  <noscript>
-    <p class="noscript">The project list needs JavaScript. All projects are also on <a href="https://github.com/BockwurstWilly?tab=repositories">GitHub</a>.</p>
-  </noscript>
+  <!-- projects:start -->
+  <section class="category" id="patches">
+    <header class="cat-head"><h2>Patches &amp; launchers</h2><p>Make the original game run well on Windows 10/11.</p></header>
+    <div class="grid">
+      <article class="tile" id="blood2-hd-patch">
+        <div class="shot"><img src="img/blood2-hd.jpg?v=2" alt="The Blood II HD launcher, graphics settings page" decoding="async" loading="lazy"></div>
+        <div class="tile-body">
+          <p class="kind">HD patch &amp; launcher</p>
+          <h3>Blood II: The Chosen</h3>
+          <p class="teaser">An unofficial HD patch with its own launcher for the GOG release. dgVoodoo2 up to 4K, EAX sound on today’s hardware, Hor+ widescreen, a fixed mouse and steady 60 fps – one setup instead of an evening with wikis. Uninstalling restores the game folder byte for byte.</p>
+          <div class="actions"><a class="btn" href="https://github.com/BockwurstWilly/Blood2-HD-Patch/releases/latest">Download</a><button class="more" type="button" aria-expanded="false" aria-controls="blood2-hd-patch-detail">Details</button></div>
+        </div>
+      </article>
+      <article class="tile" id="coc-dcote-hd-patch">
+        <div class="shot"><img src="img/coc-dcote-hd.jpg" alt="The Call of Cthulhu HD launcher, graphics settings page" decoding="async" loading="lazy"></div>
+        <div class="tile-body">
+          <p class="kind">HD patch &amp; launcher</p>
+          <h3>Call of Cthulhu: Dark Corners of the Earth</h3>
+          <p class="teaser">An unofficial HD patch with its own launcher for the GOG release. Your monitor’s resolution, fullscreen that survives Alt+Tab, a precise mouse, and Xbox or PlayStation controllers with the Xbox version’s layout – no Steam or DS4Windows needed. Film grain can be switched off. Uninstalling restores the game folder byte for byte.</p>
+          <div class="actions"><a class="btn" href="https://github.com/BockwurstWilly/CoC-DCotE-HD-Patch/releases/latest">Download</a><button class="more" type="button" aria-expanded="false" aria-controls="coc-dcote-hd-patch-detail">Details</button></div>
+        </div>
+      </article>
+      <article class="tile" id="ballance-hd-patch">
+        <div class="shot"><img src="img/ballance-hd.jpg" alt="The Ballance HD launcher, graphics settings page" decoding="async" loading="lazy"></div>
+        <div class="tile-body">
+          <p class="kind">HD patch &amp; launcher</p>
+          <h3>Ballance</h3>
+          <p class="teaser">An unofficial HD patch with its own launcher. Borderless at your native resolution, real widescreen and smooth VSync frames – and the ball rolls with an Xbox or PlayStation controller: stepless, with a free camera and button prompts in the game. The official bonus level 13 from 2004 can be added during setup. No mod loader, no extra runtimes. Uninstalling restores the game folder byte for byte.</p>
+          <div class="actions"><a class="btn" href="https://github.com/BockwurstWilly/Ballance-HD-Patch/releases/latest">Download</a><button class="more" type="button" aria-expanded="false" aria-controls="ballance-hd-patch-detail">Details</button></div>
+        </div>
+      </article>
+      <article class="tile" id="bigrace-usa-lan">
+        <div class="shot panel" aria-hidden="true"><span>Pro Pinball – Big Race USA</span></div>
+        <div class="tile-body">
+          <p class="kind">LAN patcher &amp; launcher</p>
+          <h3>Pro Pinball – Big Race USA</h3>
+          <p class="teaser">Head-to-head over your home network on Windows 10/11, without DirectPlay trouble. One patcher sets up window mode, a LAN launcher and the firewall rules on each PC – and removes it all again.</p>
+          <div class="actions"><a class="btn" href="https://github.com/BockwurstWilly/BigRace-USA-LAN/releases/latest">Download</a><button class="more" type="button" aria-expanded="false" aria-controls="bigrace-usa-lan-detail">Details</button></div>
+        </div>
+      </article>
+      <div class="detail" id="blood2-hd-patch-detail" hidden="">
+        <div class="detail-text">
+          <h4>Blood II: The Chosen</h4>
+          <p class="text">An unofficial HD patch with its own launcher for the GOG release. dgVoodoo2 up to 4K, EAX sound on today’s hardware, Hor+ widescreen, a fixed mouse and steady 60 fps – one setup instead of an evening with wikis. Uninstalling restores the game folder byte for byte.</p>
+          <div class="actions"><a class="link" href="https://github.com/BockwurstWilly/Blood2-HD-Patch">View on GitHub</a></div>
+        </div>
+        <dl class="facts"><dt>Game</dt><dd>Blood II: The Chosen + The Nightmare Levels (GOG)</dd><dt>System</dt><dd>Windows 10/11</dd><dt>Latest</dt><dd data-latest="">See releases</dd></dl>
+      </div>
+      <div class="detail" id="coc-dcote-hd-patch-detail" hidden="">
+        <div class="detail-text">
+          <h4>Call of Cthulhu: Dark Corners of the Earth</h4>
+          <p class="text">An unofficial HD patch with its own launcher for the GOG release. Your monitor’s resolution, fullscreen that survives Alt+Tab, a precise mouse, and Xbox or PlayStation controllers with the Xbox version’s layout – no Steam or DS4Windows needed. Film grain can be switched off. Uninstalling restores the game folder byte for byte.</p>
+          <div class="actions"><a class="link" href="https://github.com/BockwurstWilly/CoC-DCotE-HD-Patch">View on GitHub</a></div>
+        </div>
+        <dl class="facts"><dt>Game</dt><dd>Call of Cthulhu: Dark Corners of the Earth (GOG)</dd><dt>System</dt><dd>Windows 10/11</dd><dt>Latest</dt><dd data-latest="">See releases</dd></dl>
+      </div>
+      <div class="detail" id="ballance-hd-patch-detail" hidden="">
+        <div class="detail-text">
+          <h4>Ballance</h4>
+          <p class="text">An unofficial HD patch with its own launcher. Borderless at your native resolution, real widescreen and smooth VSync frames – and the ball rolls with an Xbox or PlayStation controller: stepless, with a free camera and button prompts in the game. The official bonus level 13 from 2004 can be added during setup. No mod loader, no extra runtimes. Uninstalling restores the game folder byte for byte.</p>
+          <div class="actions"><a class="link" href="https://github.com/BockwurstWilly/Ballance-HD-Patch">View on GitHub</a></div>
+        </div>
+        <dl class="facts"><dt>Game</dt><dd>Ballance (GOG or Steam)</dd><dt>System</dt><dd>Windows 10/11</dd><dt>Latest</dt><dd data-latest="">See releases</dd></dl>
+      </div>
+      <div class="detail" id="bigrace-usa-lan-detail" hidden="">
+        <div class="detail-text">
+          <h4>Pro Pinball – Big Race USA</h4>
+          <p class="text">Head-to-head over your home network on Windows 10/11, without DirectPlay trouble. One patcher sets up window mode, a LAN launcher and the firewall rules on each PC – and removes it all again.</p>
+          <div class="actions"><a class="link" href="https://github.com/BockwurstWilly/BigRace-USA-LAN">View on GitHub</a></div>
+          <p class="note">Patcher and launcher are in German; the instructions on GitHub are in English.</p>
+        </div>
+        <dl class="facts"><dt>Game</dt><dd>Pro Pinball – Big Race USA (tested with GOG)</dd><dt>System</dt><dd>Windows 10/11, two PCs on one network</dd><dt>Latest</dt><dd data-latest="">See releases</dd></dl>
+      </div>
+    </div>
+  </section>
+  <section class="category" id="mods">
+    <header class="cat-head"><h2>Mods</h2><p>New things to play inside existing games.</p></header>
+    <div class="grid">
+      <article class="tile" id="doom-runner">
+        <div class="shot"><img src="img/doom-runner.webp" alt="Three Doom Runner screenshots in portrait format" decoding="async" loading="lazy"></div>
+        <div class="tile-body">
+          <p class="kind">GZDoom mod</p>
+          <h3>Doom Runner</h3>
+          <p class="teaser">Those fake mobile game ads … but it’s DOOM. Runs right away with the bundled Freedoom; best played with Doom II and Brutal Doom.</p>
+          <div class="actions"><a class="btn" href="https://github.com/BockwurstWilly/doom-runner/releases/latest">Download</a><button class="more" type="button" aria-expanded="false" aria-controls="doom-runner-detail">Details</button></div>
+        </div>
+      </article>
+      <div class="detail" id="doom-runner-detail" hidden="">
+        <div class="detail-text">
+          <h4>Doom Runner</h4>
+          <p class="text">Those fake mobile game ads … but it’s DOOM. Runs right away with the bundled Freedoom; best played with Doom II and Brutal Doom.</p>
+          <div class="actions"><a class="link" href="https://bockwurstwilly.github.io/doom-runner/">Website</a><a class="link" href="https://github.com/BockwurstWilly/doom-runner">GitHub</a></div>
+        </div>
+        <dl class="facts"><dt>Needs</dt><dd>Nothing extra – Freedoom included</dd><dt>Best with</dt><dd>DOOM2.WAD and Brutal Doom</dd><dt>Latest</dt><dd data-latest="">See releases</dd></dl>
+      </div>
+    </div>
+  </section>
+  <section class="category" id="ports">
+    <header class="cat-head"><h2>Ports</h2><p>Console games running natively on the PC.</p></header>
+    <div class="grid">
+      <article class="tile" id="babyloninfernalis">
+        <div class="shot panel" aria-hidden="true"><span>Babylon Infernalis</span></div>
+        <div class="tile-body">
+          <p class="kind">N64 recompilation · preview</p>
+          <h3>Babylon Infernalis</h3>
+          <p class="teaser">A native Windows port of Indiana Jones and the Infernal Machine for the Nintendo 64, made with N64: Recompiled and drawn by RT64. Early preview: the first level plays with music, sound and speech.</p>
+          <div class="actions"><button class="more" type="button" aria-expanded="false" aria-controls="babyloninfernalis-detail">Details</button></div>
+        </div>
+      </article>
+      <div class="detail" id="babyloninfernalis-detail" hidden="">
+        <div class="detail-text">
+          <h4>Babylon Infernalis</h4>
+          <p class="text">A native Windows port of Indiana Jones and the Infernal Machine for the Nintendo 64, made with N64: Recompiled and drawn by RT64. Early preview: the first level plays with music, sound and speech.</p>
+          <div class="actions"><a class="link" href="https://github.com/BockwurstWilly/BabylonInfernalis/blob/HEAD/BUILDING.md">Build instructions</a><a class="link" href="https://github.com/BockwurstWilly/BabylonInfernalis">GitHub</a></div>
+          <p class="note">No game data included.</p>
+        </div>
+        <dl class="facts"><dt>Status</dt><dd>Source only – bring your own USA ROM</dd><dt>System</dt><dd>Windows 10/11 x64, Direct3D 12 or Vulkan</dd></dl>
+      </div>
+    </div>
+  </section>
+  <section class="category" id="tools">
+    <header class="cat-head"><h2>Tools</h2><p>Small helpers for the hardware you play with.</p></header>
+    <div class="grid">
+      <article class="tile" id="xm2w-4k-v2-windows-tray">
+        <div class="shot"><img src="img/xm2w-tray.jpg" alt="The XM2w 4k v2 Companion settings window, Basic page with CPI levels" decoding="async" loading="lazy"></div>
+        <div class="tile-body">
+          <p class="kind">Mouse companion app</p>
+          <h3>XM2w 4k v2 Companion</h3>
+          <p class="teaser">An unofficial Windows companion app for the Endgame Gear XM2w 4k v2, right in the system tray. Every setting of the official tool – CPI, lift-off distance, 4000 Hz polling, buttons, power saving – plus profiles that switch automatically by game, an on-screen CPI display, battery level with history and runtime estimate, and a polling rate test.</p>
+          <div class="actions"><a class="btn" href="https://github.com/BockwurstWilly/XM2w-4k-v2-Windows-Tray/releases/latest">Download</a><button class="more" type="button" aria-expanded="false" aria-controls="xm2w-4k-v2-windows-tray-detail">Details</button></div>
+        </div>
+      </article>
+      <div class="detail" id="xm2w-4k-v2-windows-tray-detail" hidden="">
+        <div class="detail-text">
+          <h4>XM2w 4k v2 Companion</h4>
+          <p class="text">An unofficial Windows companion app for the Endgame Gear XM2w 4k v2, right in the system tray. Every setting of the official tool – CPI, lift-off distance, 4000 Hz polling, buttons, power saving – plus profiles that switch automatically by game, an on-screen CPI display, battery level with history and runtime estimate, and a polling rate test.</p>
+          <div class="actions"><a class="link" href="https://bockwurstwilly.github.io/xm2w-tray/">Project page</a><a class="link" href="https://github.com/BockwurstWilly/XM2w-4k-v2-Windows-Tray">View on GitHub</a><a class="link" href="https://github.com/BockwurstWilly/XM2w-4k-v2-Windows-Tray/blob/HEAD/GLOSSARY.md">Glossary</a></div>
+          <p class="note">Not affiliated with Endgame Gear.</p>
+        </div>
+        <dl class="facts"><dt>Mouse</dt><dd>Endgame Gear XM2w 4k v2 (dongle or cable)</dd><dt>System</dt><dd>Windows 10/11 x64</dd><dt>Latest</dt><dd data-latest="">See releases</dd></dl>
+      </div>
+    </div>
+  </section>
+  <!-- projects:end -->
 </main>
 
 <footer class="wrap"><div class="foot">
@@ -57,7 +198,7 @@
   </div>
 </div></footer>
 
-<script src="projects.js?v=11"></script>
-<script src="main.js?v=3"></script>
+<script src="projects.js?v=12"></script>
+<script src="main.js?v=4"></script>
 </body>
 </html>
