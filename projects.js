@@ -129,6 +129,7 @@ const PROJECTS = [
     imageAlt: "The XM2w Battery Tray settings window, Basic page with CPI levels",
     asset: /-win-x64\.zip$/i,
     links: [
+      ["Project page", "https://bockwurstwilly.github.io/xm2w-tray/"],
       ["View on GitHub", "https://github.com/BockwurstWilly/XM2w-4k-v2-Windows-Tray"],
       ["Glossary", "https://github.com/BockwurstWilly/XM2w-4k-v2-Windows-Tray/blob/HEAD/GLOSSARY.md"],
     ],
