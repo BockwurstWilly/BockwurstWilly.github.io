@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>XM2w 4k v2 Windows Tray – battery, settings, profiles &amp; polling test | BockwurstWilly Labs</title>
+<title>XM2w 4k v2 Companion for Windows – battery, settings, profiles &amp; polling test | BockwurstWilly Labs</title>
 <meta name="description" content="Free, open-source companion app for the Endgame Gear XM2w 4k v2 on Windows: battery percentage in the tray, all mouse settings (CPI, LOD, 4000 Hz polling rate, buttons, power saving), automatic profiles per game, on-screen CPI display, battery history and a polling rate test.">
 <link rel="canonical" href="https://bockwurstwilly.github.io/xm2w-tray/">
 <meta name="theme-color" content="#151312">
 <meta property="og:type" content="website">
-<meta property="og:title" content="XM2w 4k v2 Windows Tray – the companion app for your XM2w">
+<meta property="og:title" content="XM2w 4k v2 Companion – the Windows companion app for your XM2w">
 <meta property="og:description" content="Battery in the tray, every mouse setting, automatic profiles per game, CPI display and a polling rate test for the Endgame Gear XM2w 4k v2.">
 <meta property="og:url" content="https://bockwurstwilly.github.io/xm2w-tray/">
 <meta property="og:image" content="https://bockwurstwilly.github.io/xm2w-tray/settings-basic.jpg">
@@ -19,12 +19,12 @@
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "XM2w 4k v2 Windows Tray",
-  "alternateName": "XM2w Tray",
+  "name": "XM2w 4k v2 Companion",
+  "alternateName": "XM2w Companion",
   "description": "Companion app for the Endgame Gear XM2w 4k v2 on Windows: battery monitor, mouse settings, automatic profiles per game, CPI display, battery history and polling rate test.",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Windows 10, Windows 11",
-  "softwareVersion": "1.1.1",
+  "softwareVersion": "1.1.2",
   "license": "https://opensource.org/licenses/MIT",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
   "downloadUrl": "https://github.com/BockwurstWilly/XM2w-4k-v2-Windows-Tray/releases/latest",
@@ -197,7 +197,7 @@ footer a { color: var(--muted); }
       <div>
         <div class="kicker"><span class="dot"></span>Endgame Gear XM2w 4k v2 · Windows 10/11</div>
         <h1>Your whole XM2w,<br><em>right next to the clock.</em></h1>
-        <p class="lead">A lightweight companion app for the Endgame Gear XM2w 4k v2. Battery always visible, every setting of the official tool, profiles that switch by game, an on-screen CPI display, battery history and a polling rate test – all from one tray icon.</p>
+        <p class="lead"><strong>XM2w 4k v2 Companion</strong> is a lightweight Windows app for the Endgame Gear XM2w 4k v2. Battery always visible, every setting of the official tool, profiles that switch by game, an on-screen CPI display, battery history and a polling rate test – all from one tray icon.</p>
         <div class="actions">
           <a class="btn btn-main" id="dl" href="https://github.com/BockwurstWilly/XM2w-4k-v2-Windows-Tray/releases/latest">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2v8m-3.5-3.5L8 10l3.5-3.5M2.5 13.5h11"/></svg>
@@ -389,7 +389,7 @@ fetch("https://api.github.com/repos/BockwurstWilly/XM2w-4k-v2-Windows-Tray/relea
     clearTimeout(osdTimer);
     osdTimer = setTimeout(() => osd.classList.remove("on"), 1400);
   }
-  add(`<span class="c">// XM2w Tray started</span>`);
+  add(`<span class="c">// XM2w Companion started</span>`);
   add(`<span class="c">// open \\\\?\\hid#vid_3367&pid_1970&mi_01&col02</span>`);
   battery();
   let tick = 0;
