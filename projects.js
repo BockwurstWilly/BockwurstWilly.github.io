@@ -17,6 +17,7 @@ const CATEGORIES = [
   { id: "patches", title: "Patches & launchers", blurb: "Make the original game run well on Windows 10/11." },
   { id: "mods",    title: "Mods",                blurb: "New things to play inside existing games." },
   { id: "ports",   title: "Ports",               blurb: "Console games running natively on the PC." },
+  { id: "tools",   title: "Tools",               blurb: "Small helpers for the hardware you play with." },
 ];
 
 const PROJECTS = [
@@ -113,5 +114,24 @@ const PROJECTS = [
       ["GitHub", "https://github.com/BockwurstWilly/BabylonInfernalis"],
     ],
     note: "No game data included.",
+  },
+  {
+    category: "tools",
+    repo: "XM2w-4k-v2-Windows-Tray",
+    kind: "Tray app · mouse settings",
+    title: "XM2w 4k v2 Windows Tray",
+    text: "An unofficial tray app for the Endgame Gear XM2w 4k v2 wireless mouse. The battery level sits in the system tray all the time, with a runtime estimate and a warning before it runs empty. A settings window covers CPI, lift-off distance, polling rate, buttons and power saving – plus profiles that switch by game, an on-screen CPI display and a polling rate test.",
+    facts: [
+      ["Mouse",  "Endgame Gear XM2w 4k v2 (dongle or cable)"],
+      ["System", "Windows 10/11 x64"],
+    ],
+    image: "img/xm2w-tray.jpg",
+    imageAlt: "The XM2w Battery Tray settings window, Basic page with CPI levels",
+    asset: /-win-x64\.zip$/i,
+    links: [
+      ["View on GitHub", "https://github.com/BockwurstWilly/XM2w-4k-v2-Windows-Tray"],
+      ["Glossary", "https://github.com/BockwurstWilly/XM2w-4k-v2-Windows-Tray/blob/HEAD/GLOSSARY.md"],
+    ],
+    note: "Not affiliated with Endgame Gear.",
   },
 ];
