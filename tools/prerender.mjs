@@ -68,9 +68,10 @@ ${ind(4, list.map(detail).join("\n"))}
 const file = path.join(root, "index.html");
 let html = fs.readFileSync(file, "utf8");
 const put = (name, body) => {
-  const re = new RegExp(`(<!-- ${name}:start -->)[\s\S]*?(<!-- ${name}:end -->)`);
+  // Backslashes are doubled: in a template string "\s" would become a plain "s".
+  const re = new RegExp(`(<!-- ${name}:start -->)[\\s\\S]*?(<!-- ${name}:end -->)`);
   if (!re.test(html)) throw new Error(`marker ${name} missing in index.html`);
-  html = html.replace(re, `$1${body}$2`);
+  html = html.replace(re, (_, start, end) => start + body + end); // a "$" in the text stays literal
 };
 put("count", String(PROJECTS.length));
 put("nav", nav);
