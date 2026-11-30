@@ -31,7 +31,7 @@ const PROJECTS = [
       ["Game",   "Blood II: The Chosen + The Nightmare Levels (GOG)"],
       ["System", "Windows 10/11"],
     ],
-    image: "img/blood2-hd.jpg?v=2",
+    image: "img/blood2-hd.jpg?v=3",
     imageAlt: "The Blood II HD launcher, graphics settings page",
     asset: /\.zip$/i,
     links: [["View on GitHub", "https://github.com/BockwurstWilly/Blood2-HD-Patch"]],
