@@ -39,8 +39,8 @@
 
 <main class="wrap" id="projects">
   <div class="sticky">
-    <div class="label"><span>Projects</span><span id="count"><!-- count:start -->7<!-- count:end --></span></div>
-    <nav class="catnav" id="catnav" aria-label="Project categories"><!-- nav:start --><a href="#patches">Patches &amp; launchers<span>4</span></a><a href="#mods">Mods<span>1</span></a><a href="#ports">Ports<span>1</span></a><a href="#tools">Tools<span>1</span></a><!-- nav:end --></nav>
+    <div class="label"><span>Projects</span><span id="count"><!-- count:start -->8<!-- count:end --></span></div>
+    <nav class="catnav" id="catnav" aria-label="Project categories"><!-- nav:start --><a href="#patches">Patches &amp; launchers<span>4</span></a><a href="#mods">Mods<span>1</span></a><a href="#ports">Ports<span>2</span></a><a href="#tools">Tools<span>1</span></a><!-- nav:end --></nav>
   </div>
   <!-- projects:start -->
   <section class="category" id="patches">
@@ -140,7 +140,7 @@
     </div>
   </section>
   <section class="category" id="ports">
-    <header class="cat-head"><h2>Ports</h2><p>Console games running natively on the PC.</p></header>
+    <header class="cat-head"><h2>Ports</h2><p>Old games rebuilt to run natively on today’s PCs.</p></header>
     <div class="grid">
       <article class="tile" id="babyloninfernalis">
         <div class="shot panel" aria-hidden="true"><span>Babylon Infernalis</span></div>
@@ -151,6 +151,15 @@
           <div class="actions"><button class="more" type="button" aria-expanded="false" aria-controls="babyloninfernalis-detail">Details</button></div>
         </div>
       </article>
+      <article class="tile" id="holidayisland-sourceport">
+        <div class="shot"><img src="img/holiday-island-port.jpg" alt="The Holiday Island Port launcher, graphics settings page" decoding="async" loading="lazy"></div>
+        <div class="tile-body">
+          <p class="kind">Source port &amp; launcher</p>
+          <h3>Holiday Island</h3>
+          <p class="teaser">An unofficial source port of the 1996 Win16 island-building game. Rebuilt in C++17 with SDL3 as a native 64-bit program – no emulator, no otvdm. Same island, rules, movies, sound and music, compared tick by tick against the running original; save games stay interchangeable both ways. High resolution, fullscreen or windowed, with a launcher and a one-file setup that needs no admin rights.</p>
+          <div class="actions"><a class="btn" href="https://github.com/BockwurstWilly/HolidayIsland-SourcePort/releases/latest">Download</a><button class="more" type="button" aria-expanded="false" aria-controls="holidayisland-sourceport-detail">Details</button></div>
+        </div>
+      </article>
       <div class="detail" id="babyloninfernalis-detail" hidden="">
         <div class="detail-text">
           <h4>Babylon Infernalis</h4>
@@ -159,6 +168,15 @@
           <p class="note">No game data included.</p>
         </div>
         <dl class="facts"><dt>Status</dt><dd>Source only – bring your own USA ROM</dd><dt>System</dt><dd>Windows 10/11 x64, Direct3D 12 or Vulkan</dd></dl>
+      </div>
+      <div class="detail" id="holidayisland-sourceport-detail" hidden="">
+        <div class="detail-text">
+          <h4>Holiday Island</h4>
+          <p class="text">An unofficial source port of the 1996 Win16 island-building game. Rebuilt in C++17 with SDL3 as a native 64-bit program – no emulator, no otvdm. Same island, rules, movies, sound and music, compared tick by tick against the running original; save games stay interchangeable both ways. High resolution, fullscreen or windowed, with a launcher and a one-file setup that needs no admin rights.</p>
+          <div class="actions"><a class="link" href="https://github.com/BockwurstWilly/HolidayIsland-SourcePort">View on GitHub</a></div>
+          <p class="note">No game data included.</p>
+        </div>
+        <dl class="facts"><dt>Needs</dt><dd>Your own installation of the original game</dd><dt>System</dt><dd>Windows 10/11 x64</dd><dt>Latest</dt><dd data-latest="">See releases</dd></dl>
       </div>
     </div>
   </section>

@@ -16,7 +16,7 @@ const GITHUB_USER = "BockwurstWilly";
 const CATEGORIES = [
   { id: "patches", title: "Patches & launchers", blurb: "Make the original game run well on Windows 10/11." },
   { id: "mods",    title: "Mods",                blurb: "New things to play inside existing games." },
-  { id: "ports",   title: "Ports",               blurb: "Console games running natively on the PC." },
+  { id: "ports",   title: "Ports",               blurb: "Old games rebuilt to run natively on today’s PCs." },
   { id: "tools",   title: "Tools",               blurb: "Small helpers for the hardware you play with." },
 ];
 
@@ -113,6 +113,22 @@ const PROJECTS = [
       ["Build instructions", "https://github.com/BockwurstWilly/BabylonInfernalis/blob/HEAD/BUILDING.md"],
       ["GitHub", "https://github.com/BockwurstWilly/BabylonInfernalis"],
     ],
+    note: "No game data included.",
+  },
+  {
+    category: "ports",
+    repo: "HolidayIsland-SourcePort",
+    kind: "Source port & launcher",
+    title: "Holiday Island",
+    text: "An unofficial source port of the 1996 Win16 island-building game. Rebuilt in C++17 with SDL3 as a native 64-bit program – no emulator, no otvdm. Same island, rules, movies, sound and music, compared tick by tick against the running original; save games stay interchangeable both ways. High resolution, fullscreen or windowed, with a launcher and a one-file setup that needs no admin rights.",
+    facts: [
+      ["Needs",  "Your own installation of the original game"],
+      ["System", "Windows 10/11 x64"],
+    ],
+    image: "img/holiday-island-port.jpg",
+    imageAlt: "The Holiday Island Port launcher, graphics settings page",
+    asset: /\.zip$/i,
+    links: [["View on GitHub", "https://github.com/BockwurstWilly/HolidayIsland-SourcePort"]],
     note: "No game data included.",
   },
   {
