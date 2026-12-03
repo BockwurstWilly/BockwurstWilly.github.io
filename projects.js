@@ -120,9 +120,9 @@ const PROJECTS = [
     repo: "HolidayIsland-SourcePort",
     kind: "Source port & launcher",
     title: "Holiday Island",
-    text: "An unofficial source port of the 1996 Win16 island-building game. Rebuilt in C++17 with SDL3 as a native 64-bit program – no emulator, no otvdm. Same island, rules, movies, sound and music, compared tick by tick against the running original; save games stay interchangeable both ways. High resolution, fullscreen or windowed, with a launcher and a one-file setup that needs no admin rights.",
+    text: "An unofficial source port of the 1996 Win16 island-building game. Rebuilt in C++17 with SDL3 as a native 64-bit program – no emulator, no otvdm. Same island, rules, movies, sound and music, compared tick by tick against the running original; save games stay interchangeable both ways. Also plays the 1997 relaunch (“Erweiterte Version”) with all twelve scenarios. High resolution, fullscreen or windowed, with a launcher and a one-file setup that needs no admin rights and takes the game data from your installation or CD.",
     facts: [
-      ["Needs",  "Your own installation of the original game"],
+      ["Needs",  "The original game: your installation and/or the CD"],
       ["System", "Windows 10/11 x64"],
     ],
     image: "img/holiday-island-port.jpg",
