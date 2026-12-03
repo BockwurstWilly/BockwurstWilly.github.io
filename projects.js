@@ -128,7 +128,10 @@ const PROJECTS = [
     image: "img/holiday-island-port.jpg",
     imageAlt: "The Holiday Island Port launcher, graphics settings page",
     asset: /\.zip$/i,
-    links: [["View on GitHub", "https://github.com/BockwurstWilly/HolidayIsland-SourcePort"]],
+    links: [
+      ["Project page", "https://bockwurstwilly.github.io/holiday-island-port/"],
+      ["GitHub", "https://github.com/BockwurstWilly/HolidayIsland-SourcePort"],
+    ],
     note: "No game data included.",
   },
   {
