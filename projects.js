@@ -38,6 +38,21 @@ const PROJECTS = [
   },
   {
     category: "patches",
+    repo: "Tzar-HD-Patch",
+    kind: "HD patch & launcher",
+    title: "Tzar: The Burden of the Crown",
+    text: "An unofficial HD patch with its own launcher for the GOG and Steam release. Fixes the invalid-configuration startup error in memory, adds 16:9 and 16:10 widescreen with an automatically widened HUD, bundles cnc-ddraw and DSOAL EAX audio, and restores all ten MIDI music tracks on Windows 11. Uninstalling restores the game folder byte for byte.",
+    facts: [
+      ["Game",   "Tzar: The Burden of the Crown (GOG or Steam)"],
+      ["System", "Windows 10/11"],
+    ],
+    image: "img/tzar-hd.jpg",
+    imageAlt: "The Tzar HD launcher, graphics settings page",
+    asset: /\.zip$/i,
+    links: [["View on GitHub", "https://github.com/BockwurstWilly/Tzar-HD-Patch"]],
+  },
+  {
+    category: "patches",
     repo: "CoC-DCotE-HD-Patch",
     kind: "HD patch & launcher",
     title: "Call of Cthulhu: Dark Corners of the Earth",
