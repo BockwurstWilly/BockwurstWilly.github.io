@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ParaWorld HD Patch – the 2006 dinosaur RTS on Windows 10/11, in HD | BockwurstWilly Labs</title>
+<meta name="description" content="Unofficial HD patch and launcher for ParaWorld (SEK / Deep Silver, 2006): any resolution, borderless fullscreen, UI scale for 4K screens, frame rate beyond 25 fps, optional HD extras. One setup installs the game from DVD or Gold Edition, the community WinFix and BoosterPack 3.0, and uninstalls byte for byte. Needs your own German copy of the game.">
+<link rel="canonical" href="https://bockwurstwilly.github.io/paraworld-hd/">
+<meta name="theme-color" content="#121410">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ParaWorld HD Patch – the 2006 dinosaur RTS on Windows 10/11, in HD">
+<meta property="og:description" content="One setup brings any German ParaWorld to the newest state and adds any resolution, UI scale, more than 25 fps and optional HD extras.">
+<meta property="og:url" content="https://bockwurstwilly.github.io/paraworld-hd/">
+<meta property="og:image" content="https://bockwurstwilly.github.io/paraworld-hd/launcher-graphics.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preload" href="../fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ParaWorld HD Patch",
+  "alternateName": "ParaWorld HD Launcher",
+  "description": "Unofficial HD patch and launcher for ParaWorld (2006) on Windows 10/11: any resolution, borderless fullscreen, UI scale, frame rate beyond 25 fps, optional HD extras, byte-exact uninstall. Requires the original German game.",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "softwareVersion": "1.0",
+  "license": "https://polyformproject.org/licenses/noncommercial/1.0.0/",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  "downloadUrl": "https://github.com/BockwurstWilly/ParaWorld-HD-Patch/releases/latest",
+  "codeRepository": "https://github.com/BockwurstWilly/ParaWorld-HD-Patch",
+  "author": { "@type": "Person", "name": "BockwurstWilly", "url": "https://github.com/BockwurstWilly" }
+}
+</script>
+<style>
+@font-face { font-family: "Inter"; src: url(../fonts/inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url(../fonts/newsreader.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+
+:root {
+  --bg: #121410; --bg2: #191c15; --bg3: #20241a; --line: #2a2f22; --line2: #3a412f;
+  --text: #eceae2; --muted: #a3a593; --faint: #767a68;
+  --sea: #e8902a; --sea-hi: #f2a84a; --sand: #e2c27a; --palm: #8fd14f; --coral: #ee7a5a;
+  --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Newsreader", Georgia, serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img { display: block; max-width: 100%; height: auto; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 40px; }
+code, .mono { font-family: var(--mono); }
+code { color: var(--sand); font-size: .92em; }
+
+/* background: sea grid with a warm sun, fading out */
+.grid-bg { position: relative; }
+.grid-bg::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(closest-side at 78% 22%, rgba(242, 168, 74, .14), transparent 70%),
+    radial-gradient(closest-side at 62% 55%, rgba(110, 160, 60, .22), transparent 85%),
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px) 0 0 / 32px 32px;
+  -webkit-mask: linear-gradient(#000 60%, transparent); mask: linear-gradient(#000 60%, transparent);
+}
+.grid-bg > * { position: relative; }
+
+.bar { display: flex; align-items: center; padding: 22px 0; font-size: 14px; }
+.brand { font-weight: 500; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
+.bar nav { margin-left: auto; display: flex; gap: 24px; }
+.bar nav a { color: var(--muted); text-decoration: none; }
+.bar nav a:hover { color: var(--text); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; padding: 48px 0 88px; }
+.kicker { font: 500 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--sea-hi); display: flex; gap: 10px; align-items: center; }
+.kicker .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--palm); box-shadow: 0 0 10px var(--palm); animation: pulse 2s infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+h1 { font: 600 clamp(36px, 5vw, 58px)/1.02 var(--sans); letter-spacing: -.035em; margin: 18px 0 18px; }
+h1 em { font: italic 400 1.04em var(--serif); letter-spacing: -.01em; color: var(--sand); }
+.lead { color: var(--muted); font-size: 18px; max-width: 32em; margin: 0 0 28px; }
+.lead strong { color: var(--text); font-weight: 600; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 8px; font-weight: 600; font-size: 15px; text-decoration: none; transition: background .15s, border-color .15s; }
+.btn-main { background: var(--sea); color: #1d1206; }
+.btn-main:hover { background: var(--sea-hi); }
+.btn-ghost { border: 1px solid var(--line2); color: var(--text); }
+.btn-ghost:hover { border-color: var(--muted); }
+.meta { font: 12px/1.5 var(--mono); color: var(--faint); margin-top: 14px; }
+
+/* hero visual: the port with a lockstep log on top */
+.panel { background: linear-gradient(180deg, var(--bg2), #151918); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 40px 80px -30px rgba(0,0,0,.85); }
+.panel-head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--line); font: 11px/1 var(--mono); color: var(--faint); letter-spacing: .06em; }
+.panel-head i { width: 9px; height: 9px; border-radius: 50%; background: var(--line2); display: inline-block; }
+.panel-head span { margin-left: 6px; }
+.shot { position: relative; background: #0a0c0a; }
+.shot img { width: 100%; height: auto; }
+.log { position: absolute; left: 12px; right: 12px; bottom: 12px; font: 11.5px/1.6 var(--mono); padding: 10px 12px; border-radius: 8px;
+  background: rgba(10, 13, 13, .86); border: 1px solid rgba(255,255,255,.08); color: var(--muted); white-space: pre; overflow: hidden;
+  height: 104px; display: flex; flex-direction: column; justify-content: flex-end; backdrop-filter: blur(2px); }
+.log .o { color: var(--sand); }
+.log .p { color: var(--sea-hi); }
+.log .ok { color: var(--palm); }
+.log .c { color: var(--faint); }
+
+/* sections */
+section { padding: 84px 0; border-top: 1px solid var(--line); }
+.sec-label { font: 500 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); margin: 0 0 14px; }
+h2 { font: 600 clamp(26px, 3.4vw, 36px)/1.15 var(--sans); letter-spacing: -.025em; margin: 0 0 14px; }
+.sub { color: var(--muted); max-width: 42em; margin: 0 0 40px; }
+
+/* spec strip */
+.specs { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-top: -40px; background: var(--bg2); }
+.spec { padding: 22px 24px; border-right: 1px solid var(--line); }
+.spec:last-child { border-right: 0; }
+.spec b { display: block; font: 600 28px/1.1 var(--sans); letter-spacing: -.02em; }
+.spec b small { font-size: 15px; color: var(--muted); font-weight: 500; }
+.spec span { font: 12px/1.4 var(--mono); color: var(--faint); }
+
+/* features */
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.feat { background: var(--bg); padding: 26px 26px 28px; }
+.feat .id { font: 11px/1 var(--mono); color: var(--sea-hi); letter-spacing: .1em; }
+.feat h3 { font-size: 17px; margin: 12px 0 6px; letter-spacing: -.01em; }
+.feat p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+/* screenshots */
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+figure { margin: 0; }
+.frame { border: 1px solid var(--line2); border-radius: 10px; overflow: hidden; background: #000; box-shadow: 0 30px 60px -30px rgba(0,0,0,.9); }
+.frame img { width: 100%; height: auto; }
+.frame.fit img { object-fit: contain; background: #0b0d0d; }
+.frame.pix img { image-rendering: pixelated; }
+figcaption { font: 12px/1.5 var(--mono); color: var(--faint); margin-top: 10px; }
+
+/* checked */
+.proto { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+td:last-child { color: var(--muted); }
+.hex { background: #0d100f; border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; font: 12.5px/1.75 var(--mono); color: var(--muted); overflow-x: auto; white-space: pre; }
+.hex .k { color: var(--faint); } .hex .a { color: var(--sand); } .hex .b { color: var(--sea-hi); } .hex .h { color: var(--palm); }
+
+/* editions */
+.meter { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.m { border: 1px solid var(--line); border-radius: 12px; padding: 24px; background: var(--bg2); }
+.m .lbl { font: 12px var(--mono); color: var(--faint); }
+.m .val { font: 600 34px/1.1 var(--sans); letter-spacing: -.03em; margin: 8px 0 14px; }
+.m ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14.5px; }
+.m li { margin: 3px 0; }
+.barline { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; margin-bottom: 14px; }
+.barline i { display: block; height: 100%; background: linear-gradient(90deg, var(--sea), var(--sand)); }
+
+/* steps & faq */
+.steps { counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.step { border-top: 2px solid var(--sea); padding-top: 16px; }
+.step::before { counter-increment: s; content: "0" counter(s); font: 12px var(--mono); color: var(--sea-hi); }
+.step h3 { margin: 8px 0 6px; font-size: 17px; }
+.step p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.keys { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 14px; color: var(--muted); }
+kbd { font: 12px/1 var(--mono); color: var(--text); border: 1px solid var(--line2); border-bottom-width: 2px; border-radius: 5px; padding: 3px 7px; background: var(--bg2); }
+details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font: 18px/1 var(--mono); color: var(--faint); }
+details[open] summary::after { content: "–"; }
+details p { color: var(--muted); margin: 10px 0 0; max-width: 46em; }
+
+footer { border-top: 1px solid var(--line); padding: 40px 0 60px; color: var(--faint); font-size: 13px; }
+footer a { color: var(--muted); }
+
+@media (max-width: 880px) {
+  .wrap { padding: 0 22px; }
+  .bar nav { gap: 16px; }
+  .bar nav a.opt { display: none; }
+  .hero, .proto, .shots, .meter { grid-template-columns: 1fr; }
+  .hero { padding-top: 24px; }
+  .specs { grid-template-columns: 1fr 1fr; }
+  .spec:nth-child(2) { border-right: 0; }
+  .spec:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .features, .steps { grid-template-columns: 1fr; }
+  .log { position: static; height: 92px; font-size: 10.5px; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: #0d100f; }
+  .panel-head span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="grid-bg">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="../">BockwurstWilly Labs</a>
+      <nav>
+        <a href="#features">Features</a>
+        <a class="opt" href="#setup">What the setup does</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/BockwurstWilly/ParaWorld-HD-Patch">GitHub</a>
+      </nav>
+    </div>
+
+    <header class="hero">
+      <div>
+        <div class="kicker"><span class="dot"></span>HD patch &amp; launcher · Windows 10/11 · German edition</div>
+        <h1>ParaWorld,<br><em>sharp as a raptor’s tooth.</em></h1>
+        <p class="lead"><strong>ParaWorld HD Patch</strong> makes the 2006 dinosaur strategy game by SEK run well on today’s Windows. One setup brings your DVD or Gold Edition to the newest state – game, WinFix and community BoosterPack 3.0 included – and adds any resolution, a UI scale for large screens, more than 25 fps and a few HD extras you can switch on one by one.</p>
+        <div class="actions">
+          <a class="btn btn-main" id="dl" href="https://github.com/BockwurstWilly/ParaWorld-HD-Patch/releases/latest">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2v8m-3.5-3.5L8 10l3.5-3.5M2.5 13.5h11"/></svg>
+            <span id="dl-text">Download for Windows</span></a>
+          <a class="btn btn-ghost" href="https://github.com/BockwurstWilly/ParaWorld-HD-Patch">Source on GitHub</a>
+        </div>
+        <p class="meta" id="dl-meta">Free · needs your own German copy of the game (DVD or Gold Edition)</p>
+      </div>
+
+      <div class="panel" aria-label="The ParaWorld HD launcher, graphics page">
+        <div class="panel-head"><i></i><i></i><i></i><span>ParaWorldHD.exe · graphics</span></div>
+        <div class="shot">
+          <img src="launcher-graphics.jpg" width="1200" height="1025" alt="The ParaWorld HD launcher, graphics page: fullscreen, interface size 200 %, window size like the screen, 60 fps, maximum detail, view distance and camera distance">
+        </div>
+      </div>
+    </header>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="specs">
+    <div class="spec"><b>4K<small> · 200 %</small></b><span>any resolution, UI scaled to fit</span></div>
+    <div class="spec"><b>25 → 240<small> fps</small></b><span>up to your monitor, steady scrolling</span></div>
+    <div class="spec"><b>1<small> setup</small></b><span>game, WinFix, BoosterPack 3.0, patch</span></div>
+    <div class="spec"><b>0</b><span>bytes left behind after uninstall</span></div>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <p class="sec-label">// Features</p>
+    <h2>The game you remember. On the screen you have now.</h2>
+    <p class="sub">ParaWorld was built for 2006 monitors and Windows XP. Its copy protection keeps the DVD from starting on Windows 10/11, its menus shrink to stamps on a 4K screen, and it is locked to 25 frames per second. The patch fixes all of that in memory – the game files on disk stay the originals, backed up before anything is touched.</p>
+    <div class="features">
+      <div class="feat"><span class="id">01 · RESOLUTION</span><h3>Any screen, any size</h3><p>Borderless fullscreen that survives Alt+Tab, or a window. The picture is always drawn at full screen resolution; the interface is scaled up, so menus stay readable on 4K.</p></div>
+      <div class="feat"><span class="id">02 · FRAME RATE</span><h3>Beyond 25 fps</h3><p>30, 60 or up to your monitor’s refresh rate (as high as 240), or unlimited. Steady scrolling keeps the camera as fast as in the original at any frame rate.</p></div>
+      <div class="feat"><span class="id">03 · VIEW</span><h3>Further out, more to see</h3><p>Graphics detail, view distance and camera distance on sliders – the view distance grows with the camera by itself.</p></div>
+      <div class="feat"><span class="id">04 · HD EXTRAS</span><h3>Classic or Extended</h3><p><strong>Classic</strong> keeps the original feel. <strong>Extended</strong> adds a smooth main menu, smooth cloth, a zoom that doesn’t tilt to the horizon, turning buildings by dragging and the whole menu picture – each on its own switch.</p></div>
+      <div class="feat"><span class="id">05 · SAME GAME FOR LAN</span><h3>DVD or Gold, same result</h3><p>Every installation ends up with patch 1.05 data, community fixes and the BoosterPack 3.0 content. Friends who installed from different discs can still play together.</p></div>
+      <div class="feat"><span class="id">06 · SETUP</span><h3>Install, update, remove</h3><p>One small setup. The launcher checks once a day for a new version and installs it on request – your settings stay. Uninstalling restores the game folder byte for byte; your savegames always stay.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="sec-label">// Screenshots</p>
+    <h2>One launcher for everything.</h2>
+    <p class="sub">All settings in one place, in the game’s own jungle look. Click the <strong>?</strong> in the title bar and every switch explains itself.</p>
+    <div class="shots">
+      <figure><div class="frame"><img src="launcher-extras.jpg" width="1200" height="1025" loading="lazy" alt="Launcher page HD extras: style Extended, smooth menu, steady scrolling, smooth cloth, modern zoom, turning buildings by dragging, whole menu picture"></div><figcaption>hd extras · each one on its own switch</figcaption></figure>
+      <figure><div class="frame"><img src="launcher-game.jpg" width="1200" height="1025" loading="lazy" alt="Launcher page Game: game language, AI assistance for economy, defence and offence, skip the intro videos, launcher language"></div><figcaption>game · language, AI assistance, skip the intro videos</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="setup">
+  <div class="wrap">
+    <p class="sec-label">// What the setup does</p>
+    <h2>From any German copy to the newest state.</h2>
+    <p class="sub">The setup ships none of the game, the WinFix or the BoosterPack. It fetches the community packages from ModDB in a window you control, or takes the files you already have next to it, and checks every one by size and checksum before it is used.</p>
+    <div class="proto">
+      <table>
+        <thead><tr><th>Step</th><th>What happens</th></tr></thead>
+        <tbody>
+          <tr><td>Game</td><td>finds your installation, or installs straight from the disc or ISO – without the Tagès copy protection driver</td></tr>
+          <tr><td>WinFix 2.3</td><td>SEK’s own later 1.05 programs without copy protection (community package, ModDB), so the game starts on Windows 10/11</td></tr>
+          <tr><td>BoosterPack 3.0.1</td><td>patch 1.05 data, community fixes, readable texts and the extra content – missions, maps, heroes, units (community package, ModDB, 1.1 GB)</td></tr>
+          <tr><td>HD patch</td><td>the in-memory fixes and the HD launcher, shortcuts on the desktop and in the Start menu</td></tr>
+          <tr><td>Backup</td><td>every original file is saved before it is replaced, so uninstalling can put it back</td></tr>
+        </tbody>
+      </table>
+      <div class="meter" style="grid-template-columns: 1fr;">
+        <div class="m"><span class="lbl">ParaWorld · DVD · 2006</span><div class="val">1.00 → 1.05</div><div class="barline"><i style="width:100%"></i></div>
+          <ul><li>Installed from the disc, copy protection driver left out</li><li>WinFix and BoosterPack bring it to the Gold state and beyond</li></ul></div>
+        <div class="m"><span class="lbl">ParaWorld · Gold Edition</span><div class="val">1.05 → 1.05 + BP 3.0</div><div class="barline"><i style="width:100%"></i></div>
+          <ul><li>Already patched – gets the same community data on top</li><li>Ends up with the same game data as a DVD installation</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="sec-label">// Install</p>
+    <h2>Three steps back to the island.</h2>
+    <div class="steps">
+      <div class="step"><h3>Download</h3><p>Get <code>ParaWorldHD_Setup.exe</code>. The release notes list its SHA-256 checksum. Windows 10/11.</p></div>
+      <div class="step"><h3>Install</h3><p>Choose your game folder or the disc, let the setup fetch WinFix and BoosterPack (or pick files you already have), click <strong>Install</strong>.</p></div>
+      <div class="step"><h3>Play</h3><p>Start <strong>ParaWorld – HD Launcher</strong> from the desktop, pick resolution and extras, press <strong>PLAY</strong>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <p class="sec-label">// FAQ</p>
+    <h2>Questions</h2>
+    <details><summary>Do I need the original game?</summary><p>Yes – the German ParaWorld, either the original DVD (1.00) or the Gold Edition (1.05), as a disc, a mounted ISO or already installed. You also need your own CD key. Other language editions are not tested.</p></details>
+    <details><summary>Which language is the game in?</summary><p>German, like your copy: texts and speech come from your game data. The launcher and the setup speak German and English.</p></details>
+    <details><summary>Windows says “An Application Control policy has blocked this file”.</summary><p>That is Smart App Control on Windows 11. It blocks programs without a digital signature – the setup, but also the game itself and the WinFix. Turn it off under Windows Security → App &amp; browser control → Smart App Control settings. Microsoft Defender keeps running.</p></details>
+    <details><summary>Does it work without the internet?</summary><p>Yes. Put <code>WinFix_2.3.exe</code> and <code>BoosterPack_3.0.1.exe</code> next to the setup or in your Downloads folder – any file name works, the setup recognises them by size and checksum. Keep them: if a download link ever dies, you can still install.</p></details>
+    <details><summary>What happens to my savegames?</summary><p>Nothing. They live in your Documents folder; neither installing, updating nor uninstalling touches them. Savegames from before the patch load as before.</p></details>
+    <details><summary>Can I go back to the original?</summary><p>Uninstall from the launcher or Apps &amp; Features. “Only the HD patch” restores the game folder byte for byte; “the whole game too” is offered if this setup installed it.</p></details>
+    <details><summary>Was AI involved?</summary><p>Yes – the patch was made by BockwurstWilly using Claude (Anthropic): reverse engineering the game, writing the fixes, the launcher and the setup, and testing them in the running game.</p></details>
+    <details><summary>Can I use the code?</summary><p>The patch’s own code is under the PolyForm Noncommercial License 1.0.0: free for non-commercial use. WinFix and BoosterPack belong to their authors and are never bundled.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Unofficial fan project. Not affiliated with or endorsed by SEK, Sunflowers, Deep Silver or the authors of the community packages it uses. ParaWorld is a trademark of its owners. No game files are included – you need your own copy. Thanks to Qendo for the WinFix and to the ParaWorld community for the BoosterPack.</p>
+    <p>Made by BockwurstWilly using generative AI · <a href="../">More projects</a> · <a href="https://github.com/BockwurstWilly/ParaWorld-HD-Patch">GitHub</a></p>
+  </div>
+</footer>
+
+<script>
+// Download button: newest release, the setup itself
+fetch("https://api.github.com/repos/BockwurstWilly/ParaWorld-HD-Patch/releases/latest")
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(j => {
+    const a = (j.assets || []).find(a => /\.exe$/i.test(a.name));
+    if (!a) return;
+    document.getElementById("dl").href = a.browser_download_url;
+    document.getElementById("dl-text").textContent = `Download ${j.tag_name}`;
+    document.getElementById("dl-meta").textContent = `${a.name} · ${(a.size / 1048576).toFixed(1)} MB · free · needs your own German copy of the game`;
+  }).catch(() => {});
+</script>
+</body>
+</html>

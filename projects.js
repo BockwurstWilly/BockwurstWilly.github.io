@@ -49,7 +49,10 @@ const PROJECTS = [
     image: "img/paraworld-hd.jpg",
     imageAlt: "The ParaWorld HD launcher, graphics settings page",
     asset: /\.exe$/i,
-    links: [["View on GitHub", "https://github.com/BockwurstWilly/ParaWorld-HD-Patch"]],
+    links: [
+      ["Project page", "https://bockwurstwilly.github.io/paraworld-hd/"],
+      ["View on GitHub", "https://github.com/BockwurstWilly/ParaWorld-HD-Patch"],
+    ],
     note: "Made for the German release of the game; the launcher speaks German and English.",
   },
   {
