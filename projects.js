@@ -38,6 +38,22 @@ const PROJECTS = [
   },
   {
     category: "patches",
+    repo: "ParaWorld-HD-Patch",
+    kind: "HD patch & launcher",
+    title: "ParaWorld",
+    text: "An unofficial HD patch with its own launcher. One setup brings the DVD or the Gold Edition to the newest state – WinFix and community BoosterPack 3.0 fetched and checked for you, so every PC has the same game for LAN – and adds any resolution, borderless fullscreen, a UI scale for large screens, a frame rate limit beyond 25 fps and optional HD extras. Uninstalling restores the game folder byte for byte.",
+    facts: [
+      ["Game",   "ParaWorld, German edition (DVD 1.00 or Gold Edition 1.05)"],
+      ["System", "Windows 10/11"],
+    ],
+    image: "img/paraworld-hd.jpg",
+    imageAlt: "The ParaWorld HD launcher, graphics settings page",
+    asset: /\.exe$/i,
+    links: [["View on GitHub", "https://github.com/BockwurstWilly/ParaWorld-HD-Patch"]],
+    note: "Made for the German release of the game; the launcher speaks German and English.",
+  },
+  {
+    category: "patches",
     repo: "Tzar-HD-Patch",
     kind: "HD patch & launcher",
     title: "Tzar: The Burden of the Crown",
