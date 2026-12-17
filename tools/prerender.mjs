@@ -24,13 +24,18 @@ function tile(p) {
     ? `<div class="shot"><img src="${esc(p.image)}" alt="${esc(p.imageAlt || "")}" decoding="async" loading="lazy"></div>`
     : `<div class="shot panel" aria-hidden="true"><span>${esc(p.title)}</span></div>`;
   const button = p.asset ? `<a class="btn" href="${releases}">Download</a>` : "";
+  // a project with its own page links there directly; the others open the detail panel
+  const page = (p.links.find(([l]) => l === "Project page") || [])[1];
+  const more = page
+    ? `<a class="more" href="${esc(page)}">Project page</a>`
+    : `<button class="more" type="button" aria-expanded="false" aria-controls="${id}-detail">Details</button>`;
   return `<article class="tile" id="${id}">
   ${media}
   <div class="tile-body">
     <p class="kind">${esc(p.kind)}</p>
     <h3>${esc(p.title)}</h3>
     <p class="teaser">${esc(p.text)}</p>
-    <div class="actions">${button}<button class="more" type="button" aria-expanded="false" aria-controls="${id}-detail">Details</button></div>
+    <div class="actions">${button}${more}</div>
   </div>
 </article>`;
 }

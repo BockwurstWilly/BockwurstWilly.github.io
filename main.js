@@ -1,6 +1,7 @@
 // The project list is written into index.html as static HTML by tools/prerender.mjs
 // (so search engines and visitors without JS see it). This script adds the behaviour:
-// "Details" opens the long text, facts and links in a panel under the tile's row, and
+// "Details" opens the long text, facts and links in a panel under the tile's row (projects with their own
+// page show a direct "Project page" link instead), and
 // each Download button gets the latest GitHub release. If the static HTML does not
 // match projects.js (prerender not run), the list is built here from projects.js.
 // Without JS or without API access, every Download button leads to the releases page.
@@ -25,6 +26,11 @@ function formatSize(bytes) {
 }
 
 let openTile = null;
+
+function projectPage(p) {
+  const l = p.links.find(([label]) => label === "Project page");
+  return l ? l[1] : null;
+}
 
 function closeDetail() {
   if (!openTile) return;
@@ -58,7 +64,11 @@ function buildTile(p, grid) {
 
   let button = null;
   if (p.asset) button = h("a", { class: "btn", href: releases }, "Download");
-  const toggle = h("button", { class: "more", type: "button", "aria-expanded": "false", "aria-controls": id + "-detail" }, "Details");
+  // a project with its own page links there directly; the others open the detail panel
+  const page = projectPage(p);
+  const toggle = page
+    ? h("a", { class: "more", href: page }, "Project page")
+    : h("button", { class: "more", type: "button", "aria-expanded": "false", "aria-controls": id + "-detail" }, "Details");
 
   const media = p.image
     ? h("div", { class: "shot" }, h("img", { src: p.image, alt: p.imageAlt || "", decoding: "async", loading: "lazy" }))
@@ -88,10 +98,10 @@ function buildTile(p, grid) {
 
 // adds the behaviour to a tile and its (hidden) detail panel
 function wireTile(p, grid, tile, detail) {
-  const toggle = tile.querySelector(".more");
+  const toggle = tile.querySelector("button.more");   // tiles with a project page link there instead
   const button = tile.querySelector(".btn");
   const latest = detail.querySelector("[data-latest]");
-  toggle.addEventListener("click", () => {
+  if (toggle) toggle.addEventListener("click", () => {
     const wasOpen = openTile && openTile.tile === tile;
     closeDetail();
     if (wasOpen) return;
@@ -168,7 +178,7 @@ function render() {
   document.getElementById("count").textContent = PROJECTS.length;
   document.getElementById("year").textContent = new Date().getFullYear();
   // a link to a project (#repo-name) opens its details
-  const target = location.hash && document.querySelector(location.hash + ".tile .more");
+  const target = location.hash && document.querySelector(location.hash + ".tile button.more");
   if (target) target.click();
   // the row layout changes with the window width: the open panel moves along
   addEventListener("resize", () => { if (openTile) placeDetail(openTile.grid, openTile.tile, openTile.detail); });

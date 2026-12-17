@@ -131,6 +131,7 @@ h1 {
   border: 1px solid var(--line); border-radius: 10px; padding: 7px 14px;
   transition: color .15s, border-color .15s;
 }
+a.more { display: inline-block; text-decoration: none; }
 .more:hover, .more[aria-expanded="true"] { color: var(--text); border-color: #55524d; }
 
 .detail {
