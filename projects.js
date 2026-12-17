@@ -88,7 +88,7 @@ const PROJECTS = [
       ["System", "Windows 10/11"],
     ],
     image: "img/tzar-hd.jpg",
-    imageAlt: "The Tzar HD launcher, graphics settings page",
+    imageAlt: "The Tzar HD launcher in parchment colours, Start page",
     asset: /\.zip$/i,
     links: [
       ["Project page", "https://bockwurstwilly.github.io/tzar-hd/"],
