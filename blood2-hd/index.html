@@ -11,7 +11,7 @@
 <meta property="og:title" content="Blood II HD Patch – the 1998 gothic shooter on Windows 10/11, in HD">
 <meta property="og:description" content="One setup and its own launcher for the GOG release of Blood II: The Chosen: up to 4K, 8x MSAA, working EAX, mouse fix, key bindings and optional widescreen.">
 <meta property="og:url" content="https://bockwurstwilly.github.io/blood2-hd/">
-<meta property="og:image" content="https://bockwurstwilly.github.io/blood2-hd/launcher-graphics.jpg">
+<meta property="og:image" content="https://bockwurstwilly.github.io/blood2-hd/launcher-home.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="../img/favicon.png">
 <link rel="preload" href="../fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -24,10 +24,10 @@
   "description": "Unofficial HD patch and launcher for Blood II: The Chosen + The Nightmare Levels (GOG release) on Windows 10/11: picture up to 4K, up to 8x MSAA, working EAX, mouse fix, key bindings, optional Hor+ widescreen, borderless fullscreen, byte-exact uninstall. Requires the original game.",
   "applicationCategory": "GameApplication",
   "operatingSystem": "Windows 10, Windows 11",
-  "softwareVersion": "1.4",
+  "softwareVersion": "1.5",
   "license": "https://polyformproject.org/licenses/noncommercial/1.0.0/",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
-  "image": "https://bockwurstwilly.github.io/blood2-hd/launcher-graphics.jpg",
+  "image": "https://bockwurstwilly.github.io/blood2-hd/launcher-home.jpg",
   "downloadUrl": "https://github.com/BockwurstWilly/Blood2-HD-Patch/releases/latest",
   "codeRepository": "https://github.com/BockwurstWilly/Blood2-HD-Patch",
   "author": { "@type": "Person", "name": "BockwurstWilly", "url": "https://github.com/BockwurstWilly" }
@@ -218,7 +218,7 @@ footer a:hover { color: var(--blood-hi); }
       </div>
 
       <div class="panel">
-        <img src="launcher-graphics.jpg" width="1200" height="962" alt="The Blood II HD launcher, Graphics page: picture 3840 × 2160 through dgVoodoo2 and Direct3D 11, widescreen fix switch, game resolution 640 × 480 4:3, field of view 90°, fullscreen, 8x MSAA, 16x anisotropic filtering, frame rate fixed at 60 fps, VSync on">
+        <img src="launcher-home.jpg" width="1200" height="675" alt="The Blood II HD launcher, Home page: the game's own lettering “blood II – The Chosen” in the header, switches for widescreen fix, mouse fix, 3D sound EAX, key bindings Modern (WASD), The Nightmare Levels and skipping the logo videos, a large PLAY button, the other pages as silver strips on the right">
       </div>
     </header>
   </div>
@@ -244,10 +244,10 @@ footer a:hover { color: var(--blood-hi); }
       <div class="feat"><span class="id">03 · FRAME RATE</span><h3>Fixed at 60 fps</h3><p>The game logic runs per frame. Above 60 fps cutscenes race and cut off speech, and the mouse judders – so the patch holds a steady 60.</p></div>
       <div class="feat"><span class="id">04 · SOUND</span><h3>EAX that actually works</h3><p>DSOAL and OpenAL Soft bring DirectSound with EAX to today’s hardware, with optional headphone 3D (HRTF). The launcher picks the 3D provider by name – by number the game silently falls back to “no 3D sound”.</p></div>
       <div class="feat"><span class="id">05 · MOUSE</span><h3>Mouse look, fixed</h3><p>Mice polling above 125 Hz – almost all of them today – break the original mouse look. The patch routes the game’s mouse input through dinputto8. Switchable in the launcher.</p></div>
-      <div class="feat"><span class="id">06 · CONTROLS</span><h3>Modern or 1998</h3><p>Key bindings, mouse sensitivity and invert mouse in the launcher, stored where the game’s own menu shows them too. Presets: “Modern (WASD)” and “Original (1998)”.</p></div>
+      <div class="feat"><span class="id">06 · CONTROLS</span><h3>Modern or 1998</h3><p>Key bindings right in the launcher – pick an action, press the new key – plus mouse sensitivity and invert mouse, stored where the game’s own menu shows them too. Presets: “Modern (WASD)” and “Original (1998)”.</p></div>
       <div class="feat"><span class="id">07 · WINDOWS</span><h3>No admin, no XP mode</h3><p>Borderless fullscreen instead of exclusive mode – no small shifted window or frozen picture after Alt+Enter. GOG’s admin and XP compatibility entries are replaced by high-DPI awareness and put back on uninstall.</p></div>
       <div class="feat"><span class="id">08 · GAME</span><h3>Nightmares on or off</h3><p>Play with The Nightmare Levels or the pure campaign with patch 2.0, and skip the logo videos – the story intro stays. Launcher in English or German.</p></div>
-      <div class="feat"><span class="id">09 · SETUP</span><h3>Install, update, remove</h3><p>One setup finds the GOG game and checks its files. Updates keep your settings. Uninstalling restores the game folder byte for byte; savegames and settings stay.</p></div>
+      <div class="feat"><span class="id">09 · SETUP</span><h3>Install, update, remove</h3><p>One setup finds the GOG game and checks its files. The launcher looks for updates when it starts and installs them with a checked SHA-256; your settings stay. Uninstalling restores the game folder byte for byte.</p></div>
     </div>
   </div>
 </section>
@@ -255,12 +255,12 @@ footer a:hover { color: var(--blood-hi); }
 <section id="launcher">
   <div class="wrap">
     <p class="sec-label">The launcher</p>
-    <h2>Dressed like software from 1998.</h2>
-    <p class="sub">Since version 1.4 the launcher and the setup wear the look of their era: their own window frame with a blood-red caption bar, bevelled buttons, group frames and tick boxes – all own artwork, no game files.</p>
+    <h2>Pages that slide, colours from the Cabal’s menu.</h2>
+    <p class="sub">Since version 1.5 the launcher and the setup slide their pages like a console dashboard, in the near-black and ember of the game’s own menu – with mouse, keyboard or a controller. The original lettering and Caleb on the icon are read from your own copy of the game; the patch itself ships no game artwork.</p>
     <div class="tour" id="tour">
       <div class="tabs" role="tablist" aria-label="Launcher pages"></div>
       <div>
-        <div class="stage"><img id="tour-img" src="launcher-graphics.jpg" width="1200" height="962" alt=""></div>
+        <div class="stage"><img id="tour-img" src="launcher-home.jpg" width="1200" height="675" alt=""></div>
         <div class="tour-foot">
           <span class="cap" id="tour-cap" aria-live="polite"></span>
           <button type="button" id="tour-prev" aria-label="Previous page">‹</button>
@@ -268,7 +268,7 @@ footer a:hover { color: var(--blood-hi); }
         </div>
       </div>
     </div>
-    <noscript><p class="sub">Screenshots: <a href="launcher-graphics.jpg">Graphics</a> · <a href="launcher-sound.jpg">Sound</a> · <a href="launcher-game.jpg">Game</a></p></noscript>
+    <noscript><p class="sub">Screenshots: <a href="launcher-home.jpg">Home</a> · <a href="launcher-graphics.jpg">Graphics</a> · <a href="launcher-bindings.jpg">Bindings</a> · <a href="launcher-info.jpg">Info</a> · <a href="setup.jpg">Setup</a></p></noscript>
   </div>
 </section>
 
@@ -295,7 +295,7 @@ footer a:hover { color: var(--blood-hi); }
     <p class="sec-label">Install</p>
     <h2>Three steps back into the dark.</h2>
     <div class="steps">
-      <div class="step"><h3>Download</h3><p>Get <code>Blood2HD_Patch_1.4.zip</code> and unzip it. A SHA-256 file comes with it. Windows 10/11.</p></div>
+      <div class="step"><h3>Download</h3><p>Get <code>Blood2HD_Patch_1.5.zip</code> and unzip it. A SHA-256 file comes with it. Windows 10/11.</p></div>
       <div class="step"><h3>Install</h3><p>Run <code>Blood2HD_Setup.exe</code>. It finds the GOG game by itself, checks the files and installs.</p></div>
       <div class="step"><h3>Play</h3><p>Start <strong>Blood II - HD Launcher</strong> from the desktop or Start menu – or GOG Galaxy as usual – choose your settings and press <strong>PLAY</strong>.</p></div>
     </div>
@@ -343,12 +343,16 @@ fetch("https://api.github.com/repos/BockwurstWilly/Blood2-HD-Patch/releases/late
 // Launcher tour: tabs, arrow buttons and arrow keys
 (() => {
   const pages = [
-    { name: "Graphics", src: "launcher-graphics.jpg", cap: "graphics · picture up to 4K, widescreen switch, MSAA, filtering, fixed 60 fps",
-      alt: "Launcher page Graphics: picture 3840 × 2160 through dgVoodoo2 and Direct3D 11, widescreen fix switch, game resolution, field of view, display mode, anti-aliasing, texture filtering, frame rate fixed at 60 fps, VSync" },
-    { name: "Sound", src: "launcher-sound.jpg", cap: "sound · EAX, headphone 3D (HRTF), speakers",
-      alt: "Launcher page Sound: 3D sound EAX (recommended), headphone 3D automatic, speakers stereo, button for the Windows sound settings" },
-    { name: "Game", src: "launcher-game.jpg", cap: "game · The Nightmare Levels, skip logo videos, launcher language",
-      alt: "Launcher page Game: The Nightmare Levels switched on, skip logo videos switched on, launcher language English" }
+    { name: "Home", src: "launcher-home.jpg", cap: "home · the important switches and PLAY, status of game and patch",
+      alt: "Launcher page Home: widescreen fix, mouse fix, 3D sound EAX, key bindings Modern (WASD), The Nightmare Levels, skip logo videos, PLAY button, status line with game folder, tested game version, up to date" },
+    { name: "Graphics", src: "launcher-graphics.jpg", cap: "graphics · display mode, widescreen fix, resolution, field of view, MSAA, filtering, fixed 60 fps",
+      alt: "Launcher page Graphics: fullscreen, widescreen fix, game resolution 640 × 480 4:3, field of view 90°, 8x MSAA, 16x anisotropic filtering, VSync, frame rate fixed at 60 fps, dgVoodoo2 settings" },
+    { name: "Bindings", src: "launcher-bindings.jpg", cap: "bindings · pick an action, press the new key",
+      alt: "Launcher page Bindings: layout Modern (WASD), forward W, backward S, strafe left A, strafe right D and more, with a scroll bar" },
+    { name: "Info", src: "launcher-info.jpg", cap: "info · updates at start, menu sounds, game folder, readme, remove the patch",
+      alt: "Launcher page Info: check for updates at start, updates up to date, menu sounds, open game folder, readme, remove HD patch, BockwurstWilly Labs, licenses and third-party components" },
+    { name: "Setup", src: "setup.jpg", cap: "setup · same look: game folder, shortcuts, logo videos, update or uninstall",
+      alt: "The setup: game folder, desktop shortcut, start menu entries, skip logo videos, UPDATE button and Uninstall, status installed 1.5" }
   ];
   const tabs = document.querySelector("#tour .tabs"), img = document.getElementById("tour-img"), cap = document.getElementById("tour-cap");
   pages.forEach((p, i) => {

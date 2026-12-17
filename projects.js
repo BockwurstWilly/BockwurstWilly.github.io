@@ -31,7 +31,7 @@ const PROJECTS = [
       ["Game",   "Martian Gothic: Unification (PC CD-ROM, made with the German release)"],
       ["System", "Windows 10/11"],
     ],
-    image: "img/martian-gothic-hd.jpg",
+    image: "img/martian-gothic-hd.jpg?v=3",
     imageAlt: "The Martian Gothic HD launcher, graphics settings page",
     asset: /\.exe$/i,
     links: [
@@ -50,7 +50,7 @@ const PROJECTS = [
       ["Game",   "Blood II: The Chosen + The Nightmare Levels (GOG)"],
       ["System", "Windows 10/11"],
     ],
-    image: "img/blood2-hd.jpg?v=3",
+    image: "img/blood2-hd.jpg?v=4",
     imageAlt: "The Blood II HD launcher, graphics settings page",
     asset: /\.zip$/i,
     links: [
@@ -87,7 +87,7 @@ const PROJECTS = [
       ["Game",   "Tzar: The Burden of the Crown (GOG or Steam)"],
       ["System", "Windows 10/11"],
     ],
-    image: "img/tzar-hd.jpg",
+    image: "img/tzar-hd.jpg?v=2",
     imageAlt: "The Tzar HD launcher in parchment colours, Start page",
     asset: /\.zip$/i,
     links: [
@@ -105,7 +105,7 @@ const PROJECTS = [
       ["Game",   "Call of Cthulhu: Dark Corners of the Earth (GOG)"],
       ["System", "Windows 10/11"],
     ],
-    image: "img/coc-dcote-hd.jpg",
+    image: "img/coc-dcote-hd.jpg?v=2",
     imageAlt: "The Call of Cthulhu HD launcher, graphics settings page",
     asset: /\.(zip|exe)$/i,
     links: [
@@ -123,7 +123,7 @@ const PROJECTS = [
       ["Game",   "Ballance (GOG or Steam)"],
       ["System", "Windows 10/11"],
     ],
-    image: "img/ballance-hd.jpg",
+    image: "img/ballance-hd.jpg?v=2",
     imageAlt: "The Ballance HD launcher, graphics settings page",
     asset: /\.zip$/i,
     links: [
