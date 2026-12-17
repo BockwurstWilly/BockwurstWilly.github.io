@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Martian Gothic: Unification HD Patch – Windows 10/11, controller, 4K | BockwurstWilly Labs</title>
+<meta name="description" content="Unofficial HD patch and launcher for Martian Gothic: Unification (PC, 2000): runs on Windows 10/11, borderless fullscreen in correct 4:3, up to 4× HD 3D resolution, official Patch 2.0 built in, Xbox and PlayStation controller with modern controls, quicksave, uncut red blood, byte-exact uninstall. Made by BockwurstWilly using generative AI.">
+<link rel="canonical" href="https://bockwurstwilly.github.io/martian-gothic-hd/">
+<meta name="theme-color" content="#140d0b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Martian Gothic: Unification HD Patch – the 2000 survival horror on Windows 10/11">
+<meta property="og:description" content="One setup makes Martian Gothic run on today's Windows: fullscreen in 4:3, up to 4× HD, Patch 2.0, gamepad with modern controls, quicksave.">
+<meta property="og:url" content="https://bockwurstwilly.github.io/martian-gothic-hd/">
+<meta property="og:image" content="https://bockwurstwilly.github.io/martian-gothic-hd/menu-graphics.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preload" href="../fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Martian Gothic: Unification HD Patch",
+  "alternateName": ["Martian Gothic HD Launcher", "Martian Gothic Windows 10 fix"],
+  "description": "Unofficial HD patch and launcher for Martian Gothic: Unification (2000) on Windows 10/11: borderless fullscreen in correct 4:3, up to 4× HD 3D resolution, official Patch 2.0 built in, Xbox and PlayStation controller support with modern controls, quicksave, uncut red blood, byte-exact uninstall. Requires the original game.",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "softwareVersion": "1.2.5",
+  "license": "https://polyformproject.org/licenses/noncommercial/1.0.0/",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  "downloadUrl": "https://github.com/BockwurstWilly/MartianGothic-HD-Patch/releases/latest",
+  "codeRepository": "https://github.com/BockwurstWilly/MartianGothic-HD-Patch",
+  "screenshot": "https://bockwurstwilly.github.io/martian-gothic-hd/menu-graphics.jpg",
+  "author": { "@type": "Person", "name": "BockwurstWilly", "url": "https://github.com/BockwurstWilly" }
+}
+</script>
+<style>
+@font-face { font-family: "Inter"; src: url(../fonts/inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url(../fonts/newsreader.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+
+:root {
+  --bg: #140d0b; --bg2: #1c1310; --bg3: #251914; --line: #34231c; --line2: #4a3227;
+  --text: #f0e6df; --muted: #b5a297; --faint: #84726a;
+  --rust: #d8582f; --rust-hi: #ef7448; --sand: #e9b98b; --ice: #8fc7e0; --steel: #c9ccd3;
+  --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Newsreader", Georgia, serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img { display: block; max-width: 100%; height: auto; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 40px; }
+code { font-family: var(--mono); color: var(--sand); font-size: .92em; }
+
+/* background: a red planet rising behind a faint survey grid */
+.grid-bg { position: relative; }
+.grid-bg::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(closest-side at 80% 24%, rgba(239, 116, 72, .20), transparent 70%),
+    radial-gradient(closest-side at 60% 60%, rgba(120, 40, 20, .30), transparent 85%),
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px) 0 0 / 32px 32px;
+  -webkit-mask: linear-gradient(#000 60%, transparent); mask: linear-gradient(#000 60%, transparent);
+}
+.grid-bg > * { position: relative; }
+
+.bar { display: flex; align-items: center; padding: 22px 0; font-size: 14px; }
+.brand { font-weight: 500; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
+.bar nav { margin-left: auto; display: flex; gap: 24px; }
+.bar nav a { color: var(--muted); text-decoration: none; }
+.bar nav a:hover { color: var(--text); }
+
+.hero { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center; padding: 48px 0 88px; }
+.kicker { font: 500 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--rust-hi); display: flex; gap: 10px; align-items: center; }
+.kicker .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ice); box-shadow: 0 0 10px var(--ice); animation: pulse 2s infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+h1 { font: 600 clamp(36px, 5vw, 58px)/1.02 var(--sans); letter-spacing: -.035em; margin: 18px 0 18px; }
+h1 em { font: italic 400 1.04em var(--serif); letter-spacing: -.01em; color: var(--sand); }
+.lead { color: var(--muted); font-size: 18px; max-width: 32em; margin: 0 0 28px; }
+.lead strong { color: var(--text); font-weight: 600; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 8px; font-weight: 600; font-size: 15px; text-decoration: none; transition: background .15s, border-color .15s; }
+.btn-main { background: var(--rust); color: #1d0a04; }
+.btn-main:hover { background: var(--rust-hi); }
+.btn-ghost { border: 1px solid var(--line2); color: var(--text); }
+.btn-ghost:hover { border-color: var(--muted); }
+.meta { font: 12px/1.5 var(--mono); color: var(--faint); margin-top: 14px; }
+
+.panel { background: linear-gradient(180deg, var(--bg2), #170f0d); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 40px 80px -30px rgba(0,0,0,.85); }
+.panel-head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--line); font: 11px/1 var(--mono); color: var(--faint); letter-spacing: .06em; }
+.panel-head i { width: 9px; height: 9px; border-radius: 50%; background: var(--line2); display: inline-block; }
+.panel-head span { margin-left: 6px; }
+
+section { padding: 84px 0; border-top: 1px solid var(--line); }
+.sec-label { font: 500 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); margin: 0 0 14px; }
+h2 { font: 600 clamp(26px, 3.4vw, 36px)/1.15 var(--sans); letter-spacing: -.025em; margin: 0 0 14px; }
+.sub { color: var(--muted); max-width: 42em; margin: 0 0 40px; }
+
+.specs { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-top: -40px; background: var(--bg2); }
+.spec { padding: 22px 24px; border-right: 1px solid var(--line); }
+.spec:last-child { border-right: 0; }
+.spec b { display: block; font: 600 28px/1.1 var(--sans); letter-spacing: -.02em; }
+.spec b small { font-size: 15px; color: var(--muted); font-weight: 500; }
+.spec span { font: 12px/1.4 var(--mono); color: var(--faint); }
+
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.feat { background: var(--bg); padding: 26px 26px 28px; }
+.feat .id { font: 11px/1 var(--mono); color: var(--rust-hi); letter-spacing: .1em; }
+.feat h3 { font-size: 17px; margin: 12px 0 6px; letter-spacing: -.01em; }
+.feat p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+/* menu preview: the launcher's blades, page by page */
+.tour { display: grid; grid-template-columns: 200px 1fr; gap: 26px; align-items: start; }
+.tabs { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.tabs button { all: unset; box-sizing: border-box; display: flex; align-items: baseline; gap: 10px; width: 100%; cursor: pointer; padding: 11px 14px; border-radius: 8px;
+  border: 1px solid transparent; color: var(--muted); font: 500 15px/1.2 var(--sans); transition: background .15s, color .15s, border-color .15s; }
+.tabs button .n { font: 11px/1 var(--mono); color: var(--faint); }
+.tabs button:hover { color: var(--text); background: var(--bg2); }
+.tabs button:focus-visible { outline: 2px solid var(--ice); outline-offset: 2px; }
+.tabs button[aria-selected="true"] { color: var(--text); background: linear-gradient(90deg, rgba(216,88,47,.22), rgba(216,88,47,.04)); border-color: var(--line2); }
+.tabs button[aria-selected="true"] .n { color: var(--rust-hi); }
+.screen { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; border: 1px solid var(--line2); background: #0b0706; box-shadow: 0 30px 60px -30px rgba(0,0,0,.9); }
+.screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: translateX(14px); transition: opacity .45s ease, transform .45s ease; }
+.screen img.on { opacity: 1; transform: none; }
+.screen .nav { position: absolute; top: 50%; translate: 0 -50%; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.18);
+  background: rgba(20,13,11,.72); color: var(--text); font: 20px/1 var(--sans); cursor: pointer; display: grid; place-items: center; opacity: .0; transition: opacity .2s; }
+.screen:hover .nav, .screen .nav:focus-visible { opacity: 1; }
+.screen .prev { left: 12px; } .screen .next { right: 12px; }
+.tour-foot { display: flex; align-items: center; gap: 14px; margin-top: 12px; font: 12px/1.5 var(--mono); color: var(--faint); }
+.tour-foot .cap { flex: 1; }
+.tour-foot .cap b { color: var(--muted); font-weight: 500; }
+.progress { height: 3px; width: 120px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.progress i { display: block; height: 100%; width: 0; background: var(--rust); }
+.progress.run i { animation: fill var(--dur, 4.5s) linear forwards; }
+@keyframes fill { to { width: 100%; } }
+.play { all: unset; cursor: pointer; color: var(--muted); font: 12px/1 var(--mono); padding: 4px 8px; border: 1px solid var(--line2); border-radius: 5px; }
+.play:hover { color: var(--text); }
+.play:focus-visible { outline: 2px solid var(--ice); outline-offset: 2px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+td:first-child { white-space: nowrap; }
+td:last-child { color: var(--muted); }
+kbd { font: 12px/1 var(--mono); color: var(--text); border: 1px solid var(--line2); border-bottom-width: 2px; border-radius: 5px; padding: 3px 7px; background: var(--bg2); }
+.pad { display: grid; grid-template-columns: 1.4fr 1fr; gap: 36px; align-items: start; }
+.note { border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; background: var(--bg2); color: var(--muted); font-size: 14.5px; }
+.note h3 { color: var(--text); margin: 0 0 8px; font-size: 16px; }
+.note p { margin: 0 0 10px; }
+.note p:last-child { margin: 0; }
+
+.steps { counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.step { border-top: 2px solid var(--rust); padding-top: 16px; }
+.step::before { counter-increment: s; content: "0" counter(s); font: 12px var(--mono); color: var(--rust-hi); }
+.step h3 { margin: 8px 0 6px; font-size: 17px; }
+.step p { margin: 0; color: var(--muted); font-size: 14.5px; }
+details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font: 18px/1 var(--mono); color: var(--faint); }
+details[open] summary::after { content: "–"; }
+details p { color: var(--muted); margin: 10px 0 0; max-width: 46em; }
+
+footer { border-top: 1px solid var(--line); padding: 40px 0 60px; color: var(--faint); font-size: 13px; }
+footer a { color: var(--muted); }
+
+@media (max-width: 880px) {
+  .wrap { padding: 0 22px; }
+  .bar nav { gap: 16px; }
+  .bar nav a.opt { display: none; }
+  .hero, .pad { grid-template-columns: 1fr; }
+  .hero { padding-top: 24px; }
+  .specs { grid-template-columns: 1fr 1fr; }
+  .spec:nth-child(2) { border-right: 0; }
+  .spec:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .features, .steps { grid-template-columns: 1fr; }
+  .tour { grid-template-columns: 1fr; }
+  .tabs { flex-direction: row; overflow-x: auto; gap: 4px; padding-bottom: 4px; }
+  .tabs button { width: auto; white-space: nowrap; padding: 8px 12px; font-size: 14px; }
+  .screen .nav { opacity: 1; width: 34px; height: 34px; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="grid-bg">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="../">BockwurstWilly Labs</a>
+      <nav>
+        <a href="#features">Features</a>
+        <a class="opt" href="#launcher">Launcher</a>
+        <a class="opt" href="#controller">Controller</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/BockwurstWilly/MartianGothic-HD-Patch">GitHub</a>
+      </nav>
+    </div>
+
+    <header class="hero">
+      <div>
+        <div class="kicker"><span class="dot"></span>HD patch &amp; launcher · Windows 10/11 · PC 2000</div>
+        <h1>Martian Gothic,<br><em>stay alone, stay alive.</em></h1>
+        <p class="lead"><strong>Martian Gothic: Unification HD Patch</strong> brings the 2000 survival horror game by Creative Reality back to today’s Windows. One setup fixes the crashes on start, adds borderless fullscreen in the correct 4:3 picture and up to 4× HD resolution, builds in the official Patch 2.0 and lets you play with an Xbox or PlayStation controller – with modern controls.</p>
+        <div class="actions">
+          <a class="btn btn-main" id="dl" href="https://github.com/BockwurstWilly/MartianGothic-HD-Patch/releases/latest">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2v8m-3.5-3.5L8 10l3.5-3.5M2.5 13.5h11"/></svg>
+            <span id="dl-text">Download for Windows</span></a>
+          <a class="btn btn-ghost" href="https://github.com/BockwurstWilly/MartianGothic-HD-Patch">Source on GitHub</a>
+        </div>
+        <p class="meta" id="dl-meta">Free · needs your own copy of the game, installed from the CD</p>
+      </div>
+
+      <div class="panel" aria-label="The Martian Gothic HD launcher, home page">
+        <div class="panel-head"><i></i><i></i><i></i><span>MartianGothicHD_Launcher.exe · home</span></div>
+        <img src="menu-home.jpg" width="1200" height="675" alt="The Martian Gothic HD launcher home page: display mode borderless fullscreen, modern controls for gamepad and keyboard, quicksave F5/F9, free save in the pause menu, subtitles, and a large PLAY button">
+      </div>
+    </header>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="specs">
+    <div class="spec"><b>4×<small> HD</small></b><span>3D up to 2560 × 1920, correct 4:3</span></div>
+    <div class="spec"><b>2.0</b><span>official patch built in, with backup</span></div>
+    <div class="spec"><b>Xbox<small> · PS</small></b><span>controller, modern controls</span></div>
+    <div class="spec"><b>0</b><span>bytes left behind after uninstall</span></div>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <p class="sec-label">// Features</p>
+    <h2>Vita 1 is calling again.</h2>
+    <p class="sub">Martian Gothic was made for Windows 98 and Direct3D 6. On Windows 10/11 it misses a system DLL, crashes on start, asks for admin rights for its audio codec and keeps running after you quit. The patch fixes all of that in memory and through a tiny DLL of its own – the original game files stay as they are, and anything the setup replaces is backed up first.</p>
+    <div class="features">
+      <div class="feat"><span class="id">01 · START</span><h3>Runs on Windows 10/11</h3><p>Own <code>d3drm.dll</code>, fixes for the start crash, the audio codec check, DirectInput and the process that never quit. No admin rights needed to play.</p></div>
+      <div class="feat"><span class="id">02 · PICTURE</span><h3>Fullscreen in HD</h3><p>Borderless fullscreen that survives Alt+Tab, the picture in its correct 4:3 shape, 3D rendered at up to 4× resolution (2560 × 1920), VSync and gamma on the game’s own scale.</p></div>
+      <div class="feat"><span class="id">03 · PATCH 2.0</span><h3>The official fixes, built in</h3><p>TalonSoft’s Patch 2.0 corrects 280 files – crashes in the Necropolis and with the laser scalpel, the extrude and spider bugs, the TriMorph AI. Applied only to an unmodified retail 1.0 game, checked by SHA-256.</p></div>
+      <div class="feat"><span class="id">04 · CONTROLLER</span><h3>Modern controls</h3><p>Xbox, DualShock 4 and DualSense without extra software. Walk where you push the stick, relative to the camera. Hold LT to draw, RT to fire, right stick to turn and aim down.</p></div>
+      <div class="feat"><span class="id">05 · SAVING</span><h3>Quicksave and free saves</h3><p>F5 saves, F9 loads – in a slot of its own. Optionally a “Save game” entry in the pause menu and unlimited saves at the terminals.</p></div>
+      <div class="feat"><span class="id">06 · UNCUT &amp; EXTRAS</span><h3>Red blood, cheats, subtitles</h3><p>Red blood also with the German language, subtitles on or off, skip the intro videos, play without the CD, and the official cheat codes as simple switches.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="launcher">
+  <div class="wrap">
+    <p class="sec-label">// The launcher</p>
+    <h2>Every setting on one blade.</h2>
+    <p class="sub">The launcher slides through its pages like a 2005 console dashboard, in the colours of Mars – with mouse, keyboard or controller (LB / RB turn the pages). Click through all seven pages below.</p>
+    <div class="tour" id="tour">
+      <div class="tabs" role="tablist" aria-label="Launcher pages"></div>
+      <div>
+        <div class="screen" aria-live="polite">
+          <img class="on" src="menu-home.jpg" width="1200" height="675" alt="Launcher page Home: display mode, modern controls, quicksave, free save, subtitles and the PLAY button" data-name="home" data-cap="display mode, modern controls, quicksave – and PLAY">
+          <img src="menu-graphics.jpg" width="1200" height="675" loading="lazy" alt="Launcher page Graphics: borderless fullscreen, aspect ratio 4:3 original, 3D resolution 4× HD 2560 × 1920, VSync, gamma 100 %" data-name="graphics" data-cap="fullscreen, 4:3, up to 4× HD, VSync, gamma">
+          <img src="menu-controls.jpg" width="1200" height="675" loading="lazy" alt="Launcher page Controls: controller support, deadzone, modern controls for gamepad and keyboard, hold to aim, character switch, button prompts" data-name="controls" data-cap="controller, deadzone, modern controls, hold to aim">
+          <img src="menu-bindings.jpg" width="1200" height="675" loading="lazy" alt="Launcher page Bindings: A use, B kick, LT combat mode, RT or X fire, right stick turn and aim down, View inventory, LB / RB switch character, Start menu" data-name="bindings" data-cap="the gamepad layout at a glance">
+          <img src="menu-game.jpg" width="1200" height="675" loading="lazy" alt="Launcher page Game: saves per terminal unlimited, free save in pause menu, subtitles, quicksave, skip intro videos, play without CD, ADPCM audio fix, launcher language" data-name="game" data-cap="saves, subtitles, intro videos, CD, language">
+          <img src="menu-cheats.jpg" width="1200" height="675" loading="lazy" alt="Launcher page Cheats: invulnerable, immune to poison, unlimited ammo and items, with the extra codes of Patch 2.0" data-name="cheats" data-cap="the official Patch 2.0 cheats as switches">
+          <img src="menu-info.jpg" width="1200" height="675" loading="lazy" alt="Launcher page Info: update check at startup, updates, menu sounds, open game folder, uninstall HD patch, BockwurstWilly Labs" data-name="info" data-cap="updates, menu sounds, uninstall">
+          <button class="nav prev" type="button" aria-label="Previous page">‹</button>
+          <button class="nav next" type="button" aria-label="Next page">›</button>
+        </div>
+        <div class="tour-foot">
+          <span class="cap" id="cap"><b>home</b> · display mode, modern controls, quicksave – and PLAY</span>
+          <div class="progress" id="progress"><i></i></div>
+          <button class="play" id="play" type="button" aria-pressed="true">pause</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="controller">
+  <div class="wrap">
+    <p class="sec-label">// Controller</p>
+    <h2>Plays like a modern game.</h2>
+    <p class="sub">The gamepad layer speaks the game’s own keys at the right moment, so nothing in the game’s logic is changed. The keyboard keeps the original tank controls unless you switch modern controls on for it too.</p>
+    <div class="pad">
+      <table>
+        <thead><tr><th>Button</th><th>In the game</th></tr></thead>
+        <tbody>
+          <tr><td>Left stick</td><td>walk where you push it, relative to the camera</td></tr>
+          <tr><td>A</td><td>use · confirm</td></tr>
+          <tr><td>B</td><td>kick – also from walking · back in menus</td></tr>
+          <tr><td>LT</td><td>hold: weapon drawn · release: weapon away</td></tr>
+          <tr><td>RT · X</td><td>fire with the weapon drawn, otherwise run</td></tr>
+          <tr><td>Right stick</td><td>with the weapon drawn: turn (slight tilt = fine) · down = aim down</td></tr>
+          <tr><td>LB · RB</td><td>switch between Karne, Diane and Kenzo</td></tr>
+          <tr><td>View · Start</td><td>inventory · pause menu</td></tr>
+        </tbody>
+      </table>
+      <div class="note">
+        <h3>Aiming, the modern way</h3>
+        <p>The original game knows two aim poses and swaps the meaning of its keys between them. Here you just hold LT, push the right stick down to aim low, and pull RT – the patch picks the right key for the pose.</p>
+        <p>With the weapon drawn the left stick only walks forward and back, so you can back off while turning with the right stick – and fire on the move.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="sec-label">// Install</p>
+    <h2>Three steps to Vita 1.</h2>
+    <div class="steps">
+      <div class="step"><h3>Download</h3><p>Get <code>MartianGothicHD_Setup.exe</code>. The release notes list its SHA-256 checksum. Windows 10/11.</p></div>
+      <div class="step"><h3>Install</h3><p>Choose the folder your Martian Gothic is installed in and click <strong>Install</strong>. Patch 2.0 is applied on the way.</p></div>
+      <div class="step"><h3>Play</h3><p>Start <strong>Martian Gothic – HD Launcher</strong> from the desktop, pick your settings, press <strong>PLAY</strong>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <p class="sec-label">// FAQ</p>
+    <h2>Questions</h2>
+    <details><summary>Do I need the original game?</summary><p>Yes – Martian Gothic: Unification for PC, installed from your CD. The patch recognises the retail 1.0 and the Patch 2.0 version of the game. It was made and tested with the German CD release; the launcher speaks German and English.</p></details>
+    <details><summary>Windows says “An Application Control policy has blocked this file”.</summary><p>That is Smart App Control on Windows 11. It blocks programs without a digital signature – the setup, but also the game itself. Turn it off under Windows Security → App &amp; browser control → Smart App Control settings. Microsoft Defender keeps running.</p></details>
+    <details><summary>Why is the picture 4:3 with black bars?</summary><p>That is the game’s real shape. Stretching it to 16:9 would distort every room. The 3D scenes are still drawn at up to four times the original resolution.</p></details>
+    <details><summary>Does it change my savegames?</summary><p>No. Old savegames load as before, and installing, updating or uninstalling never touches them. Quicksave uses a slot of its own.</p></details>
+    <details><summary>How do updates work?</summary><p>The launcher looks for a new version at every start (you can switch that off on the Info page) and installs it on request, only when its SHA-256 checksum matches. Your settings stay.</p></details>
+    <details><summary>Can I go back to the original?</summary><p>Uninstall from the launcher’s Info page or from Apps &amp; Features. The game folder comes back byte for byte, together with the game’s registry settings.</p></details>
+    <details><summary>Was AI involved?</summary><p>Yes – the patch was made by BockwurstWilly using generative AI: reverse engineering the game, writing the fixes, the launcher and the setup, and testing them.</p></details>
+    <details><summary>Can I use the code?</summary><p>The patch’s own code is under the PolyForm Noncommercial License 1.0.0: free for non-commercial use. dgVoodoo 2 is by Dege (freeware); the official Patch 2.0 is by TalonSoft.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Unofficial fan project. Not affiliated with or endorsed by Creative Reality, TalonSoft or Take-Two Interactive. Martian Gothic: Unification is a trademark of its owners. Apart from the official Patch 2.0, no game files are included – you need your own copy.</p>
+    <p>Made by BockwurstWilly using generative AI · <a href="../">More projects</a> · <a href="https://github.com/BockwurstWilly/MartianGothic-HD-Patch">GitHub</a></p>
+  </div>
+</footer>
+
+<script>
+// Launcher tour: tabs, arrows, keys, swipe, autoplay (off with reduced motion)
+(() => {
+  const root = document.getElementById("tour");
+  const imgs = [...root.querySelectorAll(".screen img")];
+  const tabs = root.querySelector(".tabs");
+  const cap = document.getElementById("cap");
+  const bar = document.getElementById("progress");
+  const playBtn = document.getElementById("play");
+  const DUR = 4500;
+  let cur = 0, timer = null;
+  let playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  imgs.forEach((img, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.setAttribute("role", "tab");
+    b.innerHTML = `<span class="n">0${i + 1}</span>${img.dataset.name}`;
+    b.addEventListener("click", () => { show(i); stop(); });
+    tabs.appendChild(b);
+  });
+  const btns = [...tabs.children];
+
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    imgs.forEach((img, k) => img.classList.toggle("on", k === cur));
+    btns.forEach((b, k) => { b.setAttribute("aria-selected", k === cur); b.tabIndex = k === cur ? 0 : -1; });
+    const sel = btns[cur];   // keep the active tab in view when the tabs scroll sideways (phones)
+    if (tabs.scrollWidth > tabs.clientWidth) tabs.scrollTo({ left: sel.offsetLeft - tabs.offsetLeft - (tabs.clientWidth - sel.offsetWidth) / 2, behavior: "smooth" });
+    cap.innerHTML = `<b>${imgs[cur].dataset.name}</b> · ${imgs[cur].dataset.cap}`;
+    const next = imgs[(cur + 1) % imgs.length]; next.loading = "eager";
+    if (playing) arm();
+  }
+  function arm() {
+    clearTimeout(timer);
+    bar.classList.remove("run"); void bar.offsetWidth; bar.classList.add("run");
+    bar.style.setProperty("--dur", DUR + "ms");
+    timer = setTimeout(() => show(cur + 1), DUR);
+  }
+  function stop() { playing = false; clearTimeout(timer); bar.classList.remove("run"); playBtn.textContent = "play"; playBtn.setAttribute("aria-pressed", "false"); }
+  function start() { playing = true; playBtn.textContent = "pause"; playBtn.setAttribute("aria-pressed", "true"); arm(); }
+
+  root.querySelector(".prev").addEventListener("click", () => { show(cur - 1); stop(); });
+  root.querySelector(".next").addEventListener("click", () => { show(cur + 1); stop(); });
+  playBtn.addEventListener("click", () => playing ? stop() : start());
+  tabs.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") { show(cur + 1); stop(); btns[cur].focus(); e.preventDefault(); }
+    if (e.key === "ArrowUp" || e.key === "ArrowLeft") { show(cur - 1); stop(); btns[cur].focus(); e.preventDefault(); }
+  });
+  let x0 = null;
+  const scr = root.querySelector(".screen");
+  scr.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  scr.addEventListener("touchend", e => {
+    if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) { show(cur + (dx < 0 ? 1 : -1)); stop(); }
+  });
+  // only run while the tour is on screen
+  new IntersectionObserver(es => es.forEach(en => {
+    if (!playing) return;
+    if (en.isIntersecting) arm(); else { clearTimeout(timer); bar.classList.remove("run"); }
+  }), { threshold: .4 }).observe(scr);
+
+  if (!playing) { playBtn.textContent = "play"; playBtn.setAttribute("aria-pressed", "false"); }
+  show(0);
+})();
+
+// Download button: newest release, the setup itself
+fetch("https://api.github.com/repos/BockwurstWilly/MartianGothic-HD-Patch/releases/latest")
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(j => {
+    const a = (j.assets || []).find(a => /\.exe$/i.test(a.name));
+    if (!a) return;
+    document.getElementById("dl").href = a.browser_download_url;
+    document.getElementById("dl-text").textContent = `Download ${j.tag_name}`;
+    document.getElementById("dl-meta").textContent = `${a.name} · ${(a.size / 1048576).toFixed(1)} MB · free · needs your own copy of the game`;
+  }).catch(() => {});
+</script>
+</body>
+</html>

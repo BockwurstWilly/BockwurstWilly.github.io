@@ -23,6 +23,25 @@ const CATEGORIES = [
 const PROJECTS = [
   {
     category: "patches",
+    repo: "MartianGothic-HD-Patch",
+    kind: "HD patch & launcher",
+    title: "Martian Gothic: Unification",
+    text: "An unofficial HD patch with its own launcher for the 2000 survival horror game. Runs on Windows 10/11, borderless fullscreen in the correct 4:3 picture with up to 4× HD 3D resolution, the official Patch 2.0 built in, Xbox and PlayStation controllers with modern controls, quicksave and uncut red blood. Uninstalling restores the game folder byte for byte.",
+    facts: [
+      ["Game",   "Martian Gothic: Unification (PC CD-ROM, made with the German release)"],
+      ["System", "Windows 10/11"],
+    ],
+    image: "img/martian-gothic-hd.jpg",
+    imageAlt: "The Martian Gothic HD launcher, graphics settings page",
+    asset: /\.exe$/i,
+    links: [
+      ["Project page", "https://bockwurstwilly.github.io/martian-gothic-hd/"],
+      ["View on GitHub", "https://github.com/BockwurstWilly/MartianGothic-HD-Patch"],
+    ],
+    note: "The launcher speaks German and English.",
+  },
+  {
+    category: "patches",
     repo: "Blood2-HD-Patch",
     kind: "HD patch & launcher",
     title: "Blood II: The Chosen",
