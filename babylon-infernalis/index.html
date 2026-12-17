@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Babylon Infernalis – native Windows port of the N64 Infernal Machine (preview) | BockwurstWilly Labs</title>
+<meta name="description" content="Babylon Infernalis: unofficial native Windows 10/11 port of the Nintendo 64 version of Indiana Jones and the Infernal Machine (2000), made with N64: Recompiled and drawn by RT64. Early preview v0.1.0: the first level plays with music, sound and speech. Source only, build it from your own USA ROM. Made by BockwurstWilly using generative AI.">
+<link rel="canonical" href="https://bockwurstwilly.github.io/babylon-infernalis/">
+<meta name="theme-color" content="#1a120b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Babylon Infernalis – the N64 Infernal Machine as a native Windows program (preview)">
+<meta property="og:description" content="Unofficial fan port made with N64: Recompiled and RT64. Early preview: the first level plays with music, sound and speech. Source only – build it from your own ROM.">
+<meta property="og:url" content="https://bockwurstwilly.github.io/babylon-infernalis/">
+<meta property="og:image" content="https://bockwurstwilly.github.io/babylon-infernalis/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preload" href="../fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "Babylon Infernalis",
+  "alternateName": "Indiana Jones and the Infernal Machine N64 recompilation",
+  "description": "Unofficial native Windows port of the Nintendo 64 version of Indiana Jones and the Infernal Machine, made with N64: Recompiled and drawn by RT64. Early preview (v0.1.0): source code only, no game data included; build it from your own USA ROM.",
+  "codeRepository": "https://github.com/BockwurstWilly/BabylonInfernalis",
+  "programmingLanguage": ["C", "C++"],
+  "runtimePlatform": "Windows 10, Windows 11 (x64)",
+  "version": "0.1.0",
+  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "author": { "@type": "Person", "name": "BockwurstWilly", "url": "https://github.com/BockwurstWilly" }
+}
+</script>
+<style>
+@font-face { font-family: "Inter"; src: url(../fonts/inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url(../fonts/newsreader.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+
+:root {
+  --bg: #1a120b; --bg2: #22180f; --bg3: #2b1f14; --line: #3a2b1c; --line2: #4e3b27;
+  --text: #f3e8d4; --muted: #c4b195; --faint: #8f7c63;
+  --sand: #e2c28a; --gold: #e0a83c; --gold-hi: #f2c25a; --clay: #b8643a;
+  --lapis: #1f4f9c; --lapis-hi: #3f7fd6; --glaze: #2a62b8; --ok: #8fc66a; --warn: #e7a24a; --no: #d9705a;
+  --cart: #5b5f66; --cart-hi: #767b83;
+  --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Newsreader", Georgia, serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 40px; }
+code, .mono { font-family: var(--mono); }
+code { color: var(--sand); font-size: .92em; overflow-wrap: anywhere; }
+
+/* glazed-brick band (Ishtar-gate blue) with rosettes */
+.bricks {
+  height: 34px;
+  background:
+    radial-gradient(circle at 50% 50%, #f3e8d4 0 3px, var(--gold) 3.5px 5px, transparent 5.5px) 0 0 / 68px 34px,
+    linear-gradient(rgba(0,0,0,.35) 2px, transparent 2px) 0 0 / 100% 17px,
+    linear-gradient(90deg, rgba(0,0,0,.35) 2px, transparent 2px) 0 0 / 34px 17px,
+    linear-gradient(90deg, rgba(0,0,0,.35) 2px, transparent 2px) 17px 17px / 34px 17px,
+    linear-gradient(180deg, var(--lapis-hi), var(--lapis) 60%, #163a75);
+  border-top: 3px solid var(--gold); border-bottom: 3px solid var(--gold);
+}
+.bricks.thin { height: 17px; background:
+    linear-gradient(90deg, rgba(0,0,0,.35) 2px, transparent 2px) 0 0 / 34px 17px,
+    linear-gradient(180deg, var(--lapis-hi), var(--lapis)); border-width: 2px; }
+
+/* desert night sky with stars, fading to the sand */
+.sky { position: relative; overflow: hidden; }
+.sky::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(1px 1px at 12% 18%, #fff8 50%, transparent 51%),
+    radial-gradient(1px 1px at 33% 9%, #fff6 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 58% 14%, #fff9 50%, transparent 51%),
+    radial-gradient(1px 1px at 71% 30%, #fff5 50%, transparent 51%),
+    radial-gradient(1px 1px at 88% 11%, #fff7 50%, transparent 51%),
+    radial-gradient(1px 1px at 46% 26%, #fff4 50%, transparent 51%),
+    radial-gradient(closest-side at 80% 34%, rgba(224, 168, 60, .20), transparent 75%),
+    linear-gradient(180deg, #0f1220 0%, #1b1520 35%, var(--bg) 100%);
+}
+.sky > * { position: relative; }
+
+.bar { display: flex; align-items: center; padding: 22px 0; font-size: 14px; }
+.brand { font-weight: 500; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
+.bar nav { margin-left: auto; display: flex; gap: 24px; }
+.bar nav a { color: var(--muted); text-decoration: none; }
+.bar nav a:hover { color: var(--text); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; padding: 40px 0 72px; }
+.kicker { font: 500 12px/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-hi); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.tag { display: inline-block; padding: 4px 8px; border: 1px solid var(--warn); color: var(--warn); border-radius: 4px; letter-spacing: .12em; }
+h1 { font: 600 clamp(36px, 5vw, 58px)/1.02 var(--sans); letter-spacing: -.035em; margin: 18px 0 18px; }
+h1 em { font: italic 400 1.04em var(--serif); letter-spacing: -.01em; color: var(--sand); }
+.lead { color: var(--muted); font-size: 18px; max-width: 32em; margin: 0 0 24px; }
+.lead strong { color: var(--text); font-weight: 600; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 8px; font-weight: 600; font-size: 15px; text-decoration: none; transition: background .15s, border-color .15s; }
+.btn-main { background: var(--gold); color: #1d1206; }
+.btn-main:hover { background: var(--gold-hi); }
+.btn-ghost { border: 1px solid var(--line2); color: var(--text); }
+.btn-ghost:hover { border-color: var(--muted); }
+.meta { font: 12px/1.5 var(--mono); color: var(--faint); margin-top: 14px; }
+
+/* hero visual: a cartridge with a ziggurat label */
+.cart-wrap { display: flex; justify-content: center; }
+.cart {
+  width: min(420px, 100%); aspect-ratio: 1 / .78; position: relative;
+  background: linear-gradient(180deg, var(--cart-hi), var(--cart) 30%, #45484e);
+  border-radius: 22px 22px 10px 10px;
+  clip-path: polygon(0 8%, 6% 0, 94% 0, 100% 8%, 100% 100%, 0 100%);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.18), inset 0 -6px 0 rgba(0,0,0,.25);
+  padding: 9% 8% 12%;
+}
+.cart::before { /* grip ridges */
+  content: ""; position: absolute; left: 8%; right: 8%; top: 3%; height: 4%;
+  background: repeating-linear-gradient(90deg, rgba(0,0,0,.25) 0 3px, transparent 3px 9px); border-radius: 3px;
+}
+.cart::after { /* bottom grooves */
+  content: ""; position: absolute; left: 18%; right: 18%; bottom: 4%; height: 5%;
+  background: repeating-linear-gradient(90deg, rgba(0,0,0,.28) 0 6px, transparent 6px 14px); border-radius: 3px;
+}
+.label {
+  height: 100%; border-radius: 6px; overflow: hidden; position: relative;
+  background: linear-gradient(180deg, #2a1f3a 0%, #5a3a3a 48%, #c88a45 74%, #e2c28a 100%);
+  box-shadow: 0 0 0 3px #d9cbb0, 0 0 0 5px rgba(0,0,0,.25);
+  display: grid; grid-template-rows: 1fr auto;
+}
+.label svg { width: 100%; height: 100%; display: block; }
+.label-title { background: #f1e4c8; color: #2a1a0c; padding: 8px 12px 9px; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; border-top: 3px solid var(--glaze); }
+.label-title b { font: 800 clamp(15px, 2.1vw, 21px)/1 var(--sans); letter-spacing: .04em; text-transform: uppercase; }
+.label-title span { font: 600 10px/1 var(--mono); letter-spacing: .1em; color: #7a5a30; white-space: nowrap; }
+
+/* preview notice */
+.notice { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; border: 1px solid var(--warn); border-left-width: 6px; background: rgba(231, 162, 74, .08); border-radius: 10px; padding: 20px 24px; }
+.notice .ico { font: 700 13px/1 var(--mono); color: #1d1206; background: var(--warn); border-radius: 4px; padding: 6px 8px; letter-spacing: .08em; }
+.notice h2 { font-size: 19px; margin: 0 0 6px; letter-spacing: -.01em; }
+.notice p { margin: 0; color: var(--muted); }
+.notice p + p { margin-top: 8px; }
+
+/* sections */
+section { padding: 84px 0; border-top: 1px solid var(--line); }
+.sec-label { font: 500 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); margin: 0 0 14px; }
+h2 { font: 600 clamp(26px, 3.4vw, 36px)/1.15 var(--sans); letter-spacing: -.025em; margin: 0 0 14px; }
+.sub { color: var(--muted); max-width: 42em; margin: 0 0 40px; }
+
+/* spec strip, stepped like a ziggurat */
+.specs { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line2); border-radius: 12px; overflow: hidden; margin: 32px 0 0; background: var(--bg2); }
+.spec { padding: 22px 24px; border-right: 1px solid var(--line); }
+.spec:last-child { border-right: 0; }
+.spec b { display: block; font: 600 28px/1.1 var(--sans); letter-spacing: -.02em; color: var(--sand); }
+.spec b small { font-size: 15px; color: var(--muted); font-weight: 500; }
+.spec span { font: 12px/1.4 var(--mono); color: var(--faint); }
+
+/* features */
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.feat { background: var(--bg); padding: 26px 26px 28px; }
+.feat .id { font: 11px/1 var(--mono); color: var(--gold-hi); letter-spacing: .1em; }
+.feat h3 { font-size: 17px; margin: 12px 0 6px; letter-spacing: -.01em; }
+.feat p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+/* status board */
+.board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.col { border: 1px solid var(--line); border-radius: 12px; background: var(--bg2); padding: 22px 24px; }
+.col h3 { font: 600 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; margin: 0 0 14px; display: flex; gap: 8px; align-items: center; }
+.col h3 i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+.col.ok h3 { color: var(--ok); } .col.ok h3 i { background: var(--ok); }
+.col.no h3 { color: var(--no); } .col.no h3 i { background: var(--no); }
+.col.warn h3 { color: var(--warn); } .col.warn h3 i { background: var(--warn); }
+.col ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14.5px; }
+.col li { margin: 6px 0; }
+.col li strong { color: var(--text); font-weight: 600; }
+.levels { margin-top: 36px; }
+.levels .lbl { font: 12px/1.4 var(--mono); color: var(--faint); margin-bottom: 10px; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.levels .lbl span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.levels .lbl .a::before { background: var(--gold); } .levels .lbl .b::before { background: var(--lapis); }
+.steps16 { display: grid; grid-template-columns: repeat(16, 1fr); gap: 4px; }
+.steps16 i { height: 22px; border-radius: 3px; background: var(--lapis); box-shadow: inset 0 -3px 0 rgba(0,0,0,.25); }
+.steps16 i:first-child { background: var(--gold); }
+
+/* how it works */
+.tech { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+td:last-child { color: var(--muted); }
+.pipe { background: #140e08; border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; font: 12.5px/1.8 var(--mono); color: var(--muted); overflow-x: auto; white-space: pre; }
+.pipe .k { color: var(--faint); } .pipe .a { color: var(--sand); } .pipe .b { color: var(--lapis-hi); } .pipe .h { color: var(--ok); }
+
+/* build steps & faq */
+.steps { counter-reset: s; display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+.step { border-top: 3px solid var(--gold); padding-top: 14px; }
+.step::before { counter-increment: s; content: "0" counter(s); font: 12px var(--mono); color: var(--gold-hi); }
+.step h3 { margin: 8px 0 6px; font-size: 16px; }
+.step p { margin: 0; color: var(--muted); font-size: 14px; }
+.keys { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 14px; color: var(--muted); }
+kbd { font: 12px/1 var(--mono); color: var(--text); border: 1px solid var(--line2); border-bottom-width: 2px; border-radius: 5px; padding: 3px 7px; background: var(--bg2); }
+details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font: 18px/1 var(--mono); color: var(--faint); }
+details[open] summary::after { content: "–"; }
+details p { color: var(--muted); margin: 10px 0 0; max-width: 46em; }
+
+.credits { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.credit { background: var(--bg); padding: 18px 22px; font-size: 14.5px; color: var(--muted); }
+.credit b { color: var(--text); font-weight: 600; }
+.credit a { color: var(--sand); }
+
+footer { border-top: 1px solid var(--line); padding: 40px 0 60px; color: var(--faint); font-size: 13px; }
+footer a { color: var(--muted); }
+
+@media (max-width: 960px) {
+  .steps { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 880px) {
+  .wrap { padding: 0 22px; }
+  .bar nav { gap: 16px; }
+  .bar nav a.opt { display: none; }
+  .hero, .tech, .board, .credits { grid-template-columns: 1fr; }
+  .hero { padding-top: 16px; gap: 40px; }
+  .specs { grid-template-columns: 1fr 1fr; }
+  .spec:nth-child(2) { border-right: 0; }
+  .spec:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .features { grid-template-columns: 1fr; }
+  .notice { grid-template-columns: 1fr; }
+  .notice .ico { justify-self: start; }
+}
+@media (max-width: 520px) {
+  .steps { grid-template-columns: 1fr; }
+  .steps16 { gap: 2px; }
+  .spec { padding: 18px 16px; }
+  .spec b { font-size: 23px; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="sky">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="../">BockwurstWilly Labs</a>
+      <nav>
+        <a href="#status">Status</a>
+        <a class="opt" href="#how">How it works</a>
+        <a class="opt" href="#build">Build</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/BockwurstWilly/BabylonInfernalis">GitHub</a>
+      </nav>
+    </div>
+
+    <header class="hero">
+      <div>
+        <div class="kicker"><span class="tag">Early preview · v0.1.0</span><span>N64 recompilation · Windows 10/11 · x64</span></div>
+        <h1>Babylon Infernalis.<br><em>Back to Babylon, natively.</em></h1>
+        <p class="lead"><strong>Babylon Infernalis</strong> is an unofficial native Windows port of the Nintendo 64 version of <strong>Indiana Jones and the Infernal Machine</strong> – the archaeology adventure that came out on PC in 1999 and on the N64 in 2000. The game's MIPS code is statically recompiled to C with N64: Recompiled and runs natively; graphics are drawn by RT64. No emulator.</p>
+        <div class="actions">
+          <a class="btn btn-main" href="https://github.com/BockwurstWilly/BabylonInfernalis">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>
+            Source on GitHub</a>
+          <a class="btn btn-ghost" href="https://github.com/BockwurstWilly/BabylonInfernalis/blob/HEAD/BUILDING.md">Build instructions</a>
+        </div>
+        <p class="meta">Source code only · no prebuilt program · no game data · you build it from your own USA ROM</p>
+      </div>
+
+      <div class="cart-wrap" aria-hidden="true">
+        <div class="cart">
+          <div class="label">
+            <svg viewBox="0 0 320 170" preserveAspectRatio="xMidYMax slice">
+              <circle cx="246" cy="62" r="26" fill="#f2c25a" opacity=".9"/>
+              <circle cx="246" cy="62" r="40" fill="#f2c25a" opacity=".12"/>
+              <g fill="#fff" opacity=".7"><circle cx="30" cy="20" r="1"/><circle cx="80" cy="34" r="1.2"/><circle cx="140" cy="14" r="1"/><circle cx="190" cy="28" r="1"/><circle cx="300" cy="18" r="1.2"/></g>
+              <!-- ziggurat -->
+              <g>
+                <rect x="70" y="128" width="180" height="22" fill="#9a6a38"/>
+                <rect x="88" y="108" width="144" height="20" fill="#ad7a42"/>
+                <rect x="106" y="90" width="108" height="18" fill="#bf8a4c"/>
+                <rect x="124" y="74" width="72" height="16" fill="#cf9a58"/>
+                <rect x="142" y="60" width="36" height="14" fill="#2a62b8"/>
+                <rect x="150" y="66" width="20" height="8" fill="#163a75"/>
+                <rect x="154" y="74" width="12" height="76" fill="#7d5229" opacity=".7"/>
+                <g fill="#000" opacity=".12"><rect x="70" y="138" width="180" height="2"/><rect x="88" y="117" width="144" height="2"/><rect x="106" y="98" width="108" height="2"/><rect x="124" y="81" width="72" height="2"/></g>
+              </g>
+              <!-- dunes -->
+              <path d="M0 150 Q60 132 130 148 T260 144 T320 140 V170 H0Z" fill="#e2c28a"/>
+              <path d="M0 160 Q80 148 170 160 T320 156 V170 H0Z" fill="#d4ad6e"/>
+            </svg>
+            <div class="label-title"><b>Babylon Infernalis</b><span>N64 → PC</span></div>
+          </div>
+        </div>
+      </div>
+    </header>
+  </div>
+</div>
+
+<div class="bricks" aria-hidden="true"></div>
+
+<div class="wrap">
+  <div class="specs">
+    <div class="spec"><b>v0.1.0</b><span>first preview · source only</span></div>
+    <div class="spec"><b>1<small> / 16</small></b><span>levels played by hand · all 16 load</span></div>
+    <div class="spec"><b>D3D12<small> · Vulkan</small></b><span>Windows 10/11, x64</span></div>
+    <div class="spec"><b>4:3</b><span>original frame rate, no widescreen yet</span></div>
+  </div>
+</div>
+
+<div class="wrap" style="padding-top:32px; padding-bottom:84px">
+  <div class="notice" role="note">
+    <span class="ico">PREVIEW</span>
+    <div>
+      <h2>This is an early preview, not a finished port.</h2>
+      <p>The game starts and plays with music, sound effects and speech. The first level, Canyonlands, was played by hand at length; all 16 levels were loaded in an automated test without crashing. The game has <strong>not</strong> been played through from start to finish yet, and later levels may show glitches.</p>
+      <p>There is no download: a prebuilt program would contain the game's code. You build it yourself from your own ROM of the USA version.</p>
+    </div>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <p class="sec-label">// What works</p>
+    <h2>The N64 game, as a Windows program.</h2>
+    <p class="sub">Everything below is from the v0.1.0 changelog. It describes what was checked – not a promise that the whole game works yet.</p>
+    <div class="features">
+      <div class="feat"><span class="id">01 · BOOT TO PLAY</span><h3>Intros, menus, inventory</h3><p>Boot, the Factor 5 / LucasArts intros, title screen, menus, inventory, pause and death menus. Saving and loading, kept between sessions.</p></div>
+      <div class="feat"><span class="id">02 · CANYONLANDS</span><h3>The first level, by hand</h3><p>Played up to the long conversation scene: walking, jumping, crawling, first-person view, inventory, cutscenes with speech.</p></div>
+      <div class="feat"><span class="id">03 · SOUND</span><h3>Music, effects and speech</h3><p>Including the streamed dialogue in cutscenes – and cutscenes advance in time with the speech again.</p></div>
+      <div class="feat"><span class="id">04 · GRAPHICS</span><h3>Drawn by RT64</h3><p>Resolution scaling, MS anti-aliasing, window or fullscreen, Direct3D 12 or Vulkan. Fog, sky and level intros in every level checked.</p></div>
+      <div class="feat"><span class="id">05 · CONTROLLER</span><h3>Switch Online N64 pad</h3><p>Tested with the Nintendo Switch Online N64 controller over Bluetooth, with its own mapping built in. Other controllers and the keyboard can be remapped. Rumble Pak is emulated.</p></div>
+      <div class="feat"><span class="id">06 · BUG REPORTS</span><h3>One key, everything saved</h3><p>Press <kbd>F9</kbd> (or <em>Capture</em> on the Switch Online pad): screenshot, RAM dump, the next display list and the session log, plus a note file for your description.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="status">
+  <div class="wrap">
+    <p class="sec-label">// Status</p>
+    <h2>Where the expedition stands.</h2>
+    <p class="sub">Honest numbers from the repository: one level explored by hand, fifteen only checked for loading.</p>
+    <div class="board">
+      <div class="col ok"><h3><i></i>Checked</h3>
+        <ul>
+          <li><strong>Level 1, Canyonlands</strong> – played by hand at length</li>
+          <li>All 16 levels load and render (automated test, a few seconds each)</li>
+          <li>Music, sound effects, speech and streamed dialogue</li>
+          <li>Saving and loading</li>
+          <li>Switch Online N64 controller, emulated Rumble Pak</li>
+        </ul></div>
+      <div class="col no"><h3><i></i>Not done</h3>
+        <ul>
+          <li><strong>No widescreen</strong> – wider views show holes in the game's room culling</li>
+          <li><strong>No 60 fps</strong> or frame interpolation – the game runs at its original rate</li>
+          <li>No mod support, no texture packs</li>
+          <li>Only the USA ROM; no Linux or macOS builds</li>
+          <li>Levels 2–16 not played; no full playthrough</li>
+        </ul></div>
+      <div class="col warn"><h3><i></i>Known issues</h3>
+        <ul>
+          <li>Occasional very short audio dropouts</li>
+          <li>Rumble only felt sporadically</li>
+          <li>Stereo image leans right in places (likely the game's own surround mix)</li>
+          <li>Graphics paths not used by level 1 are untested</li>
+          <li>The <em>Controls</em> menu shows generic action names</li>
+        </ul></div>
+    </div>
+    <div class="levels" aria-label="Level progress: 1 of 16 levels played by hand, all 16 load">
+      <div class="lbl"><span class="a">played by hand</span><span class="b">loads and renders (automated test)</span></div>
+      <div class="steps16"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <p class="sec-label">// How it works</p>
+    <h2>Why this game was a hard dig.</h2>
+    <p class="sub">Factor 5 wrote their own RSP microcode for graphics and audio for the N64 version, which is why the game was long considered hard to port or emulate. The port needed three pieces on top of N64: Recompiled.</p>
+    <div class="tech">
+      <table>
+        <thead><tr><th>Part</th><th>What was needed</th></tr></thead>
+        <tbody>
+          <tr><td>Graphics</td><td>An RT64 implementation of the Factor 5 graphics microcode, ported from GLideN64's <code>F5Indi_Naboo</code> (decoding by olivieryuyu)</td></tr>
+          <tr><td>Audio</td><td>The MusyX audio microcode, recompiled with RSPRecomp, including the code it loads at run time</td></tr>
+          <tr><td>Memory</td><td>The game's virtual memory window at <code>0x41000000</code>, normally paged in through the TLB, mapped as plain memory</td></tr>
+          <tr><td>Runtime</td><td>Fixes to N64ModernRuntime: thread scheduling, PI DMA messages (needed to stream speech), audio interrupt pacing</td></tr>
+        </tbody>
+      </table>
+      <div class="pipe"><span class="k">// what happens on your machine</span>
+<span class="a">your USA ROM</span>  <span class="k">(SHA-1 checked)</span>
+   <span class="k">│</span>  N64Recomp
+   <span class="k">├─▶</span> <span class="b">game code as C</span>       <span class="k">RecompiledFuncs/</span>
+   <span class="k">│</span>  RSPRecomp
+   <span class="k">└─▶</span> <span class="b">MusyX audio ucode</span>    <span class="k">f5_audio_ucode.cpp</span>
+         <span class="k">│</span>  clang-cl · CMake · Ninja
+         <span class="k">▼</span>
+<span class="h">BabylonInfernalis.exe</span>  <span class="k">+ RT64 · D3D12 / Vulkan</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="bricks thin" aria-hidden="true"></div>
+
+<section id="build" style="border-top:0">
+  <div class="wrap">
+    <p class="sec-label">// Build it yourself</p>
+    <h2>Five steps from source to program.</h2>
+    <p class="sub">Windows 10/11 x64 only so far. The build turns your own ROM into C code on your machine; please do not share the generated files or the finished program. The full guide with all paths is in <a href="https://github.com/BockwurstWilly/BabylonInfernalis/blob/HEAD/BUILDING.md">BUILDING.md</a>.</p>
+    <div class="steps">
+      <div class="step"><h3>Tools</h3><p>Visual Studio 2022 Build Tools (C++), LLVM, CMake 3.20+, Ninja, Python 3, Git and the SDL2 2.30.9 VC development package.</p></div>
+      <div class="step"><h3>Libraries</h3><p><code>python tools/setup_deps.py</code> fetches N64ModernRuntime, RT64 and RecompFrontend at pinned commits and applies the port's patches (about 450 MB).</p></div>
+      <div class="step"><h3>Recompilers</h3><p><code>tools\build_n64recomp_runtime.cmd</code> builds N64Recomp and RSPRecomp.</p></div>
+      <div class="step"><h3>Your ROM</h3><p>Put your USA ROM at <code>rom\indy.z64</code> (.v64 / .n64 are converted) and run <code>tools\generate_code.cmd</code>.</p></div>
+      <div class="step"><h3>Build</h3><p><code>tools\build_indy64.cmd</code> – the program is <code>indy64recomp\build\BabylonInfernalis.exe</code>.</p></div>
+    </div>
+    <div class="keys">
+      <span><kbd>F9</kbd> save a bug report</span>
+      <span><em>Capture</em> bug report on the Switch Online pad</span>
+      <span><em>Home</em> opens the menu</span>
+      <span>other controllers: remap in <em>Controls</em></span>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <p class="sec-label">// FAQ</p>
+    <h2>Questions</h2>
+    <details><summary>Is there a download?</summary><p>No. Only source code is published. A prebuilt program would contain the game's code, so you build it yourself from your own ROM, following BUILDING.md. Please do not ask for ROMs or prebuilt binaries.</p></details>
+    <details><summary>Which version of the game do I need?</summary><p>Your own ROM of the USA version of the Nintendo 64 game. The build checks it before generating code. Other regions and the 1999 PC version are not supported. No game data is included in the repository.</p></details>
+    <details><summary>Can I play the whole game?</summary><p>Not reliably yet. The first level was played by hand; levels 2–16 were only checked for loading in an automated test. The game has not been played through from start to finish, and graphics paths that the first level does not use are untested.</p></details>
+    <details><summary>Widescreen? 60 fps?</summary><p>Not in this version. Wider views show holes in the game's room culling, and RT64's frame interpolation made camera and geometry jump with this game, so both are switched off. It runs in 4:3 at its original frame rate.</p></details>
+    <details><summary>Which controller should I use?</summary><p>It was tested with the Nintendo Switch Online N64 controller over Bluetooth, which has its own mapping built in. Other controllers and the keyboard use the default mapping of the frontend and can be remapped in <em>Controls</em>.</p></details>
+    <details><summary>I found a bug. What helps?</summary><p>Press <kbd>F9</kbd> (or <em>Capture</em>) right when it happens. The program saves screenshot, RAM dump, display list and session log in <code>bugreports\</code> next to the exe, with a note file for a short description. Since there was no complete comparison with the original, such reports help to tell port bugs from the original game's own quirks.</p></details>
+    <details><summary>Was AI involved?</summary><p>Yes – the port was made by BockwurstWilly using generative AI. The research notes (in German) in the repository document the memory layout, the microcode analysis and every bug with its cause.</p></details>
+    <details><summary>Can I use the code?</summary><p>The port's own code is under the GNU GPL v3.0. Parts come from projects under other licenses (MIT, GPL-2.0, zlib, SIL OFL); THIRD_PARTY_NOTICES.md in the repository lists every component.</p></details>
+  </div>
+</section>
+
+<section id="credits">
+  <div class="wrap">
+    <p class="sec-label">// Credits</p>
+    <h2>Standing on the shoulders of giants.</h2>
+    <p class="sub">This port would not exist without these projects. The full list of components and licenses is in the repository's <a href="https://github.com/BockwurstWilly/BabylonInfernalis/blob/HEAD/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>.</p>
+    <div class="credits">
+      <div class="credit"><b><a href="https://github.com/N64Recomp/N64Recomp">N64: Recompiled</a></b>, N64ModernRuntime and RecompFrontend by Wiseguy and contributors; the project structure follows the N64: Recompiled project template (Zelda64Recomp, Harvest Moon 64: Recompiled).</div>
+      <div class="credit"><b><a href="https://github.com/rt64/rt64">RT64</a></b> by Dario and contributors – the renderer.</div>
+      <div class="credit"><b><a href="https://github.com/gonetz/GLideN64">GLideN64</a></b> by Sergey Lipskiy and contributors; Factor 5 microcode decoding by olivieryuyu.</div>
+      <div class="credit"><b><a href="https://github.com/mupen64plus/mupen64plus-rsp-hle">mupen64plus-rsp-hle</a></b> – MusyX v2 reference (optional).</div>
+      <div class="credit"><b><a href="https://github.com/TASEmulators/BizHawk">BizHawk</a></b> / ares – used as reference during development.</div>
+      <div class="credit"><b>Also included:</b> SlotMap, SDL_GameControllerDB, SDL2, and the Inter, Noto Emoji and PromptFont fonts. The launcher picture, title lettering and app icon are original work made for this project.</div>
+    </div>
+  </div>
+</section>
+
+<div class="bricks" aria-hidden="true"></div>
+
+<footer>
+  <div class="wrap">
+    <p>Unofficial fan project. Not affiliated with or endorsed by Lucasfilm, LucasArts, Disney, Factor 5 or Nintendo. "Indiana Jones" is a trademark of Lucasfilm Ltd.; Indiana Jones and the Infernal Machine is © Lucasfilm Ltd. / LucasArts. No game data is included – you need your own copy of the game.</p>
+    <p>Made by BockwurstWilly using generative AI · <a href="../">More projects</a> · <a href="https://github.com/BockwurstWilly/BabylonInfernalis">GitHub</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

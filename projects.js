@@ -53,7 +53,10 @@ const PROJECTS = [
     image: "img/blood2-hd.jpg?v=3",
     imageAlt: "The Blood II HD launcher, graphics settings page",
     asset: /\.zip$/i,
-    links: [["View on GitHub", "https://github.com/BockwurstWilly/Blood2-HD-Patch"]],
+    links: [
+      ["Project page", "https://bockwurstwilly.github.io/blood2-hd/"],
+      ["View on GitHub", "https://github.com/BockwurstWilly/Blood2-HD-Patch"],
+    ],
   },
   {
     category: "patches",
@@ -87,7 +90,10 @@ const PROJECTS = [
     image: "img/tzar-hd.jpg",
     imageAlt: "The Tzar HD launcher, graphics settings page",
     asset: /\.zip$/i,
-    links: [["View on GitHub", "https://github.com/BockwurstWilly/Tzar-HD-Patch"]],
+    links: [
+      ["Project page", "https://bockwurstwilly.github.io/tzar-hd/"],
+      ["View on GitHub", "https://github.com/BockwurstWilly/Tzar-HD-Patch"],
+    ],
   },
   {
     category: "patches",
@@ -102,7 +108,10 @@ const PROJECTS = [
     image: "img/coc-dcote-hd.jpg",
     imageAlt: "The Call of Cthulhu HD launcher, graphics settings page",
     asset: /\.(zip|exe)$/i,
-    links: [["View on GitHub", "https://github.com/BockwurstWilly/CoC-DCotE-HD-Patch"]],
+    links: [
+      ["Project page", "https://bockwurstwilly.github.io/coc-dcote-hd/"],
+      ["View on GitHub", "https://github.com/BockwurstWilly/CoC-DCotE-HD-Patch"],
+    ],
   },
   {
     category: "patches",
@@ -117,7 +126,10 @@ const PROJECTS = [
     image: "img/ballance-hd.jpg",
     imageAlt: "The Ballance HD launcher, graphics settings page",
     asset: /\.zip$/i,
-    links: [["View on GitHub", "https://github.com/BockwurstWilly/Ballance-HD-Patch"]],
+    links: [
+      ["Project page", "https://bockwurstwilly.github.io/ballance-hd/"],
+      ["View on GitHub", "https://github.com/BockwurstWilly/Ballance-HD-Patch"],
+    ],
   },
   {
     category: "patches",
@@ -130,7 +142,10 @@ const PROJECTS = [
       ["System", "Windows 10/11, two PCs on one network"],
     ],
     asset: /\.exe$/i,
-    links: [["View on GitHub", "https://github.com/BockwurstWilly/BigRace-USA-LAN"]],
+    links: [
+      ["Project page", "https://bockwurstwilly.github.io/bigrace-usa-lan/"],
+      ["View on GitHub", "https://github.com/BockwurstWilly/BigRace-USA-LAN"],
+    ],
     note: "Patcher and launcher are in German; the instructions on GitHub are in English.",
   },
   {
@@ -147,7 +162,7 @@ const PROJECTS = [
     imageAlt: "Three Doom Runner screenshots in portrait format",
     asset: /windows.*\.zip$/i,
     links: [
-      ["Website", "https://bockwurstwilly.github.io/doom-runner/"],
+      ["Project page", "https://bockwurstwilly.github.io/doom-runner/"],
       ["GitHub",  "https://github.com/BockwurstWilly/doom-runner"],
     ],
   },
@@ -163,6 +178,7 @@ const PROJECTS = [
     ],
     asset: null,
     links: [
+      ["Project page", "https://bockwurstwilly.github.io/babylon-infernalis/"],
       ["Build instructions", "https://github.com/BockwurstWilly/BabylonInfernalis/blob/HEAD/BUILDING.md"],
       ["GitHub", "https://github.com/BockwurstWilly/BabylonInfernalis"],
     ],

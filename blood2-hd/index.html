@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blood II HD Patch – the 1998 gothic shooter on Windows 10/11, in HD | BockwurstWilly Labs</title>
+<meta name="description" content="Unofficial HD patch and launcher for Blood II: The Chosen + The Nightmare Levels (GOG release, 1998): picture up to 4K with up to 8x MSAA, working EAX sound, mouse fix for modern mice, key bindings, optional Hor+ widescreen, borderless fullscreen, no admin mode. One setup, byte-exact uninstall. Made by BockwurstWilly using generative AI.">
+<link rel="canonical" href="https://bockwurstwilly.github.io/blood2-hd/">
+<meta name="theme-color" content="#0b0707">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Blood II HD Patch – the 1998 gothic shooter on Windows 10/11, in HD">
+<meta property="og:description" content="One setup and its own launcher for the GOG release of Blood II: The Chosen: up to 4K, 8x MSAA, working EAX, mouse fix, key bindings and optional widescreen.">
+<meta property="og:url" content="https://bockwurstwilly.github.io/blood2-hd/">
+<meta property="og:image" content="https://bockwurstwilly.github.io/blood2-hd/launcher-graphics.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preload" href="../fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Blood II HD Patch",
+  "alternateName": "Blood II: The Chosen – HD Launcher",
+  "description": "Unofficial HD patch and launcher for Blood II: The Chosen + The Nightmare Levels (GOG release) on Windows 10/11: picture up to 4K, up to 8x MSAA, working EAX, mouse fix, key bindings, optional Hor+ widescreen, borderless fullscreen, byte-exact uninstall. Requires the original game.",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "softwareVersion": "1.4",
+  "license": "https://polyformproject.org/licenses/noncommercial/1.0.0/",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  "image": "https://bockwurstwilly.github.io/blood2-hd/launcher-graphics.jpg",
+  "downloadUrl": "https://github.com/BockwurstWilly/Blood2-HD-Patch/releases/latest",
+  "codeRepository": "https://github.com/BockwurstWilly/Blood2-HD-Patch",
+  "author": { "@type": "Person", "name": "BockwurstWilly", "url": "https://github.com/BockwurstWilly" }
+}
+</script>
+<style>
+@font-face { font-family: "Inter"; src: url(../fonts/inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url(../fonts/newsreader.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+
+:root {
+  --bg: #0b0707; --bg2: #140d0c; --bg3: #1d1311; --line: #2c1c19; --line2: #452a25;
+  --text: #ece3d0; --muted: #b3a690; --faint: #7f7262;
+  --blood: #a3141b; --blood-hi: #d0262c; --blood-dk: #5a0a0d; --bone: #e6d8b8; --rust: #c9703a;
+  --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Newsreader", "Times New Roman", Georgia, serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+/* CRT scanlines + film grain, very faint */
+body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50;
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 3px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  opacity: .22; mix-blend-mode: overlay;
+}
+a { color: inherit; }
+img { display: block; max-width: 100%; height: auto; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 40px; }
+code, .mono { font-family: var(--mono); }
+code { color: var(--bone); font-size: .92em; }
+strong { color: var(--text); }
+
+/* background: a dim red glow from below, like candles in a crypt */
+.crypt { position: relative; }
+.crypt::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(closest-side at 80% 30%, rgba(163, 20, 27, .26), transparent 75%),
+    radial-gradient(closest-side at 15% 85%, rgba(201, 112, 58, .10), transparent 80%),
+    linear-gradient(180deg, #120909, var(--bg));
+}
+.crypt > * { position: relative; }
+
+.bar { display: flex; align-items: center; padding: 22px 0; font-size: 14px; }
+.brand { font: 600 13px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; color: var(--bone); }
+.bar nav { margin-left: auto; display: flex; gap: 24px; }
+.bar nav a { color: var(--muted); text-decoration: none; }
+.bar nav a:hover { color: var(--blood-hi); }
+
+/* engraved serif headings */
+h1, h2, .feat h3, .step h3 { font-family: var(--serif); text-shadow: 0 1px 0 rgba(0,0,0,.9), 0 -1px 0 rgba(255,235,200,.06); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; padding: 48px 0 96px; }
+.kicker { font: 500 12px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--blood-hi); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.kicker .drop { width: 8px; height: 11px; background: var(--blood-hi); border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; clip-path: polygon(50% 0, 100% 62%, 92% 85%, 50% 100%, 8% 85%, 0 62%); box-shadow: 0 0 10px var(--blood); }
+h1 { font-weight: 700; font-size: clamp(40px, 5.6vw, 66px); line-height: 1; letter-spacing: .01em; margin: 18px 0 20px; text-transform: uppercase; color: var(--bone); }
+h1 em { display: block; font-style: italic; font-weight: 400; text-transform: none; font-size: .6em; line-height: 1.15; letter-spacing: 0; color: var(--blood-hi); margin-top: 10px; }
+.lead { color: var(--muted); font-size: 18px; max-width: 32em; margin: 0 0 28px; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+
+/* bevelled 1998-style buttons */
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; font-weight: 700; font-size: 15px; text-decoration: none; letter-spacing: .02em;
+  border: 2px solid; border-radius: 2px; transition: filter .15s; }
+.btn-main { background: linear-gradient(180deg, #b3191f, #7d0d12); color: #fff3e6; border-color: #e0545a #3d0507 #3d0507 #e0545a; box-shadow: 0 0 0 1px #000, 0 10px 30px -10px rgba(208, 38, 44, .6); }
+.btn-main:hover { filter: brightness(1.15); }
+.btn-main:active { border-color: #3d0507 #e0545a #e0545a #3d0507; }
+.btn-ghost { background: linear-gradient(180deg, #2a1d1a, #1a1110); color: var(--text); border-color: #5c4640 #0a0505 #0a0505 #5c4640; box-shadow: 0 0 0 1px #000; }
+.btn-ghost:hover { filter: brightness(1.25); }
+.btn-ghost:active { border-color: #0a0505 #5c4640 #5c4640 #0a0505; }
+.btn:focus-visible { outline: 2px dotted var(--bone); outline-offset: 3px; }
+.meta { font: 12px/1.5 var(--mono); color: var(--faint); margin-top: 14px; }
+
+/* hero visual: the launcher in a sunken frame */
+.panel { border: 2px solid; border-color: #0a0505 #4a312b #4a312b #0a0505; background: #000; box-shadow: 0 0 0 1px #3a2420, 0 40px 80px -30px rgba(0,0,0,.95), 0 0 70px -20px rgba(163,20,27,.45); }
+.panel img { width: 100%; }
+
+/* sections */
+section { padding: 84px 0; border-top: 1px solid var(--line); }
+.sec-label { font: 500 12px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--blood-hi); margin: 0 0 14px; }
+.sec-label::before { content: "✠ "; color: var(--faint); }
+h2 { font-weight: 600; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.12; letter-spacing: .005em; margin: 0 0 14px; color: var(--bone); }
+.sub { color: var(--muted); max-width: 44em; margin: 0 0 40px; }
+
+/* spec strip */
+.specs { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line2); margin-top: -44px; background: linear-gradient(180deg, var(--bg3), var(--bg2)); box-shadow: 0 0 0 1px #000, inset 0 1px 0 rgba(255,230,200,.05); }
+.spec { padding: 22px 24px; border-right: 1px solid var(--line); }
+.spec:last-child { border-right: 0; }
+.spec b { display: block; font: 700 30px/1.1 var(--serif); color: var(--bone); }
+.spec b small { font: 500 15px var(--sans); color: var(--blood-hi); }
+.spec span { font: 12px/1.4 var(--mono); color: var(--faint); }
+
+/* features */
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.feat { background: var(--bg); padding: 26px 26px 28px; }
+.feat:hover { background: linear-gradient(180deg, #160b0a, var(--bg)); }
+.feat .id { font: 11px/1 var(--mono); color: var(--blood-hi); letter-spacing: .12em; }
+.feat h3 { font-size: 21px; font-weight: 600; margin: 12px 0 6px; color: var(--bone); }
+.feat p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+/* launcher tour */
+.tour { display: grid; grid-template-columns: 210px 1fr; gap: 26px; align-items: start; }
+.tabs { display: flex; flex-direction: column; gap: 8px; }
+.tabs button { font: 600 15px var(--sans); color: var(--muted); text-align: left; cursor: pointer; padding: 11px 14px; border: 2px solid; border-color: #4a312b #0a0505 #0a0505 #4a312b; border-radius: 2px;
+  background: linear-gradient(180deg, #241816, #170f0e); box-shadow: 0 0 0 1px #000; }
+.tabs button:hover { color: var(--text); }
+.tabs button:focus-visible { outline: 2px dotted var(--bone); outline-offset: 2px; }
+.tabs button[aria-selected="true"] { color: #fff3e6; background: linear-gradient(180deg, #7d0d12, #520a0d); border-color: #0a0505 #b3474b #b3474b #0a0505; }
+.stage { border: 2px solid; border-color: #0a0505 #4a312b #4a312b #0a0505; background: #000; box-shadow: 0 0 0 1px #3a2420, 0 30px 60px -30px rgba(0,0,0,.9); }
+.stage img { width: 100%; }
+.tour-foot { display: flex; align-items: center; gap: 12px; margin-top: 12px; font: 12px/1.5 var(--mono); color: var(--faint); }
+.tour-foot .cap { flex: 1; }
+.tour-foot button { font: 600 16px/1 var(--sans); color: var(--text); cursor: pointer; width: 36px; height: 32px; border: 2px solid; border-color: #4a312b #0a0505 #0a0505 #4a312b; border-radius: 2px; background: #1d1311; }
+.tour-foot button:active { border-color: #0a0505 #4a312b #4a312b #0a0505; }
+
+/* table */
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+td:first-child { color: var(--bone); white-space: nowrap; }
+td:last-child { color: var(--muted); }
+
+/* steps & faq */
+.steps { counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.step { border-top: 2px solid var(--blood); padding-top: 16px; }
+.step::before { counter-increment: s; content: "0" counter(s); font: 12px var(--mono); color: var(--blood-hi); }
+.step h3 { margin: 8px 0 6px; font-size: 21px; color: var(--bone); }
+.step p { margin: 0; color: var(--muted); font-size: 14.5px; }
+details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font: 18px/1 var(--mono); color: var(--blood-hi); }
+details[open] summary::after { content: "–"; }
+details p { color: var(--muted); margin: 10px 0 0; max-width: 46em; }
+
+blockquote { margin: 0; padding: 26px 0 0; font: italic 400 20px/1.4 var(--serif); color: var(--faint); text-align: center; }
+
+footer { border-top: 1px solid var(--line); padding: 40px 0 60px; color: var(--faint); font-size: 13px; background: linear-gradient(180deg, transparent, #120707); }
+footer a { color: var(--muted); }
+footer a:hover { color: var(--blood-hi); }
+
+@media (max-width: 880px) {
+  .wrap { padding: 0 22px; }
+  .bar nav { gap: 16px; }
+  .bar nav a.opt { display: none; }
+  .hero, .tour { grid-template-columns: 1fr; }
+  .hero { padding-top: 24px; }
+  .specs { grid-template-columns: 1fr 1fr; }
+  .spec:nth-child(2) { border-right: 0; }
+  .spec:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .features, .steps { grid-template-columns: 1fr; }
+  .tabs { flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
+  .tabs button { white-space: nowrap; padding: 8px 14px; font-size: 14px; }
+  td:first-child { white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<div class="crypt">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="../">BockwurstWilly Labs</a>
+      <nav>
+        <a href="#features">Features</a>
+        <a class="opt" href="#launcher">Launcher</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/BockwurstWilly/Blood2-HD-Patch">GitHub</a>
+      </nav>
+    </div>
+
+    <header class="hero">
+      <div>
+        <div class="kicker"><span class="drop"></span>HD patch &amp; launcher · Windows 10/11 · GOG release</div>
+        <h1>Blood II<em>The Chosen rise again – in HD.</em></h1>
+        <p class="lead"><strong>Blood II HD Patch</strong> brings Monolith’s 1998 gothic horror shooter and its add-on <strong>The Nightmare Levels</strong> to today’s Windows. One setup instead of an evening with wikis, downloads and config files: a sharp picture up to 4K, working EAX sound, a mouse that behaves, your own key bindings and an optional widescreen view – all from one launcher.</p>
+        <div class="actions">
+          <a class="btn btn-main" id="dl" href="https://github.com/BockwurstWilly/Blood2-HD-Patch/releases/latest">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2v8m-3.5-3.5L8 10l3.5-3.5M2.5 13.5h11"/></svg>
+            <span id="dl-text">Download for Windows</span></a>
+          <a class="btn btn-ghost" href="https://github.com/BockwurstWilly/Blood2-HD-Patch">Source on GitHub</a>
+        </div>
+        <p class="meta" id="dl-meta">Free · needs your own copy of the game (GOG release)</p>
+      </div>
+
+      <div class="panel">
+        <img src="launcher-graphics.jpg" width="1200" height="962" alt="The Blood II HD launcher, Graphics page: picture 3840 × 2160 through dgVoodoo2 and Direct3D 11, widescreen fix switch, game resolution 640 × 480 4:3, field of view 90°, fullscreen, 8x MSAA, 16x anisotropic filtering, frame rate fixed at 60 fps, VSync on">
+      </div>
+    </header>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="specs">
+    <div class="spec"><b>4K<small> · 8× MSAA</small></b><span>3D picture at your monitor’s resolution</span></div>
+    <div class="spec"><b>60<small> fps</small></b><span>fixed, so cutscenes keep their pace</span></div>
+    <div class="spec"><b>EAX</b><span>working again on any sound card</span></div>
+    <div class="spec"><b>0</b><span>bytes left behind after uninstall</span></div>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <p class="sec-label">Features</p>
+    <h2>The Cabal never looked this sharp.</h2>
+    <p class="sub">Blood II was built for Direct3D 6 and the sound cards of 1998. Today it runs as administrator in XP mode, its EAX quietly falls silent and modern mice break its mouse look. The patch fixes all of that and puts every setting in one launcher.</p>
+    <div class="features">
+      <div class="feat"><span class="id">01 · GRAPHICS</span><h3>Up to 4K, smooth edges</h3><p>dgVoodoo2 translates Direct3D 6 to Direct3D 11: the 3D picture is rendered at your monitor’s resolution, up to 4K, with up to 8x MSAA and anisotropic texture filtering. VSync, fullscreen or window.</p></div>
+      <div class="feat"><span class="id">02 · WIDESCREEN</span><h3>Hor+, if you want it</h3><p>An optional, own fix applied in memory only: more view to the sides, nothing stretched, also in cutscenes and when zooming. HUD and text keep their size. Field of view slider 70–90°. Off by default – the game as released, in 4:3.</p></div>
+      <div class="feat"><span class="id">03 · FRAME RATE</span><h3>Fixed at 60 fps</h3><p>The game logic runs per frame. Above 60 fps cutscenes race and cut off speech, and the mouse judders – so the patch holds a steady 60.</p></div>
+      <div class="feat"><span class="id">04 · SOUND</span><h3>EAX that actually works</h3><p>DSOAL and OpenAL Soft bring DirectSound with EAX to today’s hardware, with optional headphone 3D (HRTF). The launcher picks the 3D provider by name – by number the game silently falls back to “no 3D sound”.</p></div>
+      <div class="feat"><span class="id">05 · MOUSE</span><h3>Mouse look, fixed</h3><p>Mice polling above 125 Hz – almost all of them today – break the original mouse look. The patch routes the game’s mouse input through dinputto8. Switchable in the launcher.</p></div>
+      <div class="feat"><span class="id">06 · CONTROLS</span><h3>Modern or 1998</h3><p>Key bindings, mouse sensitivity and invert mouse in the launcher, stored where the game’s own menu shows them too. Presets: “Modern (WASD)” and “Original (1998)”.</p></div>
+      <div class="feat"><span class="id">07 · WINDOWS</span><h3>No admin, no XP mode</h3><p>Borderless fullscreen instead of exclusive mode – no small shifted window or frozen picture after Alt+Enter. GOG’s admin and XP compatibility entries are replaced by high-DPI awareness and put back on uninstall.</p></div>
+      <div class="feat"><span class="id">08 · GAME</span><h3>Nightmares on or off</h3><p>Play with The Nightmare Levels or the pure campaign with patch 2.0, and skip the logo videos – the story intro stays. Launcher in English or German.</p></div>
+      <div class="feat"><span class="id">09 · SETUP</span><h3>Install, update, remove</h3><p>One setup finds the GOG game and checks its files. Updates keep your settings. Uninstalling restores the game folder byte for byte; savegames and settings stay.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="launcher">
+  <div class="wrap">
+    <p class="sec-label">The launcher</p>
+    <h2>Dressed like software from 1998.</h2>
+    <p class="sub">Since version 1.4 the launcher and the setup wear the look of their era: their own window frame with a blood-red caption bar, bevelled buttons, group frames and tick boxes – all own artwork, no game files.</p>
+    <div class="tour" id="tour">
+      <div class="tabs" role="tablist" aria-label="Launcher pages"></div>
+      <div>
+        <div class="stage"><img id="tour-img" src="launcher-graphics.jpg" width="1200" height="962" alt=""></div>
+        <div class="tour-foot">
+          <span class="cap" id="tour-cap" aria-live="polite"></span>
+          <button type="button" id="tour-prev" aria-label="Previous page">‹</button>
+          <button type="button" id="tour-next" aria-label="Next page">›</button>
+        </div>
+      </div>
+    </div>
+    <noscript><p class="sub">Screenshots: <a href="launcher-graphics.jpg">Graphics</a> · <a href="launcher-sound.jpg">Sound</a> · <a href="launcher-game.jpg">Game</a></p></noscript>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="sec-label">Under the hood</p>
+    <h2>What goes into the game folder.</h2>
+    <p class="sub">Every original file is backed up before it is replaced, so uninstalling can put it back. Each piece below keeps its own licence.</p>
+    <table>
+      <thead><tr><th>Part</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td>dgVoodoo2</td><td>Direct3D 6 → Direct3D 11: resolution, anti-aliasing, filtering, VSync, borderless fullscreen (by Dege)</td></tr>
+        <tr><td>DSOAL + OpenAL Soft</td><td>DirectSound with EAX on today’s hardware, headphone 3D (by Chris Robinson)</td></tr>
+        <tr><td>dinputto8</td><td>fixes the mouse look with fast-polling mice (by Elisha Riedlinger)</td></tr>
+        <tr><td>HD launcher</td><td>replaces <code>BLOOD2.EXE</code> (the original is backed up), writes all settings and starts the game, the widescreen fix included</td></tr>
+        <tr><td>Compatibility</td><td>GOG’s admin / XP / no-DWM entries are swapped for high-DPI awareness only and restored on uninstall</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="sec-label">Install</p>
+    <h2>Three steps back into the dark.</h2>
+    <div class="steps">
+      <div class="step"><h3>Download</h3><p>Get <code>Blood2HD_Patch_1.4.zip</code> and unzip it. A SHA-256 file comes with it. Windows 10/11.</p></div>
+      <div class="step"><h3>Install</h3><p>Run <code>Blood2HD_Setup.exe</code>. It finds the GOG game by itself, checks the files and installs.</p></div>
+      <div class="step"><h3>Play</h3><p>Start <strong>Blood II - HD Launcher</strong> from the desktop or Start menu – or GOG Galaxy as usual – choose your settings and press <strong>PLAY</strong>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <p class="sec-label">FAQ</p>
+    <h2>Questions from the faithful</h2>
+    <details><summary>Which version of the game do I need?</summary><p>The GOG release of Blood II: The Chosen + The Nightmare Levels (Blood II 2.0 + Nightmares 1.0.233). That is the version the patch is tested with; the setup finds it by itself.</p></details>
+    <details><summary>Why only 60 fps?</summary><p>Blood II runs its game logic per frame. Above 60 fps cutscenes run too fast and cut off speech, the mouse judders, and at very high frame rates the whole game runs too fast.</p></details>
+    <details><summary>Does the widescreen fix stretch the picture?</summary><p>No. It is Hor+: you see more to the sides. The game runs in your monitor’s aspect at 480 lines (for example 854 × 480 at 16:9), so HUD and text keep their original size; menus and videos stay 4:3. Switch it on under Graphics → Widescreen fix (Hor+). A field of view of 90° is recommended – below that the weapon gets cut off at the bottom.</p></details>
+    <details><summary>GOG Galaxy “verify / repair” brought the old launcher back.</summary><p>Repairing restores the original <code>BLOOD2.EXE</code>. Run the setup again and choose “Update” – your settings are kept.</p></details>
+    <details><summary>The game does not start.</summary><p>Wireless headsets with a USB receiver can stop the game from launching. Unplug the receiver while the game starts, then plug it back in.</p></details>
+    <details><summary>The game opens on my second monitor.</summary><p>Set <code>"CardDesc" "\\.\DISPLAY1"</code> in the game’s <code>autoexec.cfg</code>.</p></details>
+    <details><summary>Alt+Tab in fullscreen crashed the game.</summary><p>That is a known bug of the original game, not of the patch.</p></details>
+    <details><summary>Can I fine-tune the graphics?</summary><p>Yes – Launcher → Graphics → dgVoodoo2 “Settings …” opens dgVoodoo’s own control panel.</p></details>
+    <details><summary>Can I go back to the original?</summary><p>Uninstall via Windows “Apps &amp; Features”, the Start menu entry or Launcher → About. Every original file and GOG’s compatibility entries are restored; savegames and settings stay.</p></details>
+    <details><summary>Was AI involved?</summary><p>Yes – the patch, the launcher and this page were made by BockwurstWilly using generative AI.</p></details>
+    <details><summary>Can I use the code?</summary><p>The patch’s own code and docs are under the PolyForm Noncommercial License 1.0.0: use, share and change it for any non-commercial purpose, as long as the credit to BockwurstWilly stays. Commercial use only by arrangement. The bundled third-party files keep their own licences.</p></details>
+    <blockquote>“I live, I love, I slay, and I am content.”</blockquote>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Unofficial fan project. Not affiliated with or endorsed by Monolith Productions or the rights holders of Blood II. Blood II: The Chosen © 1998 Monolith Productions. No game files are included – you need your own copy. Uses dgVoodoo2 (Dege), DSOAL and OpenAL Soft (Chris Robinson) and dinputto8 (Elisha Riedlinger); the location of the camera’s field of view comes from AlphaYellow’s Widescreen Fixes, notes on mouse, frame rate and EAX from the PCGamingWiki community.</p>
+    <p>Made by BockwurstWilly using generative AI · <a href="../">More projects</a> · <a href="https://github.com/BockwurstWilly/Blood2-HD-Patch">GitHub</a></p>
+  </div>
+</footer>
+
+<script>
+// Download button: newest release, the zip package
+fetch("https://api.github.com/repos/BockwurstWilly/Blood2-HD-Patch/releases/latest")
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(j => {
+    const a = (j.assets || []).find(a => /\.zip$/i.test(a.name));
+    if (!a) return;
+    document.getElementById("dl").href = a.browser_download_url;
+    document.getElementById("dl-text").textContent = `Download ${j.tag_name}`;
+    document.getElementById("dl-meta").textContent = `${a.name} · ${(a.size / 1048576).toFixed(1)} MB · free · needs your own copy of the game (GOG release)`;
+  }).catch(() => {});
+
+// Launcher tour: tabs, arrow buttons and arrow keys
+(() => {
+  const pages = [
+    { name: "Graphics", src: "launcher-graphics.jpg", cap: "graphics · picture up to 4K, widescreen switch, MSAA, filtering, fixed 60 fps",
+      alt: "Launcher page Graphics: picture 3840 × 2160 through dgVoodoo2 and Direct3D 11, widescreen fix switch, game resolution, field of view, display mode, anti-aliasing, texture filtering, frame rate fixed at 60 fps, VSync" },
+    { name: "Sound", src: "launcher-sound.jpg", cap: "sound · EAX, headphone 3D (HRTF), speakers",
+      alt: "Launcher page Sound: 3D sound EAX (recommended), headphone 3D automatic, speakers stereo, button for the Windows sound settings" },
+    { name: "Game", src: "launcher-game.jpg", cap: "game · The Nightmare Levels, skip logo videos, launcher language",
+      alt: "Launcher page Game: The Nightmare Levels switched on, skip logo videos switched on, launcher language English" }
+  ];
+  const tabs = document.querySelector("#tour .tabs"), img = document.getElementById("tour-img"), cap = document.getElementById("tour-cap");
+  pages.forEach((p, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.setAttribute("role", "tab"); b.textContent = p.name;
+    b.addEventListener("click", () => show(i));
+    tabs.appendChild(b);
+    new Image().src = p.src;   // preload
+  });
+  const btns = [...tabs.children];
+  let cur = 0;
+  function show(i, focus) {
+    cur = (i + pages.length) % pages.length;
+    const p = pages[cur];
+    img.src = p.src; img.alt = p.alt;
+    cap.textContent = `${cur + 1} / ${pages.length} · ${p.cap}`;
+    btns.forEach((b, k) => { b.setAttribute("aria-selected", k === cur); b.tabIndex = k === cur ? 0 : -1; });
+    if (focus) btns[cur].focus();
+  }
+  document.getElementById("tour-prev").addEventListener("click", () => show(cur - 1));
+  document.getElementById("tour-next").addEventListener("click", () => show(cur + 1));
+  tabs.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); show(cur + 1, true); }
+    if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); show(cur - 1, true); }
+  });
+  show(0);
+})();
+</script>
+</body>
+</html>
