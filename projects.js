@@ -26,7 +26,7 @@ const PROJECTS = [
     repo: "MartianGothic-HD-Patch",
     kind: "HD patch & launcher",
     title: "Martian Gothic: Unification",
-    text: "An unofficial HD patch with its own launcher for the 2000 survival horror game. Runs on Windows 10/11, borderless fullscreen in the correct 4:3 picture with up to 4× HD 3D resolution, the official Patch 2.0 built in, Xbox and PlayStation controllers with modern controls, quicksave and uncut red blood. Uninstalling restores the game folder byte for byte.",
+    text: "An unofficial HD patch with its own launcher for the 2000 survival horror game. Installs the game from the CD or a disc image and runs it on Windows 10/11: borderless fullscreen in the correct 4:3 picture with up to 4× HD 3D resolution, the official Patch 2.0 built in, Xbox and PlayStation controllers with modern controls, quicksave and uncut red blood. Uninstalling restores the game folder byte for byte.",
     facts: [
       ["Game",   "Martian Gothic: Unification (PC CD-ROM, made with the German release)"],
       ["System", "Windows 10/11"],
