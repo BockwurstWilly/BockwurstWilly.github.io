@@ -23,6 +23,24 @@ const CATEGORIES = [
 const PROJECTS = [
   {
     category: "patches",
+    repo: "Requiem-HD-Patch",
+    kind: "HD patch & launcher",
+    title: "Requiem: Avenging Angel",
+    text: "An unofficial HD patch with its own launcher for the GOG release of the 1999 shooter. Brings back the videos and the CD music, renders through dgVoodoo2 at the monitor’s resolution with steady 60 fps, restores EAX sound, fixes mouse look for modern mice and shows subtitles for all speech. The German patch v1.1 by ganimed is included. Uninstalling restores the game folder byte for byte.",
+    facts: [
+      ["Game",   "Requiem: Avenging Angel (GOG), English or with the included German patch"],
+      ["System", "Windows 10/11"],
+    ],
+    image: "img/requiem-hd.jpg",
+    imageAlt: "The Requiem HD launcher, graphics settings page",
+    asset: /\.zip$/i,
+    links: [
+      ["View on GitHub", "https://github.com/BockwurstWilly/Requiem-HD-Patch"],
+    ],
+    note: "The launcher speaks German and English.",
+  },
+  {
+    category: "patches",
     repo: "MartianGothic-HD-Patch",
     kind: "HD patch & launcher",
     title: "Martian Gothic: Unification",

@@ -39,13 +39,22 @@
 
 <main class="wrap" id="projects">
   <div class="sticky">
-    <div class="label"><span>Projects</span><span id="count"><!-- count:start -->11<!-- count:end --></span></div>
-    <nav class="catnav" id="catnav" aria-label="Project categories"><!-- nav:start --><a href="#patches">Patches &amp; launchers<span>7</span></a><a href="#mods">Mods<span>1</span></a><a href="#ports">Ports<span>2</span></a><a href="#tools">Tools<span>1</span></a><!-- nav:end --></nav>
+    <div class="label"><span>Projects</span><span id="count"><!-- count:start -->12<!-- count:end --></span></div>
+    <nav class="catnav" id="catnav" aria-label="Project categories"><!-- nav:start --><a href="#patches">Patches &amp; launchers<span>8</span></a><a href="#mods">Mods<span>1</span></a><a href="#ports">Ports<span>2</span></a><a href="#tools">Tools<span>1</span></a><!-- nav:end --></nav>
   </div>
   <!-- projects:start -->
   <section class="category" id="patches">
     <header class="cat-head"><h2>Patches &amp; launchers</h2><p>Make the original game run well on Windows 10/11.</p></header>
     <div class="grid">
+      <article class="tile" id="requiem-hd-patch">
+        <div class="shot"><img src="img/requiem-hd.jpg" alt="The Requiem HD launcher, graphics settings page" decoding="async" loading="lazy"></div>
+        <div class="tile-body">
+          <p class="kind">HD patch &amp; launcher</p>
+          <h3>Requiem: Avenging Angel</h3>
+          <p class="teaser">An unofficial HD patch with its own launcher for the GOG release of the 1999 shooter. Brings back the videos and the CD music, renders through dgVoodoo2 at the monitor’s resolution with steady 60 fps, restores EAX sound, fixes mouse look for modern mice and shows subtitles for all speech. The German patch v1.1 by ganimed is included. Uninstalling restores the game folder byte for byte.</p>
+          <div class="actions"><a class="btn" href="https://github.com/BockwurstWilly/Requiem-HD-Patch/releases/latest">Download</a><button class="more" type="button" aria-expanded="false" aria-controls="requiem-hd-patch-detail">Details</button></div>
+        </div>
+      </article>
       <article class="tile" id="martiangothic-hd-patch">
         <div class="shot"><img src="img/martian-gothic-hd.jpg?v=3" alt="The Martian Gothic HD launcher, graphics settings page" decoding="async" loading="lazy"></div>
         <div class="tile-body">
@@ -109,6 +118,15 @@
           <div class="actions"><a class="btn" href="https://github.com/BockwurstWilly/BigRace-USA-LAN/releases/latest">Download</a><a class="more" href="https://bockwurstwilly.github.io/bigrace-usa-lan/">Project page</a></div>
         </div>
       </article>
+      <div class="detail" id="requiem-hd-patch-detail" hidden="">
+        <div class="detail-text">
+          <h4>Requiem: Avenging Angel</h4>
+          <p class="text">An unofficial HD patch with its own launcher for the GOG release of the 1999 shooter. Brings back the videos and the CD music, renders through dgVoodoo2 at the monitor’s resolution with steady 60 fps, restores EAX sound, fixes mouse look for modern mice and shows subtitles for all speech. The German patch v1.1 by ganimed is included. Uninstalling restores the game folder byte for byte.</p>
+          <div class="actions"><a class="link" href="https://github.com/BockwurstWilly/Requiem-HD-Patch">View on GitHub</a></div>
+          <p class="note">The launcher speaks German and English.</p>
+        </div>
+        <dl class="facts"><dt>Game</dt><dd>Requiem: Avenging Angel (GOG), English or with the included German patch</dd><dt>System</dt><dd>Windows 10/11</dd><dt>Latest</dt><dd data-latest="">See releases</dd></dl>
+      </div>
       <div class="detail" id="martiangothic-hd-patch-detail" hidden="">
         <div class="detail-text">
           <h4>Martian Gothic: Unification</h4>
@@ -269,7 +287,7 @@
   </div>
 </div></footer>
 
-<script src="projects.js?v=22"></script>
+<script src="projects.js?v=23"></script>
 <script src="main.js?v=5"></script>
 </body>
 </html>
