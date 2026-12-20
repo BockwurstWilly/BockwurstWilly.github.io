@@ -80,7 +80,8 @@ function buildTile(p, grid) {
       h("p", { class: "kind" }, p.kind),
       h("h3", {}, p.title),
       h("p", { class: "teaser" }, p.text),
-      h("div", { class: "actions" }, button, toggle)));
+      h("div", { class: "actions" }, button,
+        p.preview ? h("a", { class: "link", href: p.preview.url }, p.preview.label) : null, toggle)));
 
   const links = h("div", { class: "actions" },
     p.links.map(([label, url]) => h("a", { class: "link", href: url }, label)));

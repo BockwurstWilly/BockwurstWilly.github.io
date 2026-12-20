@@ -31,13 +31,14 @@ const PROJECTS = [
       ["Game",   "Requiem: Avenging Angel (GOG), English or with the included German patch"],
       ["System", "Windows 10/11"],
     ],
-    image: "img/requiem-hd.jpg",
-    imageAlt: "The Requiem HD launcher, graphics settings page",
-    asset: /\.zip$/i,
+    image: "img/requiem-r3.jpg",
+    imageAlt: "Requiem HD 2.4 Beta 1 R3 launcher showing graphics settings",
+    asset: /^RequiemHD_Patch_.*\.zip$/i,
+    preview: { label: "2.4 Beta 1 R3", url: "https://github.com/BockwurstWilly/Requiem-HD-Patch/releases/tag/v2.4.0-beta.1.3" },
     links: [
       ["View on GitHub", "https://github.com/BockwurstWilly/Requiem-HD-Patch"],
     ],
-    note: "The launcher speaks German and English.",
+    note: "The launcher supports English and German. The stable download is v2.3. Beta 1 R3 adds a redesigned launcher, improved Alt+Tab support in Glide and optional sharing of local startup reports.",
   },
   {
     category: "patches",

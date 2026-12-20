@@ -35,7 +35,7 @@ function tile(p) {
     <p class="kind">${esc(p.kind)}</p>
     <h3>${esc(p.title)}</h3>
     <p class="teaser">${esc(p.text)}</p>
-    <div class="actions">${button}${more}</div>
+    <div class="actions">${button}${p.preview ? `<a class="link" href="${esc(p.preview.url)}">${esc(p.preview.label)}</a>` : ""}${more}</div>
   </div>
 </article>`;
 }
