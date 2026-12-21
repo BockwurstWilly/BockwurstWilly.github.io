@@ -124,8 +124,8 @@ const PROJECTS = [
       ["Game",   "Call of Cthulhu: Dark Corners of the Earth (GOG)"],
       ["System", "Windows 10/11"],
     ],
-    image: "img/coc-dcote-hd.jpg?v=15",
-    imageAlt: "Call of Cthulhu HD 1.5 with quick settings and original hotel artwork",
+    image: "img/coc-dcote-hd.jpg?v=152",
+    imageAlt: "Call of Cthulhu HD 1.5.2 with Film grain and scratches highlighted",
     asset: /\.zip$/i,
     links: [
       ["Project page", "https://bockwurstwilly.github.io/coc-dcote-hd/"],
