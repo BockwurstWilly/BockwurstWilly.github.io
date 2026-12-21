@@ -11,7 +11,7 @@
 <meta property="og:title" content="Ballance HD Patch – the 2004 marble game in widescreen, with controller">
 <meta property="og:description" content="Borderless native resolution, Hor+ widescreen, even VSync frames, Xbox and PlayStation controllers and the official 2004 bonus level – for Ballance on GOG or Steam.">
 <meta property="og:url" content="https://bockwurstwilly.github.io/ballance-hd/">
-<meta property="og:image" content="https://bockwurstwilly.github.io/img/ballance-hd.jpg">
+<meta property="og:image" content="https://bockwurstwilly.github.io/img/ballance-hd.jpg?v=240">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="../img/favicon.png">
 <link rel="preload" href="../fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -24,7 +24,7 @@
   "description": "Unofficial HD patch and launcher for Ballance (2004, GOG or Steam) on Windows 10/11: borderless fullscreen at native resolution, Hor+ widescreen, VSync, 32-bit textures, up to 8x MSAA, Xbox and PlayStation controller support, official bonus level 13, byte-exact uninstall. Requires the original game.",
   "applicationCategory": "GameApplication",
   "operatingSystem": "Windows 10, Windows 11",
-  "softwareVersion": "2.3.0",
+  "softwareVersion": "2.4.0",
   "license": "https://polyformproject.org/licenses/noncommercial/1.0.0/",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
   "downloadUrl": "https://github.com/BockwurstWilly/Ballance-HD-Patch/releases/latest",
@@ -264,7 +264,7 @@ footer p { max-width: 60em; }
         <div class="feat stone"><span class="chip">Rolling &amp; camera</span><h3>Stepless rolling, free camera</h3><p>The left stick rolls the ball in any direction, scaled by the tilt. The right stick turns and tilts the camera freely around the ball; four camera distances, and the classic 90° turns stay.</p></div>
         <div class="feat paper"><span class="chip">Bonus level</span><h3>Level 13 “SuDu”</h3><p>The official add-on level from 2004, offered in the setup. It shows up on the level selection screen – and unlike the original add-on, no game files are replaced.</p></div>
         <div class="feat"><span class="chip">Prompts</span><h3>Button prompts in the game</h3><p>Xbox or PlayStation glyphs in menus and the pause menu, plus a controls legend at level start. Both fade out after 10 seconds and can be turned off.</p></div>
-        <div class="feat stone"><span class="chip">Launcher</span><h3>One launcher, couch-ready</h3><p>Pages that slide in like blades, in the colours of the game’s dusk, with the picture from your own game on Start. Graphics, controller, button layout, game language (DE, EN, ES, IT, FR). Made for a controller, looks for updates at start, English or German.</p></div>
+        <div class="feat stone"><span class="chip">Launcher</span><h3>Play from any tab</h3><p>Choose your graphics, controller layout and game language. Click the Ballance logo or press Home for quick settings. Extras lets you check for updates. The launcher supports English and German.</p></div>
         <div class="feat paper"><span class="chip">Fixes</span><h3>Small annoyances gone</h3><p>No more “install DirectPlay?” prompt. The dgVoodoo 2.79 shipped with the store versions, which draws menus and sky black with the new player, is switched off and backed up.</p></div>
       </div>
     </div>
@@ -290,8 +290,8 @@ footer p { max-width: 60em; }
         <figure><div class="frame"><img src="level-legend.jpg" width="1200" height="675" loading="lazy" alt="Level start with the controls legend in the upper left: roll, turn and tilt camera, 90° turns, raise camera, camera distance, pause, skip tutorial"></div><figcaption>Level start · the controls legend fades after 10 seconds</figcaption></figure>
       </div>
       <div class="shots">
-        <figure><div class="frame"><img src="launcher-start.jpg" width="1200" height="675" loading="lazy" alt="The HD launcher’s Start page: display mode, widescreen, controller and language switches, the PLAY button in front of a picture from the game, silver page tabs on the right"></div><figcaption>Launcher · Start, with the picture from your own game</figcaption></figure>
-        <figure><div class="frame"><img src="launcher-controller.jpg" width="1200" height="675" loading="lazy" alt="The HD launcher’s controller page in rose tones: controller support, stick dead zone, stepless rolling, free camera, invert tilt, camera speed, button prompts"></div><figcaption>Launcher · controller settings, LB / RB slide to the next page</figcaption></figure>
+        <figure><div class="frame"><img src="launcher-start.jpg?v=240" width="1060" height="660" loading="lazy" alt="Ballance HD 2.4.0 quick settings for display, controller, language and intro beside the Play button"></div><figcaption>Launcher · click the Ballance logo for quick settings</figcaption></figure>
+        <figure><div class="frame"><img src="launcher-controller.jpg?v=240" width="1060" height="660" loading="lazy" alt="Ballance HD 2.4.0 Controller tab with stick dead zone, rolling, camera and button prompt options"></div><figcaption>Launcher · use LB and RB to switch tabs</figcaption></figure>
       </div>
     </div>
   </div>
@@ -333,7 +333,7 @@ footer p { max-width: 60em; }
       <div class="steps">
         <div class="step"><h3>Download</h3><p>Get <code>BallanceHD_Patch_&lt;version&gt;.zip</code> and unzip it. Windows 10/11, Ballance from GOG or Steam.</p></div>
         <div class="step"><h3>Install</h3><p>Run <code>BallanceHD_Setup.exe</code>. It finds the game by itself, checks the game files and installs – no administrator rights, no extra runtimes.</p></div>
-        <div class="step"><h3>Play</h3><p>Start <strong>Ballance - HD Launcher</strong>, set graphics and language, and press <strong>Play</strong> – or <kbd>A</kbd> / Cross or Start on the controller.</p></div>
+        <div class="step"><h3>Play</h3><p>Start <strong>Ballance - HD Launcher</strong>, set graphics and language, and press <strong>Play</strong> – or <kbd>Start</kbd> on the controller.</p></div>
       </div>
     </div>
   </div>
@@ -350,7 +350,7 @@ footer p { max-width: 60em; }
       <details><summary>Borderless or exclusive fullscreen?</summary><p>Borderless at native resolution is the default and recommended: no tearing and a smooth Alt+Tab. In exclusive fullscreen VSync has no effect under Direct3D 8, so the plugin limits the frame rate there. <kbd>Alt</kbd>+<kbd>Enter</kbd> switches between fullscreen and window.</p></details>
       <details><summary>I have an older version of the patch.</summary><p>Just install the new one. An update from 1.x keeps your settings and button layout and removes the old mod loader.</p></details>
       <details><summary>What happens to my save games and high scores?</summary><p>Nothing. Save games and high scores (<code>Database.tdb</code>) are never touched – not by installing, updating or uninstalling.</p></details>
-      <details><summary>Can I go back to the original?</summary><p>Uninstall via Windows “Apps &amp; Features”, the start menu or the launcher’s About page. Every original file comes back, byte for byte.</p></details>
+      <details><summary>Can I go back to the original?</summary><p>Uninstall via Windows “Apps &amp; Features”, the start menu or the launcher’s Extras tab. Every original file comes back, byte for byte.</p></details>
       <details><summary>Was AI involved?</summary><p>Yes – the patch was made by BockwurstWilly using generative AI.</p></details>
       <details><summary>Can I use the code?</summary><p>The patch’s own code is under the PolyForm Noncommercial License 1.0.0: free for non-commercial use. BallancePlayer by doyaGu is MIT-licensed; the button glyphs are “UI Elements” by Mikkel Julian “Arks” Petersen, CC BY 4.0.</p></details>
     </div>

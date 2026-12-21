@@ -142,8 +142,8 @@ const PROJECTS = [
       ["Game",   "Ballance (GOG or Steam)"],
       ["System", "Windows 10/11"],
     ],
-    image: "img/ballance-hd.jpg?v=2",
-    imageAlt: "The Ballance HD launcher, graphics settings page",
+    image: "img/ballance-hd.jpg?v=240",
+    imageAlt: "Ballance HD 2.4.0 launcher with the Graphics tab open",
     asset: /\.zip$/i,
     links: [
       ["Project page", "https://bockwurstwilly.github.io/ballance-hd/"],
