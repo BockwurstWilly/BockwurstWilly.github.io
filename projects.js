@@ -82,13 +82,13 @@ const PROJECTS = [
     repo: "ParaWorld-HD-Patch",
     kind: "HD patch & launcher",
     title: "ParaWorld",
-    text: "An unofficial HD patch with its own launcher. One setup brings the DVD or the Gold Edition to the newest state – WinFix and community BoosterPack 3.0 fetched and checked for you, so every PC has the same game for LAN – and adds any resolution, borderless fullscreen, a UI scale for large screens, a frame rate limit beyond 25 fps and optional HD extras. Uninstalling restores the game folder byte for byte.",
+    text: "Play ParaWorld on Windows 10 and 11 with smooth scrolling, a wider camera view and a scalable interface. The new launcher puts six optional HD features on the Start tab. Setup checks and installs WinFix 2.3 and BoosterPack 3.0.1 for both German editions.",
     facts: [
       ["Game",   "ParaWorld, German edition (DVD 1.00 or Gold Edition 1.05)"],
       ["System", "Windows 10/11"],
     ],
-    image: "img/paraworld-hd.jpg",
-    imageAlt: "The ParaWorld HD launcher, graphics settings page",
+    image: "img/paraworld-hd.jpg?v=11",
+    imageAlt: "ParaWorld HD 1.1 launcher with the new Start tab and six optional HD extras",
     asset: /\.exe$/i,
     links: [
       ["Project page", "https://bockwurstwilly.github.io/paraworld-hd/"],
