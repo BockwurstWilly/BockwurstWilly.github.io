@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZanZarah HD-Patch: Das verborgene Portal auf Windows 10 und 11 in 4K und Breitbild | BockwurstWilly Labs</title>
+<meta name="description" content="Kostenloser Fan-Patch für ZanZarah: Das verborgene Portal (Steam). Volle Auflösung bis 4K, echtes Breitbild, flüssiges Bild, 3D-Ton, WASD und ein Launcher im Stil des Spiels. Made by BockwurstWilly using generative AI.">
+<link rel="canonical" href="https://bockwurstwilly.github.io/zanzarah-hd/">
+<link rel="alternate" hreflang="de" href="https://bockwurstwilly.github.io/zanzarah-hd/">
+<link rel="alternate" hreflang="en" href="https://bockwurstwilly.github.io/zanzarah-hd/en/">
+<link rel="alternate" hreflang="x-default" href="https://bockwurstwilly.github.io/zanzarah-hd/en/">
+<meta name="theme-color" content="#05070d">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="ZanZarah HD">
+<meta property="og:description" content="Volle Auflösung, echtes Breitbild, 3D-Ton und ein Launcher im Stil des Spiels. Ein Setup, ein Klick.">
+<meta property="og:url" content="https://bockwurstwilly.github.io/zanzarah-hd/">
+<meta property="og:image" content="https://bockwurstwilly.github.io/zanzarah-hd/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="stylesheet" href="style.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ZanZarah HD Patch", "description": "Kostenloser Fan-Patch für ZanZarah: Das verborgene Portal (Steam). Volle Auflösung bis 4K, echtes Breitbild, flüssiges Bild, 3D-Ton, WASD und ein Launcher im Stil des Spiels. Made by BockwurstWilly using generative AI.", "inLanguage": "de", "applicationCategory": "GameApplication", "operatingSystem": "Windows 10, Windows 11", "softwareVersion": "1.0.0", "license": "https://polyformproject.org/licenses/noncommercial/1.0.0/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "downloadUrl": "https://github.com/BockwurstWilly/ZanZarah-HD-Patch/releases/latest/download/ZanZarahHD_Setup.exe", "codeRepository": "https://github.com/BockwurstWilly/ZanZarah-HD-Patch", "screenshot": "https://bockwurstwilly.github.io/zanzarah-hd/img/launcher-start-de.jpg", "author": {"@type": "Person", "name": "BockwurstWilly", "url": "https://github.com/BockwurstWilly"}}</script>
+</head>
+<body>
+<canvas id="motes" aria-hidden="true"></canvas>
+<header class="bar"><div class="wrap">
+  <a class="home" href="../">BockwurstWilly Labs</a>
+  <nav class="lang" aria-label="Sprache"><a href="./" lang="de" hreflang="de" aria-current="page">Deutsch</a><a href="en/" lang="en" hreflang="en">English</a></nav>
+</div></header>
+<main>
+  <div class="hero">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="wrap"><div class="intro">
+      <h1>ZanZarah&nbsp;HD</h1>
+      <p class="open">Das verborgene Portal steht wieder offen.</p>
+      <p class="lead">Dieser Fan-Patch bringt das Feenabenteuer von 2002 auf Windows 10 und 11: in voller Auflösung, mit echtem Breitbild und Klang, der dich umgibt. Installieren, auf „Spielen“ klicken, losziehen.</p>
+      <div class="actions"><a class="play" href="https://github.com/BockwurstWilly/ZanZarah-HD-Patch/releases/latest/download/ZanZarahHD_Setup.exe">Herunterladen</a><a href="#launcher">Den Launcher ansehen</a></div>
+      <p class="small">Version <span data-version>1.0.0</span>, <span data-size>1,8 MB</span>, kostenlos. Du brauchst <a href="https://store.steampowered.com/app/384570/">ZanZarah auf Steam</a>.</p>
+    </div></div>
+    <button class="calm" type="button" data-pause="Animation anhalten" data-play="Animation starten" hidden></button>
+  </div>
+  <section id="launcher"><div class="wrap">
+    <h2>Ein Launcher, als wäre er schon immer dabei gewesen</h2>
+    <p class="say">Seine Bilder holt er sich aus deinem installierten Spiel. Auflösung, Sichtfeld und Bildrate erkennt er selbst, und wer schon früher gespielt hat, findet seine alten Einstellungen darin wieder.</p>
+    <div class="window">
+      <div class="stage">
+        <img class="on" src="img/launcher-start-de.jpg" width="1400" height="915" alt="Startseite des Launchers: zwei Feen im Duell, darunter Grafikdetails, Tonausgabe und Größe der Menüs" loading="lazy">
+        <img aria-hidden="true" src="img/launcher-graphics-de.jpg" width="1400" height="915" alt="Grafikseite mit Auflösung, Sichtfeld, Bildrate und allen Detailstufen auf Maximum" loading="lazy">
+        <img aria-hidden="true" src="img/launcher-sound-de.jpg" width="1400" height="915" alt="Ton und Steuerung: Kopfhörer, Lautsprecher oder Originalton, WASD oder Pfeiltasten" loading="lazy">
+        <img aria-hidden="true" src="img/launcher-info-de.jpg" width="1400" height="915" alt="Infoseite mit Sprache, Updates, Spielordner und Entfernen" loading="lazy">
+      </div>
+      <div class="tabs">
+        <button type="button" aria-pressed="true">Start</button>
+        <button type="button" aria-pressed="false">Grafik</button>
+        <button type="button" aria-pressed="false">Ton und Steuerung</button>
+        <button type="button" aria-pressed="false">Info</button>
+      </div>
+    </div>
+  </div></section>
+  <section><div class="wrap">
+    <h2>Was der Patch verändert</h2>
+    <p class="say">Alles ist nach dem Installieren schon passend eingestellt. Du musst nichts davon selbst einrichten.</p>
+    <dl class="options">
+      <div><dt>Auflösung</dt><dd>Dein ganzer Bildschirm, bis 4K und Ultrabreit. Das Original hört bei 1024 × 768 auf.</dd></div>
+      <div><dt>Breitbild</dt><dd>Du siehst mehr von Zanzarah, statt in die Breite gezogene Figuren.</dd></div>
+      <div><dt>Menüs</dt><dd>Scharf, in passender Größe und ohne das alte Stocken.</dd></div>
+      <div><dt>Bildrate</dt><dd>Im Takt deines Monitors. Maus und Sprungkraft bleiben dabei immer gleich.</dd></div>
+      <div><dt>Details</dt><dd>Für neue Spieler sofort auf höchster Stufe, für alle anderen mit einem Klick.</dd></div>
+      <div><dt>Ton</dt><dd>Raumklang für Kopfhörer, oder Lautsprecher von Stereo bis Surround.</dd></div>
+      <div><dt>Steuerung</dt><dd>WASD und eine Maus, die nicht verkehrt herum läuft. Eigene Tasten bleiben, wie sie sind.</dd></div>
+      <div><dt>Start</dt><dd>Kein Absturz beim Intro, kein alter Startdialog, und Alt+Tab funktioniert.</dd></div>
+      <div><dt>F9 im Spiel</dt><dd>Sichtfeld und Menügröße verstellen und das Ergebnis sofort sehen.</dd></div>
+    </dl>
+  </div></section>
+  <section><div class="wrap">
+    <h2>Unterwegs in Zanzarah</h2>
+    <p class="say">Bilder aus dem Spiel mit dem HD-Patch. Ein Klick öffnet sie groß.</p>
+    <div class="arches">
+      <a href="img/islands.jpg"><div class="arch"><img src="img/islands.jpg" width="960" height="540" alt="Amy vor schwebenden Inseln mit einem Wasserfall" loading="lazy"></div><span>Schwebende Inseln</span></a>
+      <a href="img/portal.jpg"><div class="arch"><img src="img/portal.jpg" width="960" height="540" alt="Ein dunkles Portal zwischen bewachsenen Felsen" loading="lazy"></div><span>Portal im Fels</span></a>
+      <a href="img/swamp.jpg"><div class="arch"><img src="img/swamp.jpg" width="960" height="540" alt="Amy im nebligen Sumpf unter hängenden Zweigen" loading="lazy"></div><span>Im Sumpf</span></a>
+      <a href="img/tavern.jpg"><div class="arch"><img src="img/tavern.jpg" width="960" height="540" alt="Ein Wirtshaus mit kleinen Gästen in grünen Mänteln" loading="lazy"></div><span>Im Wirtshaus</span></a>
+      <a href="img/duel.jpg"><div class="arch"><img src="img/duel.jpg" width="960" height="540" alt="Duell der Feen in einer blau leuchtenden Arena" loading="lazy"></div><span>Feenduell</span></a>
+      <a href="img/fountain.jpg"><div class="arch"><img src="img/fountain.jpg" width="960" height="540" alt="Amy unter einem alten Baum an einem Brunnen" loading="lazy"></div><span>Am Brunnen</span></a>
+    </div>
+  </div></section>
+  <section><div class="wrap">
+    <h2>Der Weg hinein</h2>
+    <ol class="steps">
+      <li><h3>Setup starten</h3><p><code>ZanZarahHD_Setup.exe</code> findet das Spiel über Steam. Klicke auf „Installieren“.</p></li>
+      <li><h3>Launcher öffnen</h3><p>Doppelklick auf „ZanZarah HD“ auf dem Desktop. Mit Lautsprechern stellst du dort die Tonausgabe um.</p></li>
+      <li><h3>Spielen</h3><p>Steam startet das Spiel, und das Abenteuer beginnt.</p></li>
+    </ol>
+    <p class="center"><a class="play" href="https://github.com/BockwurstWilly/ZanZarah-HD-Patch/releases/latest/download/ZanZarahHD_Setup.exe">Herunterladen</a></p>
+  </div></section>
+  <section><div class="wrap faq">
+    <h2>Fragen</h2>
+    <div>
+        <details><summary>Welche Fassung des Spiels brauche ich?</summary><p>Die Steam-Fassung 1.010. Das Setup prüft sie und lehnt andere Fassungen ab, ohne etwas zu verändern.</p></details>
+        <details><summary>Bleiben meine Spielstände?</summary><p>Ja. Weder das Installieren noch das Entfernen rührt sie an.</p></details>
+        <details><summary>Wie werde ich den Patch wieder los?</summary><p>Im Launcher unter „Info“ oder in den Windows-Einstellungen unter „Apps“. Danach ist der Spielordner wieder wie vor der Installation, auch Tasten und Optionen.</p></details>
+        <details><summary>Windows warnt vor dem Setup. Ist das normal?</summary><p>Ja, denn es ist nicht digital signiert. Wähle „Weitere Informationen“ und dann „Trotzdem ausführen“. Spricht Windows 11 von einer Richtlinie der Anwendungssteuerung, blockiert Smart App Control das Setup. Abschalten kannst du es in der Windows-Sicherheit unter „App- und Browsersteuerung“. Die Prüfsumme steht bei jeder <a href="https://github.com/BockwurstWilly/ZanZarah-HD-Patch/releases/latest">Veröffentlichung</a>.</p></details>
+        <details><summary>Kann ich mit einem Controller spielen?</summary><p>Nein. Das Original kennt keine Controller, und der Patch ergänzt das nicht.</p></details>
+        <details><summary>Wie bekomme ich neue Versionen?</summary><p>Der Launcher schaut beim Start nach und fragt dich, bevor er etwas installiert. Deine Einstellungen bleiben.</p></details>
+    </div>
+  </div></section>
+</main>
+<footer><canvas id="woods" aria-hidden="true"></canvas><div class="wrap">
+  <p>Inoffizielles Fanprojekt ohne Verbindung zu den Rechteinhabern. ZanZarah: Das verborgene Portal © 2002 Funatics Development GmbH. Spieldateien sind nicht enthalten. Für den Ton sorgen DSOAL und OpenAL Soft.</p>
+  <p>Made by BockwurstWilly using generative AI. <a href="../">Weitere Projekte</a>, <a href="https://github.com/BockwurstWilly/ZanZarah-HD-Patch">Quellcode auf GitHub</a>, <a href="https://github.com/BockwurstWilly/ZanZarah-HD-Patch/releases/latest">Neuerungen</a></p>
+</div></footer>
+<dialog><img alt=""><button type="button" aria-label="Schließen">×</button></dialog>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="portalarch" clipPathUnits="objectBoundingBox"><path d="M0 1V.36C0 .2 .2 .1 .5 0C.8 .1 1 .2 1 .36V1Z"/></clipPath></svg>
+<script src="scene.js?v=1"></script>
+</body>
+</html>

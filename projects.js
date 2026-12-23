@@ -23,6 +23,25 @@ const CATEGORIES = [
 const PROJECTS = [
   {
     category: "patches",
+    repo: "ZanZarah-HD-Patch",
+    kind: "HD patch & launcher",
+    title: "ZanZarah: The Hidden Portal",
+    text: "An unofficial HD patch for the fairy adventure of 2002, with a launcher in the look of the game. Full resolution up to 4K, true widescreen, sharp menus, a smooth picture at the monitor’s refresh rate, 3D sound for headphones and WASD. No more crash at the intro, no old startup dialog. Uninstalling restores the game folder byte for byte.",
+    facts: [
+      ["Game",   "ZanZarah: The Hidden Portal (Steam, version 1.010)"],
+      ["System", "Windows 10/11"],
+    ],
+    image: "img/zanzarah-hd.jpg",
+    imageAlt: "The ZanZarah HD launcher: two fairies in a duel, below them graphics details, sound output and menu size",
+    asset: /\.exe$/i,
+    links: [
+      ["Project page", "https://bockwurstwilly.github.io/zanzarah-hd/"],
+      ["View on GitHub", "https://github.com/BockwurstWilly/ZanZarah-HD-Patch"],
+    ],
+    note: "The launcher speaks German and English, the project page too.",
+  },
+  {
+    category: "patches",
     repo: "Requiem-HD-Patch",
     kind: "HD patch & launcher",
     title: "Requiem: Avenging Angel",
