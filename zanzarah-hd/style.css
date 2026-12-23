@@ -76,7 +76,6 @@ main section { padding: clamp(64px, 9vw, 120px) 0 0; }
 /* pictures in portal arches */
 .arches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 36px; }
 .arches a { display: block; text-decoration: none; color: var(--gold); text-align: center; font-size: 17px; line-height: 1.35; }
-.arches span { display: block; margin-top: 14px; }
 .arches .arch { filter: drop-shadow(0 0 1px #cbb98a) drop-shadow(0 0 1px #cbb98a) drop-shadow(0 0 12px #3fd0ba00); transition: filter .6s; }
 .arches img { width: 100%; height: clamp(230px, 27vw, 330px); object-fit: cover; clip-path: url(#portalarch); transition: scale 1.2s; }
 .arches img[src*=portal] { object-position: 24% 50%; }
@@ -84,7 +83,6 @@ main section { padding: clamp(64px, 9vw, 120px) 0 0; }
 .arches img[src*=swamp] { object-position: 60% 50%; }
 .arches img[src*=tavern] { object-position: 82% 50%; }
 .arches a:hover .arch { filter: drop-shadow(0 0 1px #3fd0ba) drop-shadow(0 0 1px #3fd0ba) drop-shadow(0 0 16px #3fd0bacc); }
-.arches a:hover { color: #fff; }
 dialog { padding: 0; border: 1px solid var(--bronze); background: #000; width: min(94vw, 960px, 160vh); overflow: visible; box-shadow: 0 0 90px #3fd0ba44; }
 dialog::backdrop { background: #05070de8; }
 dialog img { width: 100%; }

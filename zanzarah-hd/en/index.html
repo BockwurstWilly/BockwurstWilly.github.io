@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZanZarah HD Patch: The Hidden Portal on Windows 10 and 11 in 4K and widescreen | BockwurstWilly Labs</title>
-<meta name="description" content="Free fan patch for ZanZarah: The Hidden Portal (Steam). Full resolution up to 4K, true widescreen, a smooth picture, 3D sound, WASD and a launcher in the look of the game. Made by BockwurstWilly using generative AI.">
+<meta name="description" content="Free fan patch for ZanZarah: The Hidden Portal (Steam): resolutions up to 4K, widescreen, frame rate matched to the monitor, 3D sound, WASD and a launcher. For Windows 10 and 11. Made by BockwurstWilly using generative AI.">
 <link rel="canonical" href="https://bockwurstwilly.github.io/zanzarah-hd/en/">
 <link rel="alternate" hreflang="de" href="https://bockwurstwilly.github.io/zanzarah-hd/">
 <link rel="alternate" hreflang="en" href="https://bockwurstwilly.github.io/zanzarah-hd/en/">
@@ -13,13 +13,13 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="ZanZarah HD">
-<meta property="og:description" content="Full resolution, true widescreen, 3D sound and a launcher in the look of the game. One setup, one click.">
+<meta property="og:description" content="HD patch and launcher for Windows 10 and 11: up to 4K, widescreen, 3D sound, WASD.">
 <meta property="og:url" content="https://bockwurstwilly.github.io/zanzarah-hd/en/">
 <meta property="og:image" content="https://bockwurstwilly.github.io/zanzarah-hd/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="../img/icon.png">
-<link rel="stylesheet" href="../style.css?v=1">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ZanZarah HD Patch", "description": "Free fan patch for ZanZarah: The Hidden Portal (Steam). Full resolution up to 4K, true widescreen, a smooth picture, 3D sound, WASD and a launcher in the look of the game. Made by BockwurstWilly using generative AI.", "inLanguage": "en", "applicationCategory": "GameApplication", "operatingSystem": "Windows 10, Windows 11", "softwareVersion": "1.0.0", "license": "https://polyformproject.org/licenses/noncommercial/1.0.0/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "downloadUrl": "https://github.com/BockwurstWilly/ZanZarah-HD-Patch/releases/latest/download/ZanZarahHD_Setup.exe", "codeRepository": "https://github.com/BockwurstWilly/ZanZarah-HD-Patch", "screenshot": "https://bockwurstwilly.github.io/zanzarah-hd/img/launcher-start-en.jpg", "author": {"@type": "Person", "name": "BockwurstWilly", "url": "https://github.com/BockwurstWilly"}}</script>
+<link rel="stylesheet" href="../style.css?v=2">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ZanZarah HD Patch", "description": "Free fan patch for ZanZarah: The Hidden Portal (Steam): resolutions up to 4K, widescreen, frame rate matched to the monitor, 3D sound, WASD and a launcher. For Windows 10 and 11. Made by BockwurstWilly using generative AI.", "inLanguage": "en", "applicationCategory": "GameApplication", "operatingSystem": "Windows 10, Windows 11", "softwareVersion": "1.0.0", "license": "https://polyformproject.org/licenses/noncommercial/1.0.0/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "downloadUrl": "https://github.com/BockwurstWilly/ZanZarah-HD-Patch/releases/latest/download/ZanZarahHD_Setup.exe", "codeRepository": "https://github.com/BockwurstWilly/ZanZarah-HD-Patch", "screenshot": "https://bockwurstwilly.github.io/zanzarah-hd/img/launcher-start-en.jpg", "author": {"@type": "Person", "name": "BockwurstWilly", "url": "https://github.com/BockwurstWilly"}}</script>
 </head>
 <body>
 <canvas id="motes" aria-hidden="true"></canvas>
@@ -32,16 +32,16 @@
     <canvas id="scene" aria-hidden="true"></canvas>
     <div class="wrap"><div class="intro">
       <h1>ZanZarah&nbsp;HD</h1>
-      <p class="open">The hidden portal is open again.</p>
-      <p class="lead">This fan patch brings the fairy adventure of 2002 to Windows 10 and 11: in full resolution, with true widescreen and sound all around you. Install it, click “Play” and set off.</p>
+      <p class="open">HD patch and launcher for “ZanZarah: The Hidden Portal”</p>
+      <p class="lead">It runs the 2002 game on Windows 10 and 11 in full resolution and widescreen. The intro no longer crashes and the menus no longer stutter.</p>
       <div class="actions"><a class="play" href="https://github.com/BockwurstWilly/ZanZarah-HD-Patch/releases/latest/download/ZanZarahHD_Setup.exe">Download</a><a href="#launcher">See the launcher</a></div>
       <p class="small">Version <span data-version>1.0.0</span>, <span data-size>1.7 MB</span>, free. You need <a href="https://store.steampowered.com/app/384570/">ZanZarah on Steam</a>.</p>
     </div></div>
     <button class="calm" type="button" data-pause="Pause animation" data-play="Play animation" hidden></button>
   </div>
   <section id="launcher"><div class="wrap">
-    <h2>A launcher that feels like it was always there</h2>
-    <p class="say">It takes its pictures from your installed game. It works out resolution, field of view and frame rate by itself, and if you have played before, you will find your old settings in it.</p>
+    <h2>The launcher</h2>
+    <p class="say">It sets resolution, field of view and frame rate to match your monitor. Settings you made in the game before are kept.</p>
     <div class="window">
       <div class="stage">
         <img class="on" src="../img/launcher-start-en.jpg" width="1400" height="915" alt="Start page of the launcher: two fairies in a duel, below them graphics details, sound output and menu size" loading="lazy">
@@ -59,37 +59,35 @@
   </div></section>
   <section><div class="wrap">
     <h2>What the patch changes</h2>
-    <p class="say">Everything is set up for you when the installation is done. There is nothing you have to configure.</p>
     <dl class="options">
-      <div><dt>Resolution</dt><dd>Your whole screen, up to 4K and ultrawide. The original stops at 1024 × 768.</dd></div>
-      <div><dt>Widescreen</dt><dd>You see more of Zanzarah instead of stretched characters.</dd></div>
-      <div><dt>Menus</dt><dd>Sharp, in a fitting size and without the old stutter.</dd></div>
-      <div><dt>Frame rate</dt><dd>In step with your monitor. Mouse and jump strength always stay the same.</dd></div>
-      <div><dt>Details</dt><dd>Highest level right away for new players, one click for everyone else.</dd></div>
-      <div><dt>Sound</dt><dd>Surround for headphones, or speakers from stereo to surround.</dd></div>
-      <div><dt>Controls</dt><dd>WASD and a mouse that is not upside down. Your own keys stay as they are.</dd></div>
-      <div><dt>Start</dt><dd>No crash at the intro, no old startup dialog, and Alt+Tab works.</dd></div>
-      <div><dt>F9 in the game</dt><dd>Change field of view and menu size and see the result at once.</dd></div>
+      <div><dt>Resolution</dt><dd>Up to 4K and ultrawide. The original stops at 1024 × 768.</dd></div>
+      <div><dt>Widescreen</dt><dd>A wider field of view, nothing is stretched.</dd></div>
+      <div><dt>Menus</dt><dd>Scale with the resolution and no longer stutter.</dd></div>
+      <div><dt>Frame rate</dt><dd>Follows the monitor. Mouse and jump strength no longer depend on the fps.</dd></div>
+      <div><dt>Details</dt><dd>New players start at maximum. Otherwise change it in the launcher.</dd></div>
+      <div><dt>Sound</dt><dd>3D sound (HRTF) for headphones, stereo to surround for speakers. The original sound still works too.</dd></div>
+      <div><dt>Controls</dt><dd>WASD, and the mouse is no longer inverted. Your own keys stay.</dd></div>
+      <div><dt>Start</dt><dd>The old startup dialog is gone, and Alt+Tab works.</dd></div>
+      <div><dt>F9 in the game</dt><dd>Change field of view and menu size while playing.</dd></div>
     </dl>
   </div></section>
   <section><div class="wrap">
-    <h2>Travelling through Zanzarah</h2>
-    <p class="say">Pictures from the game with the HD patch. Click one to enlarge it.</p>
+    <h2>Screenshots</h2>
     <div class="arches">
-      <a href="../img/islands.jpg"><div class="arch"><img src="../img/islands.jpg" width="960" height="540" alt="Amy in front of floating islands with a waterfall" loading="lazy"></div><span>Floating islands</span></a>
-      <a href="../img/portal.jpg"><div class="arch"><img src="../img/portal.jpg" width="960" height="540" alt="A dark portal between overgrown rocks" loading="lazy"></div><span>Portal in the rock</span></a>
-      <a href="../img/swamp.jpg"><div class="arch"><img src="../img/swamp.jpg" width="960" height="540" alt="Amy in the misty swamp under hanging branches" loading="lazy"></div><span>In the swamp</span></a>
-      <a href="../img/tavern.jpg"><div class="arch"><img src="../img/tavern.jpg" width="960" height="540" alt="An inn with small guests in green coats" loading="lazy"></div><span>At the inn</span></a>
-      <a href="../img/duel.jpg"><div class="arch"><img src="../img/duel.jpg" width="960" height="540" alt="A duel of fairies in an arena glowing blue" loading="lazy"></div><span>Fairy duel</span></a>
-      <a href="../img/fountain.jpg"><div class="arch"><img src="../img/fountain.jpg" width="960" height="540" alt="Amy under an old tree by a fountain" loading="lazy"></div><span>By the fountain</span></a>
+      <a href="../img/islands.jpg"><div class="arch"><img src="../img/islands.jpg" width="960" height="540" alt="Amy in front of floating islands with a waterfall" loading="lazy"></div></a>
+      <a href="../img/portal.jpg"><div class="arch"><img src="../img/portal.jpg" width="960" height="540" alt="A dark portal between overgrown rocks" loading="lazy"></div></a>
+      <a href="../img/swamp.jpg"><div class="arch"><img src="../img/swamp.jpg" width="960" height="540" alt="Amy in the misty swamp under hanging branches" loading="lazy"></div></a>
+      <a href="../img/tavern.jpg"><div class="arch"><img src="../img/tavern.jpg" width="960" height="540" alt="An inn with small guests in green coats" loading="lazy"></div></a>
+      <a href="../img/duel.jpg"><div class="arch"><img src="../img/duel.jpg" width="960" height="540" alt="A duel of fairies in an arena glowing blue" loading="lazy"></div></a>
+      <a href="../img/fountain.jpg"><div class="arch"><img src="../img/fountain.jpg" width="960" height="540" alt="Amy under an old tree by a fountain" loading="lazy"></div></a>
     </div>
   </div></section>
   <section><div class="wrap">
-    <h2>The way in</h2>
+    <h2>Installation</h2>
     <ol class="steps">
       <li><h3>Run the setup</h3><p><code>ZanZarahHD_Setup.exe</code> finds the game through Steam. Click “Install”.</p></li>
-      <li><h3>Open the launcher</h3><p>Double-click “ZanZarah HD” on the desktop. With speakers, change the sound output there.</p></li>
-      <li><h3>Play</h3><p>Steam starts the game, and the adventure begins.</p></li>
+      <li><h3>Open the launcher</h3><p>“ZanZarah HD” is on your desktop. If you play on speakers, change the sound output there.</p></li>
+      <li><h3>Play</h3><p>Click “Play”. The game starts through Steam.</p></li>
     </ol>
     <p class="center"><a class="play" href="https://github.com/BockwurstWilly/ZanZarah-HD-Patch/releases/latest/download/ZanZarahHD_Setup.exe">Download</a></p>
   </div></section>
@@ -111,6 +109,6 @@
 </div></footer>
 <dialog><img alt=""><button type="button" aria-label="Close">×</button></dialog>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="portalarch" clipPathUnits="objectBoundingBox"><path d="M0 1V.36C0 .2 .2 .1 .5 0C.8 .1 1 .2 1 .36V1Z"/></clipPath></svg>
-<script src="../scene.js?v=1"></script>
+<script src="../scene.js?v=2"></script>
 </body>
 </html>
