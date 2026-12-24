@@ -167,6 +167,14 @@
 (() => {
   const tabs = document.querySelectorAll(".tabs button"), pics = document.querySelectorAll(".stage img");
   tabs.forEach((b, i) => b.onclick = () => { tabs.forEach((o, k) => o.setAttribute("aria-pressed", k === i)); pics.forEach((p, k) => { p.classList.toggle("on", k === i); p.setAttribute("aria-hidden", k !== i); }); });
+  const pair = document.querySelector(".pair"), [was, now] = pair.querySelectorAll("img"), bar = pair.querySelector("input"), places = document.querySelectorAll(".places button");
+  const slide = () => pair.style.setProperty("--at", bar.value + "%"); bar.oninput = slide; slide();
+  places.forEach(b => b.onclick = async () => {
+    places.forEach(o => o.setAttribute("aria-pressed", o === b)); const url = [0, 1].map(k => `${b.dataset.pic}-${k}.jpg`);
+    await Promise.all(url.map(u => { const i = new Image(); i.src = u; return i.decode().catch(() => { }); }));      // both sides change together
+    if (b.getAttribute("aria-pressed") !== "true") return;
+    was.src = url[0]; now.src = url[1]; was.alt = "Original, " + b.ariaLabel; now.alt = "HD Patch, " + b.ariaLabel;
+  });
   const box = document.querySelector("dialog"), big = box.querySelector("img");
   document.querySelectorAll(".arches a").forEach(a => a.onclick = e => { if (!box.showModal) return; e.preventDefault(); big.src = a.href; big.alt = a.querySelector("img").alt; box.showModal(); });
   box.onclick = () => box.close();
