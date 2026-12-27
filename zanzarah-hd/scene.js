@@ -178,6 +178,7 @@
   const box = document.querySelector("dialog"), big = box.querySelector("img");
   document.querySelectorAll(".arches a").forEach(a => a.onclick = e => { if (!box.showModal) return; e.preventDefault(); big.src = a.href; big.alt = a.querySelector("img").alt; box.showModal(); });
   box.onclick = () => box.close();
+  const guide = document.getElementById("linux"); document.querySelectorAll('a[href="#linux"]').forEach(a => a.addEventListener("click", () => { guide.open = true; })); if (location.hash === "#linux") guide.open = true;
   fetch("https://api.github.com/repos/BockwurstWilly/ZanZarah-HD-Patch/releases/latest").then(r => r.ok ? r.json() : Promise.reject()).then(j => {
     const a = (j.assets || []).find(a => /^ZanZarahHD_Setup\.exe$/i.test(a.name)); if (!a) return;
     document.querySelectorAll("[data-version]").forEach(e => e.textContent = j.tag_name.replace(/^v/, ""));
