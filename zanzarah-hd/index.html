@@ -18,8 +18,8 @@
 <meta property="og:image" content="https://bockwurstwilly.github.io/zanzarah-hd/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/icon.png">
-<link rel="stylesheet" href="style.css?v=3">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ZanZarah HD Patch", "description": "Kostenloser Fan-Patch für ZanZarah: Das verborgene Portal (Steam): Auflösung bis 4K, Breitbild, Bildrate nach Monitor, 3D-Ton, WASD und ein Launcher. Für Windows 10 und 11. Made by BockwurstWilly using generative AI.", "inLanguage": "de", "applicationCategory": "GameApplication", "operatingSystem": "Windows 10, Windows 11", "softwareVersion": "1.0.0", "license": "https://polyformproject.org/licenses/noncommercial/1.0.0/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "downloadUrl": "https://github.com/BockwurstWilly/ZanZarah-HD-Patch/releases/latest/download/ZanZarahHD_Setup.exe", "codeRepository": "https://github.com/BockwurstWilly/ZanZarah-HD-Patch", "screenshot": "https://bockwurstwilly.github.io/zanzarah-hd/img/launcher-start-de.jpg", "author": {"@type": "Person", "name": "BockwurstWilly", "url": "https://github.com/BockwurstWilly"}}</script>
+<link rel="stylesheet" href="style.css?v=4">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ZanZarah HD Patch", "description": "Kostenloser Fan-Patch für ZanZarah: Das verborgene Portal (Steam): Auflösung bis 4K, Breitbild, Bildrate nach Monitor, 3D-Ton, WASD und ein Launcher. Für Windows 10 und 11. Made by BockwurstWilly using generative AI.", "inLanguage": "de", "applicationCategory": "GameApplication", "operatingSystem": "Windows 10, Windows 11", "softwareVersion": "1.0.2", "license": "https://polyformproject.org/licenses/noncommercial/1.0.0/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "downloadUrl": "https://github.com/BockwurstWilly/ZanZarah-HD-Patch/releases/latest/download/ZanZarahHD_Setup.exe", "codeRepository": "https://github.com/BockwurstWilly/ZanZarah-HD-Patch", "screenshot": "https://bockwurstwilly.github.io/zanzarah-hd/img/launcher-start-de.jpg", "author": {"@type": "Person", "name": "BockwurstWilly", "url": "https://github.com/BockwurstWilly"}}</script>
 </head>
 <body>
 <canvas id="motes" aria-hidden="true"></canvas>
@@ -35,7 +35,7 @@
       <p class="open">HD-Patch und Launcher für „ZanZarah: Das verborgene Portal“</p>
       <p class="lead">Damit läuft das Spiel von 2002 unter Windows 10 und 11 in voller Auflösung und im Breitbild. Das Intro stürzt nicht mehr ab, und die Menüs ruckeln nicht mehr.</p>
       <div class="actions"><a class="play" href="https://github.com/BockwurstWilly/ZanZarah-HD-Patch/releases/latest/download/ZanZarahHD_Setup.exe">Herunterladen</a><a href="#launcher">Launcher ansehen</a></div>
-      <p class="small">Version <span data-version>1.0.0</span>, <span data-size>1,7 MB</span>, kostenlos. Du brauchst <a href="https://store.steampowered.com/app/384570/">ZanZarah auf Steam</a>.</p>
+      <p class="small">Version <span data-version>1.0.2</span>, <span data-size>1,7 MB</span>, kostenlos. Du brauchst <a href="https://store.steampowered.com/app/384570/">ZanZarah auf Steam</a>.</p>
     </div></div>
     <button class="calm" type="button" data-pause="Animation anhalten" data-play="Animation starten" hidden></button>
   </div>
@@ -107,11 +107,13 @@
       <li><h3>Spielen</h3><p>Auf „Spielen“ klicken. Das Spiel startet über Steam.</p></li>
     </ol>
     <p class="center"><a class="play" href="https://github.com/BockwurstWilly/ZanZarah-HD-Patch/releases/latest/download/ZanZarahHD_Setup.exe">Herunterladen</a></p>
+    <p class="small">Für Linux (Proton): <a href="https://github.com/BockwurstWilly/ZanZarah-HD-Patch/releases/latest/download/ZanZarahHD_Linux.zip">ZIP zum Entpacken</a>, dort noch nicht getestet.</p>
   </div></section>
   <section><div class="wrap faq">
     <h2>Fragen</h2>
     <div>
         <details><summary>Welche Fassung des Spiels brauche ich?</summary><p>Die Steam-Fassung 1.010. Das Setup prüft sie und lehnt andere Fassungen ab, ohne etwas zu verändern.</p></details>
+        <details><summary>Läuft der Patch unter Linux?</summary><p>Für Proton gibt es eine <a href="https://github.com/BockwurstWilly/ZanZarah-HD-Patch/releases/latest/download/ZanZarahHD_Linux.zip">ZIP zum Entpacken</a>, ohne Setup und Launcher. Entpacke sie in den Spielordner und trage in Steam diese Startoption ein: <code>WINEDLLOVERRIDES=&quot;version,dsound=n,b&quot; %command%</code>. Die Einstellungen stehen in <code>System/ZanZarahHD.ini</code>. Unter Linux getestet ist das noch nicht, <a href="https://github.com/BockwurstWilly/ZanZarah-HD-Patch/issues">Rückmeldungen</a> sind willkommen.</p></details>
         <details><summary>Bleiben meine Spielstände?</summary><p>Ja. Weder das Installieren noch das Entfernen rührt sie an.</p></details>
         <details><summary>Wie werde ich den Patch wieder los?</summary><p>Im Launcher unter „Info“ oder in den Windows-Einstellungen unter „Apps“. Danach ist der Spielordner wieder wie vor der Installation, auch Tasten und Optionen.</p></details>
         <details><summary>Windows warnt vor dem Setup. Ist das normal?</summary><p>Ja, denn es ist nicht digital signiert. Wähle „Weitere Informationen“ und dann „Trotzdem ausführen“. Spricht Windows 11 von einer Richtlinie der Anwendungssteuerung, blockiert Smart App Control das Setup. Abschalten kannst du es in der Windows-Sicherheit unter „App- und Browsersteuerung“. Die Prüfsumme steht bei jeder <a href="https://github.com/BockwurstWilly/ZanZarah-HD-Patch/releases/latest">Veröffentlichung</a>.</p></details>
@@ -126,6 +128,6 @@
 </div></footer>
 <dialog><img alt=""><button type="button" aria-label="Schließen">×</button></dialog>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="portalarch" clipPathUnits="objectBoundingBox"><path d="M0 1V.36C0 .2 .2 .1 .5 0C.8 .1 1 .2 1 .36V1Z"/></clipPath></svg>
-<script src="scene.js?v=3"></script>
+<script src="scene.js?v=4"></script>
 </body>
 </html>

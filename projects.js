@@ -38,7 +38,7 @@ const PROJECTS = [
       ["Project page", "https://bockwurstwilly.github.io/zanzarah-hd/"],
       ["View on GitHub", "https://github.com/BockwurstWilly/ZanZarah-HD-Patch"],
     ],
-    note: "The launcher speaks German and English, the project page too.",
+    note: "The launcher speaks German and English, the project page too. For Linux (Proton) there is a ZIP to unpack, not tested there yet.",
   },
   {
     category: "patches",

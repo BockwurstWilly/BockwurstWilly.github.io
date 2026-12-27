@@ -18,8 +18,8 @@
 <meta property="og:image" content="https://bockwurstwilly.github.io/zanzarah-hd/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="../img/icon.png">
-<link rel="stylesheet" href="../style.css?v=3">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ZanZarah HD Patch", "description": "Free fan patch for ZanZarah: The Hidden Portal (Steam): resolutions up to 4K, widescreen, frame rate matched to the monitor, 3D sound, WASD and a launcher. For Windows 10 and 11. Made by BockwurstWilly using generative AI.", "inLanguage": "en", "applicationCategory": "GameApplication", "operatingSystem": "Windows 10, Windows 11", "softwareVersion": "1.0.0", "license": "https://polyformproject.org/licenses/noncommercial/1.0.0/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "downloadUrl": "https://github.com/BockwurstWilly/ZanZarah-HD-Patch/releases/latest/download/ZanZarahHD_Setup.exe", "codeRepository": "https://github.com/BockwurstWilly/ZanZarah-HD-Patch", "screenshot": "https://bockwurstwilly.github.io/zanzarah-hd/img/launcher-start-en.jpg", "author": {"@type": "Person", "name": "BockwurstWilly", "url": "https://github.com/BockwurstWilly"}}</script>
+<link rel="stylesheet" href="../style.css?v=4">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ZanZarah HD Patch", "description": "Free fan patch for ZanZarah: The Hidden Portal (Steam): resolutions up to 4K, widescreen, frame rate matched to the monitor, 3D sound, WASD and a launcher. For Windows 10 and 11. Made by BockwurstWilly using generative AI.", "inLanguage": "en", "applicationCategory": "GameApplication", "operatingSystem": "Windows 10, Windows 11", "softwareVersion": "1.0.2", "license": "https://polyformproject.org/licenses/noncommercial/1.0.0/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "downloadUrl": "https://github.com/BockwurstWilly/ZanZarah-HD-Patch/releases/latest/download/ZanZarahHD_Setup.exe", "codeRepository": "https://github.com/BockwurstWilly/ZanZarah-HD-Patch", "screenshot": "https://bockwurstwilly.github.io/zanzarah-hd/img/launcher-start-en.jpg", "author": {"@type": "Person", "name": "BockwurstWilly", "url": "https://github.com/BockwurstWilly"}}</script>
 </head>
 <body>
 <canvas id="motes" aria-hidden="true"></canvas>
@@ -35,7 +35,7 @@
       <p class="open">HD patch and launcher for “ZanZarah: The Hidden Portal”</p>
       <p class="lead">It runs the 2002 game on Windows 10 and 11 in full resolution and widescreen. The intro no longer crashes and the menus no longer stutter.</p>
       <div class="actions"><a class="play" href="https://github.com/BockwurstWilly/ZanZarah-HD-Patch/releases/latest/download/ZanZarahHD_Setup.exe">Download</a><a href="#launcher">See the launcher</a></div>
-      <p class="small">Version <span data-version>1.0.0</span>, <span data-size>1.7 MB</span>, free. You need <a href="https://store.steampowered.com/app/384570/">ZanZarah on Steam</a>.</p>
+      <p class="small">Version <span data-version>1.0.2</span>, <span data-size>1.7 MB</span>, free. You need <a href="https://store.steampowered.com/app/384570/">ZanZarah on Steam</a>.</p>
     </div></div>
     <button class="calm" type="button" data-pause="Pause animation" data-play="Play animation" hidden></button>
   </div>
@@ -107,11 +107,13 @@
       <li><h3>Play</h3><p>Click “Play”. The game starts through Steam.</p></li>
     </ol>
     <p class="center"><a class="play" href="https://github.com/BockwurstWilly/ZanZarah-HD-Patch/releases/latest/download/ZanZarahHD_Setup.exe">Download</a></p>
+    <p class="small">For Linux (Proton): <a href="https://github.com/BockwurstWilly/ZanZarah-HD-Patch/releases/latest/download/ZanZarahHD_Linux.zip">ZIP to unpack</a>, not tested there yet.</p>
   </div></section>
   <section><div class="wrap faq">
     <h2>Questions</h2>
     <div>
         <details><summary>Which version of the game do I need?</summary><p>The Steam version 1.010. The setup checks it and refuses other versions without changing anything.</p></details>
+        <details><summary>Does the patch run on Linux?</summary><p>For Proton there is a <a href="https://github.com/BockwurstWilly/ZanZarah-HD-Patch/releases/latest/download/ZanZarahHD_Linux.zip">ZIP to unpack</a>, without setup and launcher. Unpack it into the game folder and set this launch option in Steam: <code>WINEDLLOVERRIDES=&quot;version,dsound=n,b&quot; %command%</code>. The settings are in <code>System/ZanZarahHD.ini</code>. It has not been tested on Linux yet, <a href="https://github.com/BockwurstWilly/ZanZarah-HD-Patch/issues">reports</a> are welcome.</p></details>
         <details><summary>Do my saved games stay?</summary><p>Yes. Neither installing nor removing the patch touches them.</p></details>
         <details><summary>How do I get rid of the patch?</summary><p>In the launcher on the page “Info” or in the Windows settings under “Apps”. The game folder is then as it was before the installation, keys and options included.</p></details>
         <details><summary>Windows warns about the setup. Is that normal?</summary><p>Yes, because it is not digitally signed. Choose “More info”, then “Run anyway”. If Windows 11 mentions an application control policy, Smart App Control is blocking the setup. You can switch it off in Windows Security under “App & browser control”. The checksum is listed with every <a href="https://github.com/BockwurstWilly/ZanZarah-HD-Patch/releases/latest">release</a>.</p></details>
@@ -126,6 +128,6 @@
 </div></footer>
 <dialog><img alt=""><button type="button" aria-label="Close">×</button></dialog>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="portalarch" clipPathUnits="objectBoundingBox"><path d="M0 1V.36C0 .2 .2 .1 .5 0C.8 .1 1 .2 1 .36V1Z"/></clipPath></svg>
-<script src="../scene.js?v=3"></script>
+<script src="../scene.js?v=4"></script>
 </body>
 </html>
