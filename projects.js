@@ -191,13 +191,14 @@ const PROJECTS = [
     repo: "doom-runner",
     kind: "GZDoom mod",
     title: "Doom Runner",
-    text: "Those fake mobile game ads … but it’s DOOM. Runs right away with the bundled Freedoom; best played with Doom II and Brutal Doom.",
+    text: "Those fake mobile ads, but it’s DOOM. Shoot gates, recruit marines and mow down hordes.",
     facts: [
-      ["Needs",     "Nothing extra – Freedoom included"],
+      ["Windows",   "GZDoom and Freedoom included"],
+      ["Mod only",  "DoomRunner.pk3 for an existing GZDoom setup"],
       ["Best with", "DOOM2.WAD and Brutal Doom"],
     ],
-    image: "img/doom-runner.webp",
-    imageAlt: "Three Doom Runner screenshots in portrait format",
+    image: "img/doom-runner.webp?v=2",
+    imageAlt: "Doom Runner cover art with a marine carrying a double-barreled shotgun through a burning city",
     asset: /windows.*\.zip$/i,
     links: [
       ["Project page", "https://bockwurstwilly.github.io/doom-runner/"],
