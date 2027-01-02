@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Doom Runner 1.2.0 – GZDoom Mod | BockwurstWilly</title>
+    <meta name="theme-color" content="#0b0b0c" />
+    <meta
+      name="description"
+      content="Download Doom Runner 1.2.0, a free GZDoom mod with controller support, squad formations and a five-shot rocket launcher. Made by BockwurstWilly using generative AI."
+    />
+    <link rel="canonical" href="https://bockwurstwilly.github.io/doom-runner/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Doom Runner 1.2.0 – a free GZDoom mod" />
+    <meta
+      property="og:description"
+      content="Recruit marines, shoot upgrade gates and fight the horde. Get the Windows bundle or the standalone PK3."
+    />
+    <meta property="og:url" content="https://bockwurstwilly.github.io/doom-runner/" />
+    <meta property="og:image" content="https://bockwurstwilly.github.io/doom-runner/assets/doom-runner-cover.webp" />
+    <meta property="og:image:alt" content="Doom Runner – an armored squad charging through a burning city" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preload" href="./assets/keyart.webp" as="image" fetchpriority="high" />
+    <link rel="stylesheet" href="./assets/site.css?v=120" />
+    <script defer src="./assets/site.js?v=120"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "Doom Runner",
+        "url": "https://bockwurstwilly.github.io/doom-runner/",
+        "image": "https://bockwurstwilly.github.io/doom-runner/assets/doom-runner-cover.webp",
+        "description": "Free GZDoom mod with automatic fire, squad formations, upgrade gates and boss fights.",
+        "softwareVersion": "1.2.0",
+        "inLanguage": [
+          "en",
+          "de"
+        ],
+        "operatingSystem": "Windows",
+        "applicationCategory": "GameApplication",
+        "author": {
+          "@type": "Person",
+          "name": "BockwurstWilly",
+          "url": "https://bockwurstwilly.github.io/"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR"
+        },
+        "downloadUrl": "https://github.com/BockwurstWilly/doom-runner-releases/releases/latest/download/DoomRunner-Windows.zip",
+        "license": "https://creativecommons.org/licenses/by-nc/4.0/"
+      }
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <p>
+        Doom Runner ·
+        <a
+          href="https://github.com/BockwurstWilly/doom-runner-releases/releases/latest/download/DoomRunner-Windows.zip"
+          >Windows ZIP</a
+        >
+        ·
+        <a href="https://github.com/BockwurstWilly/doom-runner-releases/releases/latest/download/DoomRunner.pk3"
+          >DoomRunner.pk3</a
+        >
+        · <a href="https://github.com/BockwurstWilly/doom-runner-releases#play">Installation</a> ·
+        <a href="./trailer_en.mp4">Trailer</a>
+      </p>
+    </noscript>
+    <div id="doom-runner" lang="de" aria-label="Doom Runner">
+      <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+        <defs>
+          <symbol id="dr-arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7" /></symbol>
+          <symbol id="dr-up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+          <symbol id="dr-dl" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5" /></symbol>
+          <symbol id="dr-win" viewBox="0 0 24 24">
+            <path
+              fill="currentColor"
+              stroke="none"
+              d="M1 1h10v10H1zM13 1h10v10H13zM1 13h10v10H1zM13 13h10v10H13z"
+            />
+          </symbol>
+          <symbol id="dr-play" viewBox="0 0 24 24">
+            <path d="M5 3.5v17L20 12z" fill="currentColor" stroke-width="1.2" />
+          </symbol>
+          <symbol id="dr-zoom" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6" /></symbol>
+          <symbol id="dr-gh" viewBox="0 0 24 24">
+            <path
+              stroke="none"
+              fill="currentColor"
+              d="M12 .4A11.8 11.8 0 0 0 8.27 23.39c.59.11.81-.25.81-.57v-2.2c-3.29.72-3.98-1.39-3.98-1.39-.54-1.37-1.31-1.74-1.31-1.74-1.07-.73.08-.72.08-.72 1.18.09 1.81 1.22 1.81 1.22 1.05 1.81 2.77 1.29 3.44.99.11-.77.41-1.29.75-1.59-2.62-.3-5.38-1.31-5.38-5.83 0-1.29.46-2.34 1.22-3.17-.12-.3-.53-1.5.12-3.12 0 0 .99-.32 3.25 1.21a11.2 11.2 0 0 1 5.92 0c2.25-1.53 3.24-1.21 3.24-1.21.65 1.62.24 2.82.12 3.12a4.55 4.55 0 0 1 1.22 3.17c0 4.54-2.76 5.53-5.4 5.82.42.37.8 1.09.8 2.2v3.24c0 .32.21.69.82.57A11.8 11.8 0 0 0 12 .4Z"
+            />
+          </symbol>
+        </defs>
+      </svg>
+      <div class="dr-page">
+        <header class="dr-nav">
+          <div class="dr-wrap">
+            <button class="dr-brand" data-go="home" aria-label="Doom Runner">
+              <svg
+                viewBox="0 0 44 24"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                fill="currentColor"
+                shape-rendering="crispEdges"
+              >
+                <path
+                  d="M0 5H10V8H2V7H1V6H0ZM3 10H10V13H5V12H4V11H3ZM6 15H11V18H8V17H7V16H6Z M44 5H34V8H42V7H43V6H44ZM41 10H34V13H39V12H40V11H41ZM38 15H33V18H36V17H37V16H38Z"
+                />
+                <path
+                  fill-rule="evenodd"
+                  d="M18 1H26V2H29V4H31V6H32V13H31V15H32V18H28V20H27V23H25V20H24V23H20V20H19V23H17V20H16V18H12V15H13V13H12V6H13V4H15V2H18Z M14 9V13H15V14H20V11H18V10H16V9Z M30 9V13H29V14H24V11H26V10H28V9Z M21 14V16H20V18H24V16H23V14Z"
+                />
+              </svg>
+              <strong>DOOM <em>RUNNER</em></strong>
+            </button>
+            <nav aria-label="Navigation">
+              <button data-go="home" data-text="home" aria-current="page">Übersicht</button>
+              <button data-go="play">Gameplay</button>
+              <button data-go="install" data-text="install">Installation</button>
+              <button data-go="faq">FAQ</button>
+            </nav>
+            <div class="dr-tools">
+              <div class="dr-langs" aria-label="Language">
+                <button data-lang="de" lang="de" aria-pressed="true" aria-label="Deutsch">DE</button>
+                <i aria-hidden="true"></i>
+                <button data-lang="en" lang="en" aria-pressed="false" aria-label="English">EN</button>
+              </div>
+              <a class="dr-github" href="https://github.com/BockwurstWilly/doom-runner-releases" aria-label="GitHub">
+                <svg class="dr-ic dr-ic-dr-gh" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                  <use href="#dr-gh" /></svg
+                ><span>GitHub</span
+                ><svg class="dr-ic dr-ic-dr-up" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                  <use href="#dr-up" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </header>
+        <main>
+          <section data-screen="home" aria-label="Doom Runner">
+            <div class="dr-hero" aria-label="Titelbild">
+              <div class="dr-art" aria-hidden="true"></div>
+              <div class="dr-wrap">
+                <div class="dr-lead">
+                  <div class="dr-eyebrow">
+                    <i class="dr-slash"></i><span data-text="label">Kostenlose GZDoom-Mod · v1.2.0</span>
+                  </div>
+                  <h1 class="dr-logo">
+                    <button
+                      type="button"
+                      class="dr-logo-button"
+                      aria-label="Doom Runner – Logo wechseln"
+                      aria-pressed="false"
+                    >
+                      <svg
+                        viewBox="0 0 454 231"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-label="Doom Runner"
+                        role="img"
+                      >
+                        <defs>
+                          <linearGradient id="dr-chalk" x2="0" y2="1">
+                            <stop stop-color="#fffdf3" />
+                            <stop offset=".57" stop-color="#f8f2e4" />
+                            <stop offset="1" stop-color="#d5cdc0" />
+                          </linearGradient>
+                          <linearGradient id="dr-fire" x2="0" y2="1">
+                            <stop stop-color="var(--dr-bright)" />
+                            <stop offset="1" stop-color="var(--dr-hot)" />
+                          </linearGradient>
+                          <mask
+                            id="dr-grit"
+                            maskUnits="userSpaceOnUse"
+                            x="-4"
+                            y="-4"
+                            width="430"
+                            height="245"
+                          >
+                            <rect x="-4" y="-4" width="430" height="245" fill="#fff" />
+                            <path id="dr-chips" fill="#080808" />
+                          </mask>
+                          <path
+                            id="dr-upper"
+                            fill-rule="evenodd"
+                            d="M0 0H73L92 19V106L73 125H0V64L7 60H0ZM35 26V99H53L57 95V30L53 26Z M116 0H176L193 17V108L176 125H116L99 108V17ZM138 26L134 30V95L138 99H154L158 95V30L154 26Z M217 0H277L294 17V108L277 125H217L200 108V17ZM239 26L235 30V95L239 99H255L259 95V30L255 26Z M301 125V0H344L359 52L373 0H416V125H383V55L366 112H351L334 55V125Z"
+                          />
+                          <path
+                            id="dr-lower"
+                            fill-rule="evenodd"
+                            d="M0 133H54L65 144V177L54 187L65 220H39L30 190H24V220H0V182L8 179H0ZM24 152V171H38L41 168V155L38 152Z M71 133H95V198L98 201H109L112 198V133H136V209L125 220H82L71 209Z M142 220V133H166L184 175V133H207V220H183L165 178V220Z M213 220V133H237L255 175V133H278V220H254L236 178V220Z M284 133H345V153H308V166H338V186H308V200H345V220H284Z M351 133H405L416 144V177L405 187L416 220H390L381 190H375V220H351ZM375 152V171H389L392 168V155L389 152Z"
+                          />
+                        </defs>
+                        <g transform="translate(36 1) skewX(-9)">
+                          <g transform="translate(0 6)" stroke="#100c0b" stroke-width="2">
+                            <use href="#dr-upper" fill="#736960" />
+                            <use href="#dr-lower" fill="#952009" />
+                          </g>
+                          <g mask="url(#dr-grit)">
+                            <use href="#dr-upper" fill="url(#dr-chalk)" />
+                            <use href="#dr-lower" fill="url(#dr-fire)" />
+                          </g>
+                        </g>
+                      </svg>
+                      <img alt="Doom Runner" src="./logo.png" hidden />
+                    </button>
+                  </h1>
+                  <p class="dr-intro">
+                    <span data-text="hook">Diese Fake-Werbung für Handyspiele?</span><br /><span
+                      data-text="pitch"
+                      >Jetzt kannst du sie zocken.</span
+                    >
+                    <b data-text="punch">In DOOM.</b>
+                  </p>
+                  <div class="dr-actions">
+                    <button class="dr-action dr-main" data-go="download">
+                      <svg class="dr-ic dr-ic-dr-dl" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                        <use href="#dr-dl" /></svg
+                      >Download
+                    </button>
+                    <button class="dr-action dr-alt" data-go="play">
+                      <svg
+                        class="dr-ic dr-ic-dr-play"
+                        aria-hidden="true"
+                        focusable="false"
+                        viewBox="0 0 24 24"
+                      >
+                        <use href="#dr-play" /></svg
+                      ><span data-text="media">Trailer &amp; Bilder</span>
+                    </button>
+                  </div>
+                  <div class="dr-meta">
+                    <svg class="dr-ic dr-ic-dr-win" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                      <use href="#dr-win" /></svg
+                    >Windows <i></i><span data-text="size">ZIP, ca. 33 MB</span><i></i
+                    ><button type="button" data-go="download" data-pkg="pk3" data-text="mod">
+                      Nur die Mod (.pk3)
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="dr-band">
+              <div class="dr-wrap dr-features">
+                <button class="dr-feature" data-shot="0">
+                  <img width="64" height="64" src="./assets/shotgun.svg" alt="" aria-hidden="true" />
+                  <span
+                    ><strong>Run &amp; Gun</strong
+                    ><span data-text="f1">Lenke mit Stick, Maus oder Tastatur. Dein Marine feuert automatisch.</span></span
+                  >
+                </button>
+                <button class="dr-feature" data-shot="3">
+                  <img width="64" height="64" src="./assets/squad.svg" alt="" aria-hidden="true" />
+                  <span
+                    ><strong data-text="squad">Dein Trupp</strong
+                    ><span data-text="f2">Halte LB oder L1, um das Feuer deiner Marines zu bündeln.</span></span
+                  >
+                </button>
+                <button class="dr-feature" data-shot="2">
+                  <img width="64" height="64" src="./assets/demon.svg" alt="" aria-hidden="true" />
+                  <span
+                    ><strong data-text="hordes">Horden &amp; Bosse</strong
+                    ><span data-text="f3">Fünf Raketen für die Horde. Danach hast du deine alte Waffe zurück.</span></span
+                  >
+                </button>
+              </div>
+            </div>
+            <section class="dr-shots dr-wrap" aria-label="Screenshots">
+              <div class="dr-rowtitle">
+                <h2><i class="dr-slash"></i>Screenshots</h2>
+                <div class="dr-rule"></div>
+                <button class="dr-inline" data-go="play">
+                  <span data-text="gallery">Galerie öffnen</span
+                  ><svg class="dr-ic dr-ic-dr-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                    <use href="#dr-arrow" />
+                  </svg>
+                </button>
+              </div>
+              <div class="dr-grid">
+                <button data-shot="0">
+                  <img alt="" src="./shot1.jpg" /><svg
+                    class="dr-ic dr-ic-dr-zoom"
+                    aria-hidden="true"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <use href="#dr-zoom" />
+                  </svg>
+                </button>
+                <button data-shot="1">
+                  <img alt="" src="./shot2.jpg" /><svg
+                    class="dr-ic dr-ic-dr-zoom"
+                    aria-hidden="true"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <use href="#dr-zoom" />
+                  </svg>
+                </button>
+                <button data-shot="2">
+                  <img alt="" src="./shot3.jpg" /><svg
+                    class="dr-ic dr-ic-dr-zoom"
+                    aria-hidden="true"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <use href="#dr-zoom" />
+                  </svg>
+                </button>
+                <button data-shot="3">
+                  <img alt="" src="./shot4.jpg" /><svg
+                    class="dr-ic dr-ic-dr-zoom"
+                    aria-hidden="true"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <use href="#dr-zoom" />
+                  </svg>
+                </button>
+              </div>
+            </section>
+          </section>
+          <section class="dr-inner" data-screen="play" hidden>
+            <div class="dr-wrap dr-view">
+              <div class="dr-brief">
+                <button class="dr-back" data-go="home">
+                  <svg class="dr-ic dr-ic-dr-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                    <use href="#dr-arrow" /></svg
+                  ><span data-text="home">Übersicht</span>
+                </button>
+                <h2 class="dr-head"><i class="dr-slash"></i>Gameplay</h2>
+                <div class="dr-caption" aria-live="polite">
+                  <h3 id="dr-scene"></h3>
+                  <p id="dr-story"></p>
+                </div>
+                <div class="dr-thumbs"></div>
+                <div class="dr-pager">
+                  <button data-slide="-1" aria-label="Zurück">
+                    <svg
+                      class="dr-ic dr-ic-dr-arrow"
+                      aria-hidden="true"
+                      focusable="false"
+                      viewBox="0 0 24 24"
+                    >
+                      <use href="#dr-arrow" />
+                    </svg>
+                  </button>
+                  <span id="dr-number">01 / 04</span>
+                  <button data-slide="1" aria-label="Weiter">
+                    <svg
+                      class="dr-ic dr-ic-dr-arrow"
+                      aria-hidden="true"
+                      focusable="false"
+                      viewBox="0 0 24 24"
+                    >
+                      <use href="#dr-arrow" />
+                    </svg>
+                  </button>
+                </div>
+                <a class="dr-action dr-main" href="./trailer_en.mp4"
+                  ><svg class="dr-ic dr-ic-dr-play" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                    <use href="#dr-play" /></svg
+                  ><span data-text="watch">Trailer ansehen</span
+                  ><svg class="dr-ic dr-ic-dr-up" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                    <use href="#dr-up" /></svg
+                ></a>
+              </div>
+              <div class="dr-full"><img id="dr-current" alt="" /></div>
+            </div>
+          </section>
+          <section class="dr-inner" data-screen="download" hidden>
+            <div class="dr-wrap dr-sheet">
+              <button class="dr-back" data-go="home">
+                <svg class="dr-ic dr-ic-dr-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                  <use href="#dr-arrow" /></svg
+                ><span data-text="home">Übersicht</span>
+              </button>
+              <h2 class="dr-head"><i class="dr-slash"></i>Download <small>v1.2.0</small></h2>
+              <div class="dr-choices">
+                <div class="dr-choice" data-choice="win">
+                  <div class="dr-eyebrow">
+                    <svg class="dr-ic dr-ic-dr-win" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                      <use href="#dr-win" /></svg
+                    ><span data-text="pack">Komplettpaket</span>
+                  </div>
+                  <h3>Windows</h3>
+                  <p data-text="packbody"></p>
+                  <a
+                    class="dr-action dr-main"
+                    href="https://github.com/BockwurstWilly/doom-runner-releases/releases/latest/download/DoomRunner-Windows.zip"
+                    ><svg class="dr-ic dr-ic-dr-dl" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                      <use href="#dr-dl" /></svg
+                    ><span>ZIP · 33 MB</span></a
+                  >
+                  <button class="dr-inline" data-go="install" data-mode="win">
+                    <span data-text="guide">Zur Anleitung</span
+                    ><svg
+                      class="dr-ic dr-ic-dr-arrow"
+                      aria-hidden="true"
+                      focusable="false"
+                      viewBox="0 0 24 24"
+                    >
+                      <use href="#dr-arrow" />
+                    </svg>
+                  </button>
+                </div>
+                <div class="dr-choice" data-choice="pk3">
+                  <div class="dr-eyebrow">
+                    <svg class="dr-ic dr-ic-dr-dl" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                      <use href="#dr-dl" /></svg
+                    ><span data-text="forgz">Für GZDoom</span>
+                  </div>
+                  <h3 data-text="only">Nur die Mod</h3>
+                  <p data-text="modbody"></p>
+                  <a
+                    class="dr-action dr-alt"
+                    href="https://github.com/BockwurstWilly/doom-runner-releases/releases/latest/download/DoomRunner.pk3"
+                    ><svg class="dr-ic dr-ic-dr-dl" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                      <use href="#dr-dl" /></svg
+                    ><span>PK3 · 314 KB</span></a
+                  >
+                  <button class="dr-inline" data-go="install" data-mode="pk3">
+                    <span data-text="guide">Zur Anleitung</span
+                    ><svg
+                      class="dr-ic dr-ic-dr-arrow"
+                      aria-hidden="true"
+                      focusable="false"
+                      viewBox="0 0 24 24"
+                    >
+                      <use href="#dr-arrow" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <p class="dr-notice dr-changelog"><a href="https://github.com/BockwurstWilly/doom-runner-releases/releases/tag/v1.2.0" data-text="changes">Neu in 1.2.0</a> <span data-text="highlights"></span></p>
+              <p class="dr-notice"><b data-text="tip"></b> <span data-text="extra"></span></p>
+            </div>
+          </section>
+          <section class="dr-inner" data-screen="install" hidden>
+            <div class="dr-wrap dr-sheet">
+              <button class="dr-back" data-go="home">
+                <svg class="dr-ic dr-ic-dr-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                  <use href="#dr-arrow" /></svg
+                ><span data-text="home">Übersicht</span>
+              </button>
+              <h2 class="dr-head"><i class="dr-slash"></i><span data-text="install">Installation</span></h2>
+              <div class="dr-methods">
+                <button data-method="win">Windows</button>
+                <button data-method="plus">Doom II + Brutal Doom</button>
+                <button data-method="pk3">.pk3</button>
+              </div>
+              <div class="dr-steps" aria-live="polite"></div>
+              <div class="dr-actions">
+                <button class="dr-action dr-main" data-go="download">
+                  <svg class="dr-ic dr-ic-dr-dl" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                    <use href="#dr-dl" /></svg
+                  >Download
+                </button>
+                <button class="dr-inline" data-go="faq" data-faq="1">
+                  <span data-text="controls">Steuerung</span
+                  ><svg class="dr-ic dr-ic-dr-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                    <use href="#dr-arrow" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </section>
+          <section class="dr-inner" data-screen="faq" hidden>
+            <div class="dr-wrap dr-sheet">
+              <button class="dr-back" data-go="home">
+                <svg class="dr-ic dr-ic-dr-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                  <use href="#dr-arrow" /></svg
+                ><span data-text="home">Übersicht</span>
+              </button>
+              <h2 class="dr-head"><i class="dr-slash"></i>FAQ</h2>
+              <div class="dr-questions"></div>
+              <button class="dr-inline" data-go="install">
+                <span data-text="guide">Zur Anleitung</span
+                ><svg class="dr-ic dr-ic-dr-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                  <use href="#dr-arrow" />
+                </svg>
+              </button>
+            </div>
+          </section>
+        </main>
+        <footer>
+          <div class="dr-wrap">
+            <div>
+              <a href="/#doom-runner" lang="en">Made by BockwurstWilly using generative AI</a>
+            </div>
+            <div>
+              <button data-go="faq" data-faq="5" data-text="credits">Credits &amp; Lizenzen</button><i></i
+              ><a href="https://github.com/BockwurstWilly/doom-runner-releases/blob/main/LICENSE.md"
+                >CC BY-NC 4.0
+                <svg class="dr-ic dr-ic-dr-up" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                  <use href="#dr-up" /></svg
+              ></a>
+            </div>
+          </div>
+          <p class="dr-wrap dr-count" id="dl" aria-label="Downloads" hidden></p>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>

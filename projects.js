@@ -5,6 +5,9 @@
 
   category  – one of the ids in CATEGORIES below
   repo      – GitHub repo name under BockwurstWilly
+  releaseRepo – optional public releases repo, keeping repo as the card ID
+  download  – optional direct link and label for the main download
+  version   – version displayed until the latest release is known
   asset     – regex for the release file the Download button should point to
               (null = no download button, e.g. source-only projects)
   image     – screenshot in /img (16:10 looks best); leave out for a title panel
@@ -12,6 +15,8 @@
 */
 
 const GITHUB_USER = "BockwurstWilly";
+const DOOM_RELEASES = "doom-runner-releases";
+const DOOM_REPO = `https://github.com/${GITHUB_USER}/${DOOM_RELEASES}`;
 
 const CATEGORIES = [
   { id: "patches", title: "Patches & launchers", blurb: "Make the original game run well on Windows 10/11." },
@@ -189,9 +194,11 @@ const PROJECTS = [
   {
     category: "mods",
     repo: "doom-runner",
+    releaseRepo: DOOM_RELEASES,
+    version: "v1.2.0",
     kind: "GZDoom mod",
     title: "Doom Runner",
-    text: "Those fake mobile ads, but it’s DOOM. Shoot gates, recruit marines and mow down hordes.",
+    text: "Shoot upgrade gates, recruit marines and take on the horde with a five-shot rocket launcher.",
     facts: [
       ["Windows",   "GZDoom and Freedoom included"],
       ["Mod only",  "DoomRunner.pk3 for an existing GZDoom setup"],
@@ -199,10 +206,12 @@ const PROJECTS = [
     ],
     image: "img/doom-runner.webp?v=2",
     imageAlt: "Doom Runner cover art with a marine carrying a double-barreled shotgun through a burning city",
-    asset: /windows.*\.zip$/i,
+    asset: /^DoomRunner-Windows\.zip$/i,
+    download: { label: "Windows ZIP", url: `${DOOM_REPO}/releases/latest/download/DoomRunner-Windows.zip` },
+    preview: { label: "PK3", url: `${DOOM_REPO}/releases/latest/download/DoomRunner.pk3` },
     links: [
       ["Project page", "https://bockwurstwilly.github.io/doom-runner/"],
-      ["GitHub",  "https://github.com/BockwurstWilly/doom-runner"],
+      ["GitHub", DOOM_REPO],
     ],
   },
   {

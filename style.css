@@ -126,6 +126,8 @@ h1 {
 .tile .shot img { object-position: top; }
 .tile .actions { margin-top: auto; gap: 10px 14px; }
 .tile .btn { padding: 8px 15px; font-size: 14px; }
+#doom-runner .actions { column-gap: 10px; }
+#doom-runner .btn, #doom-runner .more { padding-inline: 10px; }
 .more {
   font: inherit; font-size: 14px; color: var(--muted); background: none; cursor: pointer;
   border: 1px solid var(--line); border-radius: 10px; padding: 7px 14px;

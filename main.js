@@ -4,7 +4,7 @@
 // page show a direct "Project page" link instead), and
 // each Download button gets the latest GitHub release. If the static HTML does not
 // match projects.js (prerender not run), the list is built here from projects.js.
-// Without JS or without API access, every Download button leads to the releases page.
+// Without JS or API access, use the direct link or the releases page.
 
 function h(tag, attrs = {}, ...kids) {
   const el = document.createElement(tag);
@@ -51,19 +51,19 @@ function placeDetail(grid, tile, detail) {
 }
 
 function buildTile(p, grid) {
-  const releases = `https://github.com/${GITHUB_USER}/${p.repo}/releases/latest`;
+  const releases = `https://github.com/${GITHUB_USER}/${p.releaseRepo || p.repo}/releases/latest`;
   const id = p.repo.toLowerCase();
 
   const facts = h("dl", { class: "facts" },
     p.facts.map(([k, v]) => [h("dt", {}, k), h("dd", {}, v)]));
   let latest = null;
   if (p.asset) {
-    latest = h("dd", { "data-latest": "" }, "See releases");
+    latest = h("dd", { "data-latest": "" }, p.version || "See releases");
     facts.append(h("dt", {}, "Latest"), latest);
   }
 
   let button = null;
-  if (p.asset) button = h("a", { class: "btn", href: releases }, "Download");
+  if (p.asset) button = h("a", { class: "btn", href: p.download?.url || releases }, p.download?.label || "Download");
   // a project with its own page links there directly; the others open the detail panel
   const page = projectPage(p);
   const toggle = page
@@ -77,7 +77,7 @@ function buildTile(p, grid) {
   const tile = h("article", { class: "tile", id },
     media,
     h("div", { class: "tile-body" },
-      h("p", { class: "kind" }, p.kind),
+      h("p", { class: "kind" }, p.version ? `${p.kind} · ${p.version}` : p.kind),
       h("h3", {}, p.title),
       h("p", { class: "teaser" }, p.text),
       h("div", { class: "actions" }, button,
@@ -114,23 +114,28 @@ function wireTile(p, grid, tile, detail) {
     openTile = { tile, toggle, detail, grid };
   });
 
-  if (p.asset && button && latest) loadRelease(p, button, latest);
+  if (p.asset && button && latest) loadRelease(p, button, latest, tile.querySelector(".kind"));
 }
 
 // Always asks GitHub for the latest release. The last answer is kept in
 // localStorage only as a fallback, e.g. when the API rate limit is hit.
-async function loadRelease(p, button, latest) {
-  const key = "release:" + p.repo;
+async function loadRelease(p, button, latest, kind) {
+  const repo = p.releaseRepo || p.repo;
+  const key = "release:" + repo;
   const show = rel => {
-    const asset = rel.assets.find(a => p.asset.test(a.name)) || rel.assets[0];
-    if (!asset) return;
-    button.href = asset.url;
-    button.textContent = `Download ${rel.tag}`;
+    const asset = rel.assets.find(a => p.asset.test(a.name)) || (!p.download && rel.assets[0]);
+    if (!asset || !rel.tag) return;
+    // Stable /latest/download links keep working even if this metadata is cached.
+    if (!p.download) {
+      button.href = asset.url;
+      button.textContent = `Download ${rel.tag}`;
+    }
+    if (p.version) kind.textContent = `${p.kind} · ${rel.tag}`;
     latest.textContent = `${rel.tag} · ${asset.name} · ${formatSize(asset.size)}`;
   };
 
   try {
-    const res = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${p.repo}/releases/latest`,
+    const res = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${repo}/releases/latest`,
       { headers: { Accept: "application/vnd.github+json" }, cache: "no-cache" });
     if (!res.ok) throw new Error(res.status);
     const j = await res.json();
